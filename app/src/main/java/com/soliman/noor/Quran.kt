@@ -3,6 +3,9 @@ package com.soliman.noor
 import android.content.Context
 import android.media.MediaPlayer
 import org.json.JSONObject
+import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
 
 data class Surah(val number: Int, val name: String, val english: String, val type: String, val ayahs: List<String>)
 data class Page(val number: Int, val surah: Int, val ayah: Int, val count: Int)
@@ -97,6 +100,16 @@ object Progress {
     }
 
     fun todayPages(ctx: Context): Int = sp(ctx).getStringSet("wird_" + todayKey(), emptySet())?.size ?: 0
+
+    /**
+     * One-time cleanup for builds up to 1.5: those counted a page the moment it was shown, so a
+     * fresh open of a surah already looked like a finished wird. Drop today's counter once.
+     */
+    fun migrateWird(ctx: Context) {
+        if (sp(ctx).getInt("wird_ver", 0) < 2) {
+            sp(ctx).edit().remove("wird_" + todayKey()).putInt("wird_ver", 2).apply()
+        }
+    }
 }
 
 data class Reciter(val id: Int, val label: String, val base: String)
@@ -156,5 +169,63 @@ class AyahPlayer(private val ctx: Context) {
         try { mp?.release() } catch (_: Exception) {}
         mp = null
         playing = false
+    }
+}
+
+/**
+ * Page images of the Madinah mushaf (King Fahd Complex layout, 604 pages, 15 lines),
+ * from the public mushaf-madani-cdn repository: 1080x2160 PNG, one sheet per page,
+ * page numbers matching assets/pages.json exactly (page 293 starts Al-Kahf, 604 ends An-Nas).
+ * Pages are downloaded once and kept in the app's files dir, so reading works offline after
+ * the first look at a page.
+ */
+object MushafPages {
+    private const val BASE = "https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main"
+    private const val MIRROR = "https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main"
+
+    fun urls(page: Int, dark: Boolean): List<String> {
+        val theme = if (dark) "dark" else "light"
+        return listOf("$BASE/$theme/p$page.png", "$MIRROR/$theme/p$page.png")
+    }
+
+    private fun dir(ctx: Context): File {
+        val d = File(ctx.filesDir, "mushaf")
+        if (!d.exists()) d.mkdirs()
+        return d
+    }
+
+    fun cached(ctx: Context, page: Int, dark: Boolean): File? {
+        val f = File(dir(ctx), if (dark) "d$page.png" else "l$page.png")
+        return if (f.length() > 0L) f else null
+    }
+
+    /** Local file of a page, downloading it first when it is not on disk yet. Null when offline. */
+    @Synchronized
+    fun ensure(ctx: Context, page: Int, dark: Boolean): File? {
+        cached(ctx, page, dark)?.let { return it }
+        val out = File(dir(ctx), if (dark) "d$page.png" else "l$page.png")
+        val tmp = File(dir(ctx), out.name + ".part")
+        for (u in urls(page, dark)) {
+            var conn: HttpURLConnection? = null
+            try {
+                conn = (URL(u).openConnection() as HttpURLConnection).apply {
+                    connectTimeout = 15000
+                    readTimeout = 30000
+                    instanceFollowRedirects = true
+                }
+                if (conn.responseCode != HttpURLConnection.HTTP_OK) continue
+                conn.inputStream.use { input -> tmp.outputStream().use { output -> input.copyTo(output) } }
+                if (tmp.length() > 4096L) {
+                    if (out.exists()) out.delete()
+                    if (tmp.renameTo(out)) return out
+                }
+                tmp.delete()
+            } catch (_: Exception) {
+                // try the mirror next
+            } finally {
+                try { conn?.disconnect() } catch (_: Exception) {}
+            }
+        }
+        return null
     }
 }

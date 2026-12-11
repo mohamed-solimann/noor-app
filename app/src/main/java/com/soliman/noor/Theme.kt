@@ -47,6 +47,8 @@ object Prefs {
     fun wirdTarget(ctx: Context): Int = sp(ctx).getInt("wird", 2)
     fun setWirdTarget(ctx: Context, n: Int) { sp(ctx).edit().putInt("wird", n).apply() }
     fun setReciter(ctx: Context, id: Int) { sp(ctx).edit().putInt("reciter", id).apply() }
+    fun mushafImages(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_images", true)
+    fun setMushafImages(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("mushaf_images", v).apply() }
 }
 
 private val light = lightColorScheme(

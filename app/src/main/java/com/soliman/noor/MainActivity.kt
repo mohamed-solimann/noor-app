@@ -3,6 +3,8 @@ package com.soliman.noor
 import android.Manifest
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
@@ -20,6 +22,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -42,6 +45,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -53,7 +58,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Calendar
 
 class MainActivity : ComponentActivity() {
@@ -495,6 +503,16 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
                 value = "${arabicNum(Prefs.wirdTarget(ctx))} صفحة",
                 onClick = { pickWird = true }
             )
+            Spacer(Modifier.height(8.dp))
+            var mushafImages by remember { mutableStateOf(Prefs.mushafImages(ctx)) }
+            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(12.dp))
+                    Text("صور مصحف المدينة", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, modifier = Modifier.weight(1f))
+                    Switch(checked = mushafImages, onCheckedChange = { mushafImages = it; Prefs.setMushafImages(ctx, it) })
+                }
+            }
             Spacer(Modifier.height(18.dp))
             Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -730,17 +748,41 @@ fun MushafScreen() {
     var showReciters by remember { mutableStateOf(false) }
     var jumpText by remember { mutableStateOf("") }
     var reciter by remember { mutableStateOf(Reciters.byId(Prefs.reciter(ctx))) }
-    var todayPages by remember { mutableIntStateOf(Progress.todayPages(ctx)) }
-    val wirdTarget = remember { Prefs.wirdTarget(ctx) }
+    var todayPages by remember { mutableIntStateOf(0) }
+    val wirdTarget = remember { Prefs.wirdTarget(ctx).coerceAtLeast(1) }
+    val imageMode = remember { Prefs.mushafImages(ctx) }
+    val darkTheme = remember { Prefs.dark(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(reciter) { player.reciter = reciter }
+
+    LaunchedEffect(Unit) {
+        Progress.migrateWird(ctx)
+        todayPages = Progress.todayPages(ctx)
+    }
+
+    // The resume pointer follows the page straight away...
     LaunchedEffect(pagerState.currentPage, inReader) {
-        if (inReader) {
-            Progress.savePage(ctx, pagerState.currentPage + 1)
-            Progress.addPageRead(ctx, pagerState.currentPage + 1)
-            todayPages = Progress.todayPages(ctx)
+        if (inReader) Progress.savePage(ctx, pagerState.currentPage + 1)
+    }
+
+    // ...but a page only counts toward the daily wird once it has actually been on screen
+    // for a few seconds. Opening the reader or jumping to a surah no longer counts.
+    LaunchedEffect(pagerState.currentPage, inReader) {
+        if (!inReader) return@LaunchedEffect
+        val page = pagerState.currentPage + 1
+        delay(4000)
+        Progress.addPageRead(ctx, page)
+        todayPages = Progress.todayPages(ctx)
+    }
+
+    // Keep the current page and its neighbours on disk so turning pages works offline.
+    LaunchedEffect(pagerState.currentPage, inReader, imageMode) {
+        if (!inReader || !imageMode) return@LaunchedEffect
+        val around = listOf(pagerState.currentPage - 1, pagerState.currentPage, pagerState.currentPage + 1)
+        withContext(Dispatchers.IO) {
+            around.forEach { i -> if (i in pages.indices) MushafPages.ensure(ctx, pages[i].number, darkTheme) }
         }
     }
     DisposableEffect(Unit) { onDispose { player.stop() } }
@@ -764,8 +806,6 @@ fun MushafScreen() {
         if (target != null) {
             pagerState.scrollToPage(target)
             Progress.savePage(ctx, target + 1)
-            Progress.addPageRead(ctx, target + 1)
-            todayPages = Progress.todayPages(ctx)
             pendingPage = null
         }
     }
@@ -843,20 +883,20 @@ fun MushafScreen() {
                 modifier = Modifier.weight(1f).fillMaxWidth(),
                 pageSpacing = 12.dp
             ) { index ->
-                MushafPage(pages[index])
+                if (imageMode) MushafImagePage(pages[index], darkTheme) else MushafTextPage(pages[index])
             }
             Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)) {
                 Row(
                     Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage + 1).coerceAtMost(pages.size - 1)) } }) {
+                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) } }) {
                         Text("السابق", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     }
                     Spacer(Modifier.weight(1f))
                     Text("صفحة ${arabicNum(pagerState.currentPage + 1)} من ٦٠٤", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                     Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) } }) {
+                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage + 1).coerceAtMost(pages.size - 1)) } }) {
                         Text("التالي", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     }
                 }
@@ -915,7 +955,46 @@ fun MushafScreen() {
 }
 
 @Composable
-fun MushafPage(page: Page) {
+fun MushafImagePage(page: Page, dark: Boolean) {
+    val ctx = LocalContext.current
+    var bmp by remember(page.number, dark) { mutableStateOf<Bitmap?>(null) }
+    var failed by remember(page.number, dark) { mutableStateOf(false) }
+
+    LaunchedEffect(page.number, dark) {
+        val loaded = withContext(Dispatchers.IO) {
+            val f = MushafPages.ensure(ctx, page.number, dark)
+            if (f != null) BitmapFactory.decodeFile(f.absolutePath) else null
+        }
+        if (loaded != null) bmp = loaded else failed = true
+    }
+
+    val image = bmp
+    when {
+        image != null -> Surface(
+            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+            shape = RoundedCornerShape(18.dp),
+            color = if (dark) Color(0xFF0D0F12) else Color.White
+        ) {
+            Image(
+                bitmap = image.asImageBitmap(),
+                contentDescription = "صفحة ${arabicNum(page.number)} من مصحف المدينة المنورة",
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Fit
+            )
+        }
+        failed -> MushafTextPage(page)
+        else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.height(10.dp))
+                Text("جارٍ تحميل صفحة ${arabicNum(page.number)}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+            }
+        }
+    }
+}
+
+@Composable
+fun MushafTextPage(page: Page) {
     val ctx = LocalContext.current
     val ayahs = remember(page.number) { QuranRepo.pageAyahs(ctx, page) }
     val surahs = remember { QuranRepo.all(ctx) }
