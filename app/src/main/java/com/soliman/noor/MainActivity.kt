@@ -319,7 +319,7 @@ fun SurahScreen(surah: Surah, onBack: () -> Unit) {
                 Icon(if (playing) Icons.Rounded.PauseCircle else Icons.Rounded.PlayCircle, null, tint = Gold, modifier = Modifier.size(34.dp))
             }
         }
-        LazyColumn(state = listState, Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        LazyColumn(modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp), state = listState) {
             item {
                 Box(
                     Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp))
