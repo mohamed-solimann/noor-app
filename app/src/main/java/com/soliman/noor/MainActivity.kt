@@ -30,6 +30,11 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.text.BasicTextField
@@ -46,15 +51,21 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -751,6 +762,8 @@ fun MushafScreen() {
     var todayPages by remember { mutableIntStateOf(0) }
     val wirdTarget = remember { Prefs.wirdTarget(ctx).coerceAtLeast(1) }
     val imageMode = remember { Prefs.mushafImages(ctx) }
+    // One zoom level for the whole mushaf, remembered across pages and restarts.
+    var zoom by remember { mutableFloatStateOf(Prefs.mushafZoom(ctx)) }
     val darkTheme = remember { Prefs.dark(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
@@ -879,12 +892,26 @@ fun MushafScreen() {
                     }
                 }
             }
-            HorizontalPager(
-                state = pagerState,
-                modifier = Modifier.weight(1f).fillMaxWidth(),
-                pageSpacing = 12.dp
-            ) { index ->
-                if (imageMode) MushafImagePage(pages[index], darkTheme) else MushafTextPage(pages[index])
+            Box(Modifier.weight(1f).fillMaxWidth()) {
+                // The mushaf turns right to left: the pager's layout direction is pinned to RTL so
+                // the next page is the one revealed by dragging the page rightward (it slides in
+                // from the left), whatever language the phone is set to. Page order is unchanged.
+                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                    HorizontalPager(
+                        state = pagerState,
+                        modifier = Modifier.fillMaxSize(),
+                        pageSpacing = 12.dp
+                    ) { index ->
+                        if (imageMode) {
+                            MushafImagePage(pages[index], darkTheme, zoom) { z ->
+                                if (kotlin.math.abs(z - zoom) > 0.001f) {
+                                    zoom = z
+                                    Prefs.setMushafZoom(ctx, z)
+                                }
+                            }
+                        } else MushafTextPage(pages[index])
+                    }
+                }
             }
             Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)) {
                 Row(
@@ -956,7 +983,7 @@ fun MushafScreen() {
 }
 
 @Composable
-fun MushafImagePage(page: Page, dark: Boolean) {
+fun MushafImagePage(page: Page, dark: Boolean, zoom: Float, onZoom: (Float) -> Unit) {
     val ctx = LocalContext.current
     var bmp by remember(page.number, dark) { mutableStateOf<Bitmap?>(null) }
     var failed by remember(page.number, dark) { mutableStateOf(false) }
@@ -976,12 +1003,19 @@ fun MushafImagePage(page: Page, dark: Boolean) {
             shape = RoundedCornerShape(18.dp),
             color = if (dark) Color(0xFF0D0F12) else Color.White
         ) {
-            Image(
-                bitmap = image.asImageBitmap(),
-                contentDescription = "صفحة ${arabicNum(page.number)} من مصحف المدينة المنورة",
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Fit
-            )
+            ZoomablePage(
+                zoom = zoom,
+                onZoom = onZoom,
+                imageWidth = image.width,
+                imageHeight = image.height
+            ) {
+                Image(
+                    bitmap = image.asImageBitmap(),
+                    contentDescription = "صفحة ${arabicNum(page.number)} من مصحف المدينة المنورة",
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Fit
+                )
+            }
         }
         failed -> MushafTextPage(page)
         else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -991,6 +1025,98 @@ fun MushafImagePage(page: Page, dark: Boolean) {
                 Text("جارٍ تحميل صفحة ${arabicNum(page.number)}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
             }
         }
+    }
+}
+
+private const val MushafMaxZoom = 4f
+
+/** A mushaf page he can pinch or double tap to zoom, pannable to its edges once zoomed in.
+ *  While the page is at 1x a single finger is left alone so the pager still turns the page. */
+@Composable
+fun ZoomablePage(
+    zoom: Float,
+    onZoom: (Float) -> Unit,
+    imageWidth: Int,
+    imageHeight: Int,
+    content: @Composable () -> Unit
+) {
+    var scale by remember { mutableFloatStateOf(zoom.coerceIn(1f, MushafMaxZoom)) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    var box by remember { mutableStateOf(IntSize.Zero) }
+
+    fun drawnSize(): Pair<Float, Float> {
+        if (box.width == 0 || box.height == 0 || imageWidth == 0 || imageHeight == 0) return 0f to 0f
+        val fit = minOf(box.width.toFloat() / imageWidth.toFloat(), box.height.toFloat() / imageHeight.toFloat())
+        return imageWidth * fit to imageHeight * fit
+    }
+
+    fun clampOffset(o: Offset, s: Float): Offset {
+        val (w, h) = drawnSize()
+        val maxX = ((w * s) - box.width).coerceAtLeast(0f) / 2f
+        val maxY = ((h * s) - box.height).coerceAtLeast(0f) / 2f
+        return Offset(o.x.coerceIn(-maxX, maxX), o.y.coerceIn(-maxY, maxY))
+    }
+
+    fun applyScale(s: Float) {
+        val next = s.coerceIn(1f, MushafMaxZoom)
+        scale = next
+        offset = if (next <= 1.001f) Offset.Zero else clampOffset(offset, next)
+    }
+
+    // A page that opens later picks up the level he chose on an earlier page.
+    LaunchedEffect(zoom) {
+        val z = zoom.coerceIn(1f, MushafMaxZoom)
+        if (kotlin.math.abs(z - scale) > 0.001f) applyScale(z)
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .onSizeChanged { box = it }
+            .pointerInput(Unit) {
+                awaitEachGesture {
+                    awaitFirstDown(requireUnconsumed = false)
+                    while (true) {
+                        val event = awaitPointerEvent()
+                        val pressed = event.changes.count { it.pressed }
+                        if (pressed >= 2) {
+                            val zoomChange = event.calculateZoom()
+                            val panChange = event.calculatePan()
+                            val next = (scale * zoomChange).coerceIn(1f, MushafMaxZoom)
+                            if (next != scale || panChange != Offset.Zero) {
+                                scale = next
+                                offset = if (next <= 1.001f) Offset.Zero else clampOffset(offset + panChange, next)
+                            }
+                            event.changes.forEach { if (it.pressed) it.consume() }
+                        } else if (pressed == 1 && scale > 1.001f) {
+                            val panChange = event.calculatePan()
+                            if (panChange != Offset.Zero) {
+                                offset = clampOffset(offset + panChange, scale)
+                                event.changes.forEach { if (it.pressed) it.consume() }
+                            }
+                        }
+                        if (pressed == 0) break
+                    }
+                    onZoom(scale)
+                }
+            }
+            .pointerInput(Unit) {
+                detectTapGestures(onDoubleTap = {
+                    applyScale(if (scale > 1.01f) 1f else 2.2f)
+                    onZoom(scale)
+                })
+            }
+    ) {
+        Box(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                    translationX = offset.x
+                    translationY = offset.y
+                }
+        ) { content() }
     }
 }
 
