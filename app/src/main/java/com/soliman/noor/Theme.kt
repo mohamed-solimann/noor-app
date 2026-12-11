@@ -31,6 +31,8 @@ object Prefs {
     private fun sp(ctx: Context) = ctx.getSharedPreferences("noor_settings", Context.MODE_PRIVATE)
     fun dark(ctx: Context): Boolean = sp(ctx).getBoolean("dark", false)
     fun setDark(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("dark", v).apply() }
+    fun reciter(ctx: Context): Int = sp(ctx).getInt("reciter", 7)
+    fun setReciter(ctx: Context, id: Int) { sp(ctx).edit().putInt("reciter", id).apply() }
 }
 
 private val light = lightColorScheme(

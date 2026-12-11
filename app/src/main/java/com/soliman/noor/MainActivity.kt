@@ -519,13 +519,16 @@ fun MushafScreen() {
     val pagerState = rememberPagerState(initialPage = start) { pages.size }
     var playing by remember { mutableStateOf(false) }
     var showJump by remember { mutableStateOf(false) }
+    var showReciters by remember { mutableStateOf(false) }
     var jumpText by remember { mutableStateOf("") }
+    var reciter by remember { mutableStateOf(Reciters.byId(Prefs.reciter(ctx))) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(pagerState.currentPage) {
         Progress.savePage(ctx, pagerState.currentPage + 1)
     }
+    LaunchedEffect(reciter) { player.reciter = reciter }
     DisposableEffect(Unit) { onDispose { player.stop() } }
 
     Box(Modifier.fillMaxSize()) {
@@ -536,6 +539,9 @@ fun MushafScreen() {
             ) {
                 Text("المصحف", color = MaterialTheme.colorScheme.onBackground, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
                 Spacer(Modifier.weight(1f))
+                IconButton(onClick = { showReciters = true }) {
+                    Icon(Icons.Rounded.RecordVoiceOver, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
                 IconButton(onClick = { showJump = true }) { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton(onClick = {
                     val page = pages[pagerState.currentPage]
@@ -586,6 +592,33 @@ fun MushafScreen() {
                     }
                 }
             }
+        }
+        if (showReciters) {
+            AlertDialog(
+                onDismissRequest = { showReciters = false },
+                title = { Text("اختر القارئ") },
+                text = {
+                    LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                        items(Reciters.all) { r ->
+                            Row(
+                                Modifier.fillMaxWidth().clickable {
+                                    reciter = r
+                                    Prefs.setReciter(ctx, r.id)
+                                    showReciters = false
+                                    player.stop()
+                                    playing = false
+                                }.padding(vertical = 12.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(r.label, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
+                                Spacer(Modifier.weight(1f))
+                                if (r.id == reciter.id) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+                    }
+                },
+                confirmButton = { TextButton(onClick = { showReciters = false }) { Text("تم") } }
+            )
         }
         if (showJump) {
             AlertDialog(

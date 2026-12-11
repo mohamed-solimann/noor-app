@@ -68,7 +68,28 @@ object Progress {
     fun hasStarted(ctx: Context): Boolean = sp(ctx).getLong("ts", 0L) > 0L
 }
 
+data class Reciter(val id: Int, val label: String, val base: String)
+
+object Reciters {
+    val all = listOf(
+        Reciter(7, "مشاري راشد العفاسي", "https://verses.quran.com/Alafasy/mp3/"),
+        Reciter(1, "عبد الباسط عبد الصمد (مجوّد)", "https://verses.quran.com/AbdulBaset/Mujawwad/mp3/"),
+        Reciter(2, "عبد الباسط عبد الصمد (مرتّل)", "https://verses.quran.com/AbdulBaset/Murattal/mp3/"),
+        Reciter(8, "محمد صديق المنشاوي (مجوّد)", "https://verses.quran.com/Minshawi/Mujawwad/mp3/"),
+        Reciter(9, "محمد صديق المنشاوي (مرتّل)", "https://verses.quran.com/Minshawi/Murattal/mp3/"),
+        Reciter(3, "عبد الرحمن السديس", "https://verses.quran.com/Sudais/mp3/"),
+        Reciter(10, "سعود الشريم", "https://verses.quran.com/Shuraym/mp3/"),
+        Reciter(4, "أبو بكر الشاطري", "https://verses.quran.com/Shatri/mp3/"),
+        Reciter(5, "هاني الرفاعي", "https://verses.quran.com/Rifai/mp3/"),
+        Reciter(6, "محمود خليل الحصري", "https://mirrors.quranicaudio.com/everyayah/Husary_64kbps/"),
+        Reciter(12, "محمود خليل الحصري (المعلّم)", "https://mirrors.quranicaudio.com/everyayah/Husary_Muallim_128kbps/"),
+        Reciter(11, "محمد الطبلاوي", "https://mirrors.quranicaudio.com/everyayah/Mohammad_al_Tablaway_128kbps/")
+    )
+    fun byId(id: Int): Reciter = all.firstOrNull { it.id == id } ?: all[0]
+}
+
 class AyahPlayer(private val ctx: Context) {
+    var reciter: Reciter = Reciters.all[0]
     private var mp: MediaPlayer? = null
     var current: Pair<Int, Int>? = null
         private set
@@ -79,7 +100,7 @@ class AyahPlayer(private val ctx: Context) {
     private fun url(surah: Int, ayah: Int): String {
         val s = surah.toString().padStart(3, '0')
         val a = ayah.toString().padStart(3, '0')
-        return "https://everyayah.com/data/Alafasy_128kbps/$s$a.mp3"
+        return reciter.base + "$s$a.mp3"
     }
 
     fun play(surah: Int, ayah: Int) {
