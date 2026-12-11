@@ -112,6 +112,38 @@ object Progress {
     }
 }
 
+/** A place he marked in the mushaf: the page he was on, and when he marked it. */
+data class Bookmark(val page: Int, val addedAt: Long)
+
+object Bookmarks {
+    private const val P = "noor_bookmarks"
+
+    private fun sp(ctx: Context) = ctx.getSharedPreferences(P, Context.MODE_PRIVATE)
+
+    /** Newest first. */
+    fun all(ctx: Context): List<Bookmark> =
+        (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).mapNotNull { raw ->
+            val page = raw.split('|').firstOrNull()?.toIntOrNull() ?: return@mapNotNull null
+            Bookmark(page, raw.split('|').getOrNull(1)?.toLongOrNull() ?: 0L)
+        }.sortedByDescending { it.addedAt }
+
+    fun has(ctx: Context, page: Int): Boolean = all(ctx).any { it.page == page }
+
+    /** One bookmark per page: marking a page again just moves it to the top. */
+    fun add(ctx: Context, page: Int) {
+        val cur = (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).toMutableSet()
+        cur.removeAll { it.split('|').firstOrNull()?.toIntOrNull() == page }
+        cur.add("$page|${System.currentTimeMillis()}")
+        sp(ctx).edit().putStringSet("list", cur).apply()
+    }
+
+    fun remove(ctx: Context, page: Int) {
+        val cur = (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).toMutableSet()
+        cur.removeAll { it.split('|').firstOrNull()?.toIntOrNull() == page }
+        sp(ctx).edit().putStringSet("list", cur).apply()
+    }
+}
+
 data class Reciter(val id: Int, val label: String, val base: String)
 
 object Reciters {

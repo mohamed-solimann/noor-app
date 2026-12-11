@@ -52,6 +52,9 @@ object Prefs {
     // Zoom level chosen for the mushaf pages, shared by every page until he changes it.
     fun mushafZoom(ctx: Context): Float = sp(ctx).getFloat("mushaf_zoom", 1f).coerceIn(1f, 4f)
     fun setMushafZoom(ctx: Context, v: Float) { sp(ctx).edit().putFloat("mushaf_zoom", v.coerceIn(1f, 4f)).apply() }
+    // Reading-only mode of the mushaf (everything hidden but the page), remembered until he changes it.
+    fun mushafImmersive(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_immersive", false)
+    fun setMushafImmersive(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("mushaf_immersive", v).apply() }
 }
 
 private val light = lightColorScheme(

@@ -60,6 +60,10 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalDensity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -89,6 +93,18 @@ fun arabicNum(n: Int): String {
     return n.toString().map { d[it - '0'] }.joinToString("")
 }
 
+/** The Activity behind a Context, so reading-only mode can hide the system bars too. */
+fun Context.findActivity(): android.app.Activity? {
+    var c: Context? = this
+    while (c is android.content.ContextWrapper) {
+        if (c is android.app.Activity) return c
+        val next = c.baseContext
+        if (next === c) return null
+        c = next
+    }
+    return null
+}
+
 fun deviceLocation(ctx: Context): Pair<Double, Double> {
     return try {
         val fine = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -107,6 +123,9 @@ fun NoorApp() {
     var dark by remember { mutableStateOf(Prefs.dark(ctx)) }
     NoorTheme(darkTheme = dark) {
         var tab by remember { mutableIntStateOf(0) }
+        // Set by the mushaf reader while it is in reading-only mode, so the app's bottom bar
+        // gets out of the way and the page has the whole screen.
+        var mushafOnly by remember { mutableStateOf(false) }
         var coords by remember { mutableStateOf(deviceLocation(ctx)) }
         val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
             coords = deviceLocation(ctx)
@@ -120,6 +139,7 @@ fun NoorApp() {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
+                if (!(tab == 1 && mushafOnly)) {
                 Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 14.dp) {
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                         val items = listOf(
@@ -146,12 +166,13 @@ fun NoorApp() {
                         }
                     }
                 }
+                }
             }
         ) { pad ->
             Box(Modifier.padding(pad).fillMaxSize()) {
                 when (tab) {
                     0 -> HomeScreen(coords, onOpenMushaf = { tab = 1 })
-                    1 -> MushafScreen()
+                    1 -> MushafScreen(onImmersiveChange = { mushafOnly = it })
                     2 -> QiblaScreen(coords)
                     3 -> AdhkarScreen()
                     else -> MoreScreen(dark, onToggleDark = { dark = it; Prefs.setDark(ctx, it) })
@@ -678,6 +699,12 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
     val surahs = remember { QuranRepo.all(ctx) }
     val pages = remember { QuranRepo.pages(ctx) }
     val last = remember { Progress.lastPage(ctx) }
+    var bmVersion by remember { mutableIntStateOf(0) }
+    val bookmarks = remember(bmVersion) { Bookmarks.all(ctx) }
+    fun surahNameOfPage(p: Int): String {
+        val pg = pages.getOrNull(p - 1) ?: return ""
+        return surahs.getOrNull(pg.surah - 1)?.name ?: ""
+    }
     var q by remember { mutableStateOf("") }
     val filtered = remember(q) {
         if (q.isBlank()) surahs else surahs.filter { it.name.contains(q) || it.english.contains(q, true) || it.number.toString() == q }
@@ -699,6 +726,44 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
                     Text("صفحة ${arabicNum(last)}", color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), fontSize = 13.sp)
                 }
                 Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+        }
+        if (bookmarks.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Rounded.Bookmarks, null, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    "العلامات (${arabicNum(bookmarks.size)})",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold
+                )
+            }
+            Spacer(Modifier.height(4.dp))
+            Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
+                bookmarks.forEach { b ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                            .clickable { onContinue(b.page - 1) }.padding(horizontal = 8.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            "صفحة ${arabicNum(b.page)}",
+                            color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(surahNameOfPage(b.page), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Spacer(Modifier.weight(1f))
+                        IconButton(onClick = { Bookmarks.remove(ctx, b.page); bmVersion++ }, modifier = Modifier.size(32.dp)) {
+                            Icon(
+                                Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
         Spacer(Modifier.height(16.dp))
@@ -747,7 +812,7 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
 }
 
 @Composable
-fun MushafScreen() {
+fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     val ctx = LocalContext.current
     val pages = remember { QuranRepo.pages(ctx) }
     val surahs = remember { QuranRepo.all(ctx) }
@@ -764,11 +829,43 @@ fun MushafScreen() {
     val imageMode = remember { Prefs.mushafImages(ctx) }
     // One zoom level for the whole mushaf, remembered across pages and restarts.
     var zoom by remember { mutableFloatStateOf(Prefs.mushafZoom(ctx)) }
+    // Reading-only mode (only the page on screen) and the bookmark list, both remembered.
+    var immersive by remember { mutableStateOf(Prefs.mushafImmersive(ctx)) }
+    var showBookmarks by remember { mutableStateOf(false) }
+    var bmVersion by remember { mutableIntStateOf(0) }
+    val bookmarkList = remember(bmVersion) { Bookmarks.all(ctx) }
     val darkTheme = remember { Prefs.dark(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(reciter) { player.reciter = reciter }
+
+    // Reading-only mode hides the app bars and the phone's status/navigation bars; leaving it
+    // (or the reader) puts everything back.
+    LaunchedEffect(immersive, inReader) {
+        val only = immersive && inReader
+        onImmersiveChange(only)
+        val act = ctx.findActivity()
+        if (act != null) {
+            val controller = WindowCompat.getInsetsController(act.window, act.window.decorView)
+            if (only) {
+                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(WindowInsetsCompat.Type.systemBars())
+            } else {
+                controller.show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            onImmersiveChange(false)
+            val act = ctx.findActivity()
+            if (act != null) {
+                WindowCompat.getInsetsController(act.window, act.window.decorView)
+                    .show(WindowInsetsCompat.Type.systemBars())
+            }
+        }
+    }
 
     LaunchedEffect(Unit) {
         Progress.migrateWird(ctx)
@@ -824,10 +921,18 @@ fun MushafScreen() {
         }
     }
 
-    BackHandler { player.stop(); playing = false; inReader = false }
+    BackHandler {
+        if (immersive) {
+            immersive = false
+            Prefs.setMushafImmersive(ctx, false)
+        } else {
+            player.stop(); playing = false; inReader = false
+        }
+    }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
+            if (!immersive) {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -892,6 +997,7 @@ fun MushafScreen() {
                     }
                 }
             }
+            }
             Box(Modifier.weight(1f).fillMaxWidth()) {
                 // The mushaf turns right to left: the pager's layout direction is pinned to RTL so
                 // the next page is the one revealed by dragging the page rightward (it slides in
@@ -903,32 +1009,120 @@ fun MushafScreen() {
                         pageSpacing = 12.dp
                     ) { index ->
                         if (imageMode) {
-                            MushafImagePage(pages[index], darkTheme, zoom) { z ->
-                                if (kotlin.math.abs(z - zoom) > 0.001f) {
-                                    zoom = z
-                                    Prefs.setMushafZoom(ctx, z)
+                            MushafImagePage(
+                                page = pages[index],
+                                dark = darkTheme,
+                                zoom = zoom,
+                                onZoom = { z ->
+                                    if (kotlin.math.abs(z - zoom) > 0.001f) {
+                                        zoom = z
+                                        Prefs.setMushafZoom(ctx, z)
+                                    }
+                                },
+                                onNextPage = {
+                                    scope.launch { pagerState.animateScrollToPage((index + 1).coerceAtMost(pages.size - 1)) }
+                                },
+                                onPreviousPage = {
+                                    scope.launch { pagerState.animateScrollToPage((index - 1).coerceAtLeast(0)) }
                                 }
-                            }
+                            )
                         } else MushafTextPage(pages[index])
                     }
                 }
             }
+            if (!immersive) {
             Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) } }) {
-                        Text("السابق", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        MushafAction(
+                            icon = Icons.Rounded.BookmarkAdd,
+                            label = "علامة",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        ) {
+                            val page = pagerState.currentPage + 1
+                            Bookmarks.add(ctx, page)
+                            bmVersion++
+                            android.widget.Toast.makeText(
+                                ctx, "تمت إضافة علامة عند صفحة ${arabicNum(page)}", android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        MushafAction(
+                            icon = Icons.Rounded.Bookmarks,
+                            label = "العلامات",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        ) { showBookmarks = true }
+                        Spacer(Modifier.width(10.dp))
+                        MushafAction(
+                            icon = Icons.Rounded.Fullscreen,
+                            label = "قراءة فقط",
+                            tint = MaterialTheme.colorScheme.primary
+                        ) {
+                            immersive = true
+                            Prefs.setMushafImmersive(ctx, true)
+                        }
                     }
-                    Spacer(Modifier.weight(1f))
-                    Text("صفحة ${arabicNum(pagerState.currentPage + 1)} من ٦٠٤", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
-                    Spacer(Modifier.weight(1f))
-                    TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage + 1).coerceAtMost(pages.size - 1)) } }) {
-                        Text("التالي", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) } }) {
+                            Text("السابق", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                        }
+                        Spacer(Modifier.weight(1f))
+                        Text("صفحة ${arabicNum(pagerState.currentPage + 1)} من ٦٠٤", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                        Spacer(Modifier.weight(1f))
+                        TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage + 1).coerceAtMost(pages.size - 1)) } }) {
+                            Text("التالي", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
             }
+            }
+        }
+        if (immersive) {
+            // The way back out of reading-only mode: one small button over the page.
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.80f),
+                shadowElevation = 3.dp,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(14.dp).size(44.dp)
+                    .clickable {
+                        immersive = false
+                        Prefs.setMushafImmersive(ctx, false)
+                    }
+            ) {
+                Box(contentAlignment = Alignment.Center) {
+                    Icon(
+                        Icons.Rounded.FullscreenExit,
+                        contentDescription = "خروج من وضع القراءة فقط",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(22.dp)
+                    )
+                }
+            }
+        }
+        if (showBookmarks) {
+            BookmarksDialog(
+                bookmarks = bookmarkList,
+                titleOf = { p ->
+                    val pg = pages.getOrNull(p - 1)
+                    "سورة " + (surahs.getOrNull((pg?.surah ?: 1) - 1)?.name ?: "")
+                },
+                onJump = { p ->
+                    showBookmarks = false
+                    scope.launch { pagerState.scrollToPage((p - 1).coerceIn(0, pages.size - 1)) }
+                },
+                onDelete = { p ->
+                    Bookmarks.remove(ctx, p)
+                    bmVersion++
+                },
+                onDismiss = { showBookmarks = false }
+            )
         }
         if (showReciters) {
             AlertDialog(
@@ -983,7 +1177,14 @@ fun MushafScreen() {
 }
 
 @Composable
-fun MushafImagePage(page: Page, dark: Boolean, zoom: Float, onZoom: (Float) -> Unit) {
+fun MushafImagePage(
+    page: Page,
+    dark: Boolean,
+    zoom: Float,
+    onZoom: (Float) -> Unit,
+    onNextPage: () -> Unit,
+    onPreviousPage: () -> Unit
+) {
     val ctx = LocalContext.current
     var bmp by remember(page.number, dark) { mutableStateOf<Bitmap?>(null) }
     var failed by remember(page.number, dark) { mutableStateOf(false) }
@@ -1007,7 +1208,9 @@ fun MushafImagePage(page: Page, dark: Boolean, zoom: Float, onZoom: (Float) -> U
                 zoom = zoom,
                 onZoom = onZoom,
                 imageWidth = image.width,
-                imageHeight = image.height
+                imageHeight = image.height,
+                onNextPage = onNextPage,
+                onPreviousPage = onPreviousPage
             ) {
                 Image(
                     bitmap = image.asImageBitmap(),
@@ -1031,18 +1234,26 @@ fun MushafImagePage(page: Page, dark: Boolean, zoom: Float, onZoom: (Float) -> U
 private const val MushafMaxZoom = 4f
 
 /** A mushaf page he can pinch or double tap to zoom, pannable to its edges once zoomed in.
- *  While the page is at 1x a single finger is left alone so the pager still turns the page. */
+ *  While the page is at 1x a single finger is left alone so the pager still turns the page.
+ *  While zoomed in, a one finger drag pans the page until it reaches its edge; pulling further
+ *  past that edge turns the page, so page turning still works at any zoom level. */
 @Composable
 fun ZoomablePage(
     zoom: Float,
     onZoom: (Float) -> Unit,
     imageWidth: Int,
     imageHeight: Int,
+    onNextPage: () -> Unit,
+    onPreviousPage: () -> Unit,
     content: @Composable () -> Unit
 ) {
     var scale by remember { mutableFloatStateOf(zoom.coerceIn(1f, MushafMaxZoom)) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var box by remember { mutableStateOf(IntSize.Zero) }
+    // How far this gesture has pulled past the edge of the page, and whether it already turned one.
+    var edgePull by remember { mutableFloatStateOf(0f) }
+    var turnedThisGesture by remember { mutableStateOf(false) }
+    val edgeTurnPx = with(LocalDensity.current) { 56.dp.toPx() }
 
     fun drawnSize(): Pair<Float, Float> {
         if (box.width == 0 || box.height == 0 || imageWidth == 0 || imageHeight == 0) return 0f to 0f
@@ -1076,6 +1287,8 @@ fun ZoomablePage(
             .pointerInput(Unit) {
                 awaitEachGesture {
                     awaitFirstDown(requireUnconsumed = false)
+                    edgePull = 0f
+                    turnedThisGesture = false
                     while (true) {
                         val event = awaitPointerEvent()
                         val pressed = event.changes.count { it.pressed }
@@ -1087,12 +1300,33 @@ fun ZoomablePage(
                                 scale = next
                                 offset = if (next <= 1.001f) Offset.Zero else clampOffset(offset + panChange, next)
                             }
+                            edgePull = 0f
                             event.changes.forEach { if (it.pressed) it.consume() }
                         } else if (pressed == 1 && scale > 1.001f) {
                             val panChange = event.calculatePan()
                             if (panChange != Offset.Zero) {
-                                offset = clampOffset(offset + panChange, scale)
+                                val wanted = offset + panChange
+                                val clamped = clampOffset(wanted, scale)
+                                offset = clamped
+                                // Whatever the clamp refused is a pull past the edge of the page.
+                                // Only a sideways drag counts, so a vertical pan never flips the page.
+                                val pastEdge = wanted.x - clamped.x
+                                val sideways = kotlin.math.abs(panChange.x) > kotlin.math.abs(panChange.y)
+                                edgePull = if (sideways && kotlin.math.abs(pastEdge) > 0.5f) edgePull + pastEdge else 0f
                                 event.changes.forEach { if (it.pressed) it.consume() }
+                                if (!turnedThisGesture) {
+                                    // Pulling rightward past the left edge of the page is the same
+                                    // direction that turns forward in the right-to-left pager.
+                                    if (edgePull > edgeTurnPx) {
+                                        turnedThisGesture = true
+                                        edgePull = 0f
+                                        onNextPage()
+                                    } else if (edgePull < -edgeTurnPx) {
+                                        turnedThisGesture = true
+                                        edgePull = 0f
+                                        onPreviousPage()
+                                    }
+                                }
                             }
                         }
                         if (pressed == 0) break
@@ -1118,6 +1352,74 @@ fun ZoomablePage(
                 }
         ) { content() }
     }
+}
+
+/** One compact labelled action in the mushaf's bottom bar. */
+@Composable
+fun MushafAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tint: Color, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .clickable { onClick() }
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(18.dp))
+        Spacer(Modifier.width(5.dp))
+        Text(label, color = tint, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable
+fun BookmarksDialog(
+    bookmarks: List<Bookmark>,
+    titleOf: (Int) -> String,
+    onJump: (Int) -> Unit,
+    onDelete: (Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("العلامات المحفوظة") },
+        text = {
+            if (bookmarks.isEmpty()) {
+                Text(
+                    "لا توجد علامات بعد. اضغط زر علامة وأنت على الصفحة التي تريد الرجوع إليها.",
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp
+                )
+            } else {
+                LazyColumn(Modifier.heightIn(max = 380.dp)) {
+                    items(bookmarks, key = { it.page }) { b ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                                .clickable { onJump(b.page) }.padding(vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "صفحة ${arabicNum(b.page)}",
+                                    color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
+                                )
+                                Text(titleOf(b.page), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                            }
+                            IconButton(onClick = { onDelete(b.page) }, modifier = Modifier.size(36.dp)) {
+                                Icon(
+                                    Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("تم") } }
+    )
 }
 
 @Composable
