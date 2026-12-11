@@ -777,10 +777,11 @@ fun MushafScreen() {
         todayPages = Progress.todayPages(ctx)
     }
 
-    // Keep the current page and its neighbours on disk so turning pages works offline.
+    // Keep the pages next to the current one on disk so turning pages works offline.
+    // The page on screen is left to MushafImagePage, so it never waits behind a neighbour.
     LaunchedEffect(pagerState.currentPage, inReader, imageMode) {
         if (!inReader || !imageMode) return@LaunchedEffect
-        val around = listOf(pagerState.currentPage - 1, pagerState.currentPage, pagerState.currentPage + 1)
+        val around = listOf(pagerState.currentPage - 1, pagerState.currentPage + 1)
         withContext(Dispatchers.IO) {
             around.forEach { i -> if (i in pages.indices) MushafPages.ensure(ctx, pages[i].number, darkTheme) }
         }
