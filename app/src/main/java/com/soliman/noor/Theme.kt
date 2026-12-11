@@ -8,6 +8,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -27,11 +29,23 @@ val Mint = Color(0xFF9FD9B6)
 val TextMain = Color(0xFFF1F4F0)
 val TextDim = Color(0xFF9FB2A6)
 
+val Cairo = FontFamily(
+    Font(R.font.cairo_regular, FontWeight.Normal),
+    Font(R.font.cairo_semibold, FontWeight.SemiBold),
+    Font(R.font.cairo_bold, FontWeight.Bold)
+)
+
 object Prefs {
     private fun sp(ctx: Context) = ctx.getSharedPreferences("noor_settings", Context.MODE_PRIVATE)
     fun dark(ctx: Context): Boolean = sp(ctx).getBoolean("dark", false)
     fun setDark(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("dark", v).apply() }
     fun reciter(ctx: Context): Int = sp(ctx).getInt("reciter", 7)
+    fun city(ctx: Context): Int = sp(ctx).getInt("city", 0)
+    fun setCity(ctx: Context, i: Int) { sp(ctx).edit().putInt("city", i).apply() }
+    fun method(ctx: Context): Int = sp(ctx).getInt("method", 0)
+    fun setMethod(ctx: Context, i: Int) { sp(ctx).edit().putInt("method", i).apply() }
+    fun wirdTarget(ctx: Context): Int = sp(ctx).getInt("wird", 2)
+    fun setWirdTarget(ctx: Context, n: Int) { sp(ctx).edit().putInt("wird", n).apply() }
     fun setReciter(ctx: Context, id: Int) { sp(ctx).edit().putInt("reciter", id).apply() }
 }
 
@@ -70,17 +84,21 @@ private val dark = darkColorScheme(
 )
 
 private val type = Typography(
-    displaySmall = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold),
-    headlineMedium = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold),
-    headlineSmall = TextStyle(fontSize = 24.sp, fontWeight = FontWeight.Bold),
-    titleLarge = TextStyle(fontSize = 20.sp, fontWeight = FontWeight.Bold),
-    titleMedium = TextStyle(fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
-    bodyLarge = TextStyle(fontSize = 17.sp),
-    bodyMedium = TextStyle(fontSize = 15.sp),
-    labelLarge = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+    displaySmall = TextStyle(fontFamily = Cairo, fontSize = 36.sp, fontWeight = FontWeight.ExtraBold),
+    headlineMedium = TextStyle(fontFamily = Cairo, fontSize = 28.sp, fontWeight = FontWeight.Bold),
+    headlineSmall = TextStyle(fontFamily = Cairo, fontSize = 24.sp, fontWeight = FontWeight.Bold),
+    titleLarge = TextStyle(fontFamily = Cairo, fontSize = 20.sp, fontWeight = FontWeight.Bold),
+    titleMedium = TextStyle(fontFamily = Cairo, fontSize = 17.sp, fontWeight = FontWeight.SemiBold),
+    bodyLarge = TextStyle(fontFamily = Cairo, fontSize = 17.sp),
+    bodyMedium = TextStyle(fontFamily = Cairo, fontSize = 15.sp),
+    labelLarge = TextStyle(fontFamily = Cairo, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
 )
 
 @Composable
 fun NoorTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = if (darkTheme) dark else light, typography = type, content = content)
+    MaterialTheme(colorScheme = if (darkTheme) dark else light, typography = type) {
+        androidx.compose.runtime.CompositionLocalProvider(
+            androidx.compose.material3.LocalTextStyle provides TextStyle(fontFamily = Cairo)
+        ) { content() }
+    }
 }

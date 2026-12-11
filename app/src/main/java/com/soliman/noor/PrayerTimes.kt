@@ -66,7 +66,7 @@ object PrayerCalc {
         return darccos(c) / 15.0
     }
 
-    fun times(cal: Calendar, lat: Double, lng: Double, fajrAngle: Double = 19.5, ishaAngle: Double = 17.5): List<Prayer> {
+    fun times(cal: Calendar, lat: Double, lng: Double, fajrAngle: Double = 19.5, ishaAngle: Double = 17.5, ishaMinutes: Int = 0): List<Prayer> {
         val jd = julian(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH)) - lng / (15.0 * 24.0)
         val sp = sunPosition(jd)
         val decl = sp.first
@@ -76,7 +76,7 @@ object PrayerCalc {
         val fajr = dhuhr - timeForAngle(fajrAngle, lat, decl)
         val sunrise = dhuhr - timeForAngle(0.833, lat, decl)
         val maghrib = dhuhr + timeForAngle(0.833, lat, decl)
-        val isha = dhuhr + timeForAngle(ishaAngle, lat, decl)
+        val isha = if (ishaMinutes > 0) maghrib + ishaMinutes / 60.0 else dhuhr + timeForAngle(ishaAngle, lat, decl)
         val asrAngle = -Math.toDegrees(atan(1.0 / (1.0 + dtan(abs(lat - decl)))))
         val asr = dhuhr + timeForAngle(asrAngle, lat, decl)
         return listOf(

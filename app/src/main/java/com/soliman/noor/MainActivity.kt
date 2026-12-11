@@ -21,6 +21,9 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -195,7 +198,12 @@ fun WeekStrip(ctx: Context) {
 fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
     val ctx = LocalContext.current
     val cal = remember { Calendar.getInstance() }
-    val times = remember(coords) { PrayerCalc.times(cal, coords.first, coords.second) }
+    val cityIdx = Prefs.city(ctx)
+    val methodIdx = Prefs.method(ctx)
+    val loc = remember(cityIdx, coords) { PrayerConfig.resolve(ctx, coords) }
+    val method = remember(methodIdx) { PrayerConfig.method(ctx) }
+    val cityName = PrayerConfig.cities.getOrNull(cityIdx)?.name ?: "موقعي الحالي"
+    val times = remember(loc, method) { PrayerCalc.times(cal, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes) }
     val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
     val nextPair = PrayerCalc.next(times, nowMin)
     val next = nextPair.first
@@ -225,6 +233,12 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                                 Text(ArabicDate.today(), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
                                 Spacer(Modifier.height(2.dp))
                                 Text(Hijri.today(), color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
+                                Spacer(Modifier.height(2.dp))
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    Icon(Icons.Rounded.Place, null, tint = Color.White.copy(alpha = 0.75f), modifier = Modifier.size(13.dp))
+                                    Spacer(Modifier.width(4.dp))
+                                    Text(cityName, color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp)
+                                }
                             }
                             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f)) {
@@ -407,8 +421,30 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
 }
 
 @Composable
+fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, value: String, onClick: () -> Unit) {
+    Surface(
+        shape = RoundedCornerShape(22.dp),
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.fillMaxWidth().clickable { onClick() }
+    ) {
+        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(12.dp))
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, modifier = Modifier.weight(1f))
+            Text(value, color = MaterialTheme.colorScheme.primary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Spacer(Modifier.width(4.dp))
+            Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
+        }
+    }
+}
+
+@Composable
 fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
     val ctx = LocalContext.current
+    var pickCity by remember { mutableStateOf(false) }
+    var pickMethod by remember { mutableStateOf(false) }
+    var pickWird by remember { mutableStateOf(false) }
+    var refresh by remember { mutableIntStateOf(0) }
     val points = remember { Tracker.totalPoints(ctx) }
     val streak = remember { Tracker.streak(ctx) }
     val week = remember { Tracker.weekCount(ctx) }
@@ -437,6 +473,29 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
         item { TasbihCard() }
         item {
             Spacer(Modifier.height(18.dp))
+            Text("الإعدادات", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+            Spacer(Modifier.height(10.dp))
+            SettingRow(
+                icon = Icons.Rounded.Place,
+                title = "المدينة",
+                value = PrayerConfig.cities.getOrNull(Prefs.city(ctx))?.name ?: "موقعي الحالي",
+                onClick = { pickCity = true }
+            )
+            Spacer(Modifier.height(8.dp))
+            SettingRow(
+                icon = Icons.Rounded.Calculate,
+                title = "طريقة حساب المواقيت",
+                value = PrayerConfig.method(ctx).name,
+                onClick = { pickMethod = true }
+            )
+            Spacer(Modifier.height(8.dp))
+            SettingRow(
+                icon = Icons.Rounded.AutoStories,
+                title = "الورد اليومي",
+                value = "${arabicNum(Prefs.wirdTarget(ctx))} صفحة",
+                onClick = { pickWird = true }
+            )
+            Spacer(Modifier.height(18.dp))
             Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(if (dark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -447,6 +506,79 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
             }
             Spacer(Modifier.height(24.dp))
         }
+    }
+    if (pickCity) {
+        AlertDialog(
+            onDismissRequest = { pickCity = false },
+            title = { Text("اختر المدينة") },
+            text = {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(PrayerConfig.cities.size) { i ->
+                        val c = PrayerConfig.cities[i]
+                        Row(
+                            Modifier.fillMaxWidth().clickable {
+                                Prefs.setCity(ctx, i); pickCity = false; refresh++
+                            }.padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(c.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
+                            Spacer(Modifier.weight(1f))
+                            if (Prefs.city(ctx) == i) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { pickCity = false }) { Text("تم") } }
+        )
+    }
+    if (pickMethod) {
+        AlertDialog(
+            onDismissRequest = { pickMethod = false },
+            title = { Text("طريقة الحساب") },
+            text = {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(PrayerConfig.methods.size) { i ->
+                        val mm = PrayerConfig.methods[i]
+                        Row(
+                            Modifier.fillMaxWidth().clickable {
+                                Prefs.setMethod(ctx, i); pickMethod = false; refresh++
+                            }.padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(mm.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp)
+                            Spacer(Modifier.weight(1f))
+                            if (Prefs.method(ctx) == i) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { pickMethod = false }) { Text("تم") } }
+        )
+    }
+    if (pickWird) {
+        AlertDialog(
+            onDismissRequest = { pickWird = false },
+            title = { Text("الورد اليومي (صفحات)") },
+            text = {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    listOf(1, 2, 4, 5, 10).forEach { n ->
+                        Surface(
+                            shape = RoundedCornerShape(50),
+                            color = if (Prefs.wirdTarget(ctx) == n) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier.clickable { Prefs.setWirdTarget(ctx, n); pickWird = false; refresh++ }
+                        ) {
+                            Text(
+                                arabicNum(n),
+                                color = if (Prefs.wirdTarget(ctx) == n) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontSize = 16.sp, fontWeight = FontWeight.Bold,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = { TextButton(onClick = { pickWird = false }) { Text("تم") } }
+        )
     }
 }
 
@@ -512,32 +644,132 @@ fun TasbihCard() {
 }
 
 @Composable
+fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
+    val ctx = LocalContext.current
+    val surahs = remember { QuranRepo.all(ctx) }
+    val pages = remember { QuranRepo.pages(ctx) }
+    val last = remember { Progress.lastPage(ctx) }
+    var q by remember { mutableStateOf("") }
+    val filtered = remember(q) {
+        if (q.isBlank()) surahs else surahs.filter { it.name.contains(q) || it.english.contains(q, true) || it.number.toString() == q }
+    }
+    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+        Spacer(Modifier.height(12.dp))
+        Text("المصحف الشريف", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(12.dp))
+        Surface(
+            modifier = Modifier.fillMaxWidth().clickable { onContinue(last - 1) },
+            shape = RoundedCornerShape(24.dp),
+            color = MaterialTheme.colorScheme.primaryContainer
+        ) {
+            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text("كمّل من حيث وقفت", color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 17.sp, fontWeight = FontWeight.Bold)
+                    Text("صفحة ${arabicNum(last)}", color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), fontSize = 13.sp)
+                }
+                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            }
+        }
+        Spacer(Modifier.height(16.dp))
+        Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                Spacer(Modifier.width(8.dp))
+                BasicTextField(
+                    value = q,
+                    onValueChange = { q = it },
+                    singleLine = true,
+                    textStyle = androidx.compose.ui.text.TextStyle(
+                        color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp,
+                        fontFamily = Cairo
+                    ),
+                    modifier = Modifier.weight(1f),
+                    decorationBox = { inner ->
+                        if (q.isEmpty()) Text("ابحث باسم السورة أو رقمها", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
+                        inner()
+                    }
+                )
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        LazyColumn(Modifier.fillMaxSize()) {
+            items(filtered) { s ->
+                Row(
+                    Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(16.dp))
+                        .clickable { onPick(s.number) }.padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(Modifier.size(38.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                        Text(arabicNum(s.number), color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(s.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                        Text("${arabicNum(s.ayahs.size)} آية • ${if (s.type == "Medinan") "مدنية" else "مكية"}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                    }
+                    Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun MushafScreen() {
     val ctx = LocalContext.current
     val pages = remember { QuranRepo.pages(ctx) }
-    val start = remember { (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1) }
-    val pagerState = rememberPagerState(initialPage = start) { pages.size }
+    val surahs = remember { QuranRepo.all(ctx) }
+    var inReader by remember { mutableStateOf(false) }
+    val pagerState = rememberPagerState(initialPage = (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1)) { pages.size }
     var playing by remember { mutableStateOf(false) }
     var showJump by remember { mutableStateOf(false) }
     var showReciters by remember { mutableStateOf(false) }
     var jumpText by remember { mutableStateOf("") }
     var reciter by remember { mutableStateOf(Reciters.byId(Prefs.reciter(ctx))) }
+    var todayPages by remember { mutableIntStateOf(Progress.todayPages(ctx)) }
+    val wirdTarget = remember { Prefs.wirdTarget(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(pagerState.currentPage) {
-        Progress.savePage(ctx, pagerState.currentPage + 1)
-    }
     LaunchedEffect(reciter) { player.reciter = reciter }
+    LaunchedEffect(pagerState.currentPage, inReader) {
+        if (inReader) {
+            Progress.savePage(ctx, pagerState.currentPage + 1)
+            Progress.addPageRead(ctx, pagerState.currentPage + 1)
+            todayPages = Progress.todayPages(ctx)
+        }
+    }
     DisposableEffect(Unit) { onDispose { player.stop() } }
+
+    if (!inReader) {
+        MushafIndex(
+            onContinue = { page -> scope.launch { pagerState.scrollToPage(page.coerceIn(0, pages.size - 1)); inReader = true } },
+            onPick = { surah ->
+                val p = QuranRepo.pageOfSurah(ctx, surah)
+                scope.launch { pagerState.scrollToPage(p - 1); inReader = true }
+            }
+        )
+        return
+    }
+
+    BackHandler { player.stop(); playing = false; inReader = false }
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
             Row(
-                Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 8.dp),
+                Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("المصحف", color = MaterialTheme.colorScheme.onBackground, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                IconButton(onClick = { player.stop(); playing = false; inReader = false }) {
+                    Icon(Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Text(
+                    surahs.getOrNull(pages[pagerState.currentPage].surah - 1)?.name ?: "المصحف",
+                    color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.Bold
+                )
                 Spacer(Modifier.weight(1f))
                 IconButton(onClick = { showReciters = true }) {
                     Icon(Icons.Rounded.RecordVoiceOver, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -562,8 +794,33 @@ fun MushafScreen() {
                 }) {
                     Icon(
                         if (playing) Icons.Rounded.PauseCircle else Icons.Rounded.PlayCircle,
-                        null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(32.dp)
+                        null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp)
                     )
+                }
+            }
+            Surface(
+                color = MaterialTheme.colorScheme.surface,
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp)
+            ) {
+                Column(Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("ورد اليوم", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            "${arabicNum(minOf(todayPages, wirdTarget))} من ${arabicNum(wirdTarget)} صفحة",
+                            color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.weight(1f))
+                        if (todayPages >= wirdTarget) Text("خلصت الورد ✓", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(Modifier.height(6.dp))
+                    Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)) {
+                        Box(
+                            Modifier.fillMaxWidth((todayPages.toFloat() / wirdTarget.toFloat()).coerceIn(0f, 1f))
+                                .height(6.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary)
+                        )
+                    }
                 }
             }
             HorizontalPager(
@@ -575,17 +832,14 @@ fun MushafScreen() {
             }
             Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)) {
                 Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage + 1).coerceAtMost(pages.size - 1)) } }) {
                         Text("السابق", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
                     }
                     Spacer(Modifier.weight(1f))
-                    Text(
-                        "صفحة ${arabicNum(pagerState.currentPage + 1)} من ٦٠٤",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp
-                    )
+                    Text("صفحة ${arabicNum(pagerState.currentPage + 1)} من ٦٠٤", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
                     Spacer(Modifier.weight(1f))
                     TextButton(onClick = { scope.launch { pagerState.animateScrollToPage((pagerState.currentPage - 1).coerceAtLeast(0)) } }) {
                         Text("التالي", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
@@ -696,15 +950,16 @@ fun MushafPage(page: Page) {
                     append("﴾ ")
                 }
             }
-            Text(
-                body,
-                fontFamily = QuranFont,
-                fontSize = 23.sp,
-                lineHeight = 44.sp,
-                textAlign = TextAlign.Justify,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.weight(1f)
-            )
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                Text(
+                    body,
+                    fontFamily = QuranFont,
+                    fontSize = 21.sp,
+                    lineHeight = 40.sp,
+                    textAlign = TextAlign.Justify,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+            }
             Text(
                 arabicNum(page.number),
                 modifier = Modifier.fillMaxWidth(),

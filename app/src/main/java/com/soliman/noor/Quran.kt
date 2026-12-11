@@ -40,6 +40,22 @@ object QuranRepo {
         return list
     }
 
+    /** First page of a surah, computed from cumulative ayah counts. */
+    fun pageOfSurah(ctx: Context, surah: Int): Int {
+        val surahs = all(ctx)
+        val pages = pages(ctx)
+        var idx = 1
+        for (i in 0 until surah - 1) idx += surahs[i].ayahs.size
+        var acc = 1
+        for (pg in pages) {
+            val start = acc
+            val end = acc + pg.count - 1
+            if (idx in start..end) return pg.number
+            acc = end + 1
+        }
+        return 1
+    }
+
     /** Ayahs of a page as (surahNumber, ayahIndexZeroBased, text). */
     fun pageAyahs(ctx: Context, page: Page): List<Triple<Int, Int, String>> {
         val surahs = all(ctx)
@@ -66,6 +82,21 @@ object Progress {
         sp(ctx).edit().putInt("page", page).putLong("ts", System.currentTimeMillis()).apply()
     }
     fun hasStarted(ctx: Context): Boolean = sp(ctx).getLong("ts", 0L) > 0L
+
+    private fun todayKey(): String {
+        val c = java.util.Calendar.getInstance()
+        return String.format(java.util.Locale.US, "%04d-%02d-%02d",
+            c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH))
+    }
+
+    fun addPageRead(ctx: Context, page: Int) {
+        val key = "wird_" + todayKey()
+        val cur = sp(ctx).getStringSet(key, emptySet())?.toMutableSet() ?: mutableSetOf()
+        cur.add(page.toString())
+        sp(ctx).edit().putStringSet(key, cur).apply()
+    }
+
+    fun todayPages(ctx: Context): Int = sp(ctx).getStringSet("wird_" + todayKey(), emptySet())?.size ?: 0
 }
 
 data class Reciter(val id: Int, val label: String, val base: String)
