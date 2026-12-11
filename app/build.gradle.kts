@@ -12,7 +12,18 @@ android {
         versionCode = 2
         versionName = "1.1"
     }
+    signingConfigs {
+        create("stableDebug") {
+            storeFile = file("noor-debug.keystore")
+            storePassword = "noordebug"
+            keyAlias = "noordebug"
+            keyPassword = "noordebug"
+        }
+    }
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("stableDebug")
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
