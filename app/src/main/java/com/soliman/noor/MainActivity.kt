@@ -21,7 +21,6 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.clickable
@@ -30,6 +29,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -723,6 +723,7 @@ fun MushafScreen() {
     val pages = remember { QuranRepo.pages(ctx) }
     val surahs = remember { QuranRepo.all(ctx) }
     var inReader by remember { mutableStateOf(false) }
+    var pendingPage by remember { mutableStateOf<Int?>(null) }
     val pagerState = rememberPagerState(initialPage = (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1)) { pages.size }
     var playing by remember { mutableStateOf(false) }
     var showJump by remember { mutableStateOf(false) }
@@ -746,13 +747,27 @@ fun MushafScreen() {
 
     if (!inReader) {
         MushafIndex(
-            onContinue = { page -> scope.launch { pagerState.scrollToPage(page.coerceIn(0, pages.size - 1)); inReader = true } },
+            onContinue = { page ->
+                pendingPage = page.coerceIn(0, pages.size - 1)
+                inReader = true
+            },
             onPick = { surah ->
-                val p = QuranRepo.pageOfSurah(ctx, surah)
-                scope.launch { pagerState.scrollToPage(p - 1); inReader = true }
+                pendingPage = (QuranRepo.pageOfSurah(ctx, surah) - 1).coerceIn(0, pages.size - 1)
+                inReader = true
             }
         )
         return
+    }
+
+    LaunchedEffect(pendingPage, inReader) {
+        val target = pendingPage
+        if (target != null) {
+            pagerState.scrollToPage(target)
+            Progress.savePage(ctx, target + 1)
+            Progress.addPageRead(ctx, target + 1)
+            todayPages = Progress.todayPages(ctx)
+            pendingPage = null
+        }
     }
 
     BackHandler { player.stop(); playing = false; inReader = false }
