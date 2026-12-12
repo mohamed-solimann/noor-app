@@ -10,6 +10,9 @@ import java.net.URL
 data class Surah(val number: Int, val name: String, val english: String, val type: String, val ayahs: List<String>)
 data class Page(val number: Int, val surah: Int, val ayah: Int, val count: Int)
 
+/** Pages in the Madinah mushaf, so progress can be stated out of the whole book. */
+const val TOTAL_PAGES = 604
+
 object QuranRepo {
     private var loaded: List<Surah>? = null
     private var pages: List<Page>? = null
@@ -128,6 +131,7 @@ object Progress {
         val cur = sp(ctx).getStringSet(key, emptySet())?.toMutableSet() ?: mutableSetOf()
         cur.add(page.toString())
         sp(ctx).edit().putStringSet(key, cur).apply()
+        markRead(ctx, page)
     }
 
     fun todayPages(ctx: Context): Int = sp(ctx).getStringSet("wird_" + todayKey(), emptySet())?.size ?: 0
@@ -140,6 +144,54 @@ object Progress {
         if (sp(ctx).getInt("wird_ver", 0) < 2) {
             sp(ctx).edit().remove("wird_" + todayKey()).putInt("wird_ver", 2).apply()
         }
+    }
+
+    // ---- the daily wird is his to close ----
+    // Reaching the target only raises the question; the day counts as done when he says so,
+    // and saying "not yet" leaves it open so the counter keeps going.
+
+    fun wirdConfirmed(ctx: Context): Boolean = sp(ctx).getString("wird_done_day", null) == todayKey()
+
+    fun confirmWird(ctx: Context) {
+        sp(ctx).edit().putString("wird_done_day", todayKey()).putString("wird_asked_day", todayKey()).apply()
+    }
+
+    /** True once he has been asked today and answered "not yet", so he is not asked again today. */
+    fun wirdAsked(ctx: Context): Boolean = sp(ctx).getString("wird_asked_day", null) == todayKey()
+
+    fun markWirdAsked(ctx: Context) {
+        sp(ctx).edit().putString("wird_asked_day", todayKey()).apply()
+    }
+
+    // ---- how much of the whole mushaf he has read ----
+    // Every page that stayed on screen long enough to count is remembered for good in a set, so
+    // a page he comes back to is never counted twice and the total only grows.
+
+    fun markRead(ctx: Context, page: Int): Boolean {
+        val cur = sp(ctx).getStringSet("read_pages", emptySet())?.toMutableSet() ?: mutableSetOf()
+        if (!cur.add(page.toString())) return false
+        sp(ctx).edit().putStringSet("read_pages", cur).apply()
+        return true
+    }
+
+    fun pagesRead(ctx: Context): Int =
+        (sp(ctx).getStringSet("read_pages", emptySet())?.size ?: 0).coerceIn(0, TOTAL_PAGES)
+
+    /**
+     * Before 2.1 the pages he had read were only kept per day, one set per date. Fold every one of
+     * those days into the all-time set once, so the new progress view starts from what he has
+     * actually read instead of from zero.
+     */
+    fun migrateReadPages(ctx: Context) {
+        val prefs = sp(ctx)
+        if (prefs.getBoolean("read_seeded", false)) return
+        val read = (prefs.getStringSet("read_pages", emptySet()) ?: emptySet()).toMutableSet()
+        for ((k, v) in prefs.all) {
+            if (k.startsWith("wird_") && v is Set<*>) {
+                for (item in v) if (item is String) read.add(item)
+            }
+        }
+        prefs.edit().putStringSet("read_pages", read).putBoolean("read_seeded", true).apply()
     }
 }
 

@@ -48,7 +48,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -730,6 +732,56 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
                 Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
+        // How much of the whole mushaf he has read: every page that stayed on screen counts once,
+        // so the number only grows and a page he revisits is never counted twice.
+        val readPages = remember { Progress.pagesRead(ctx) }
+        Spacer(Modifier.height(12.dp))
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    Text(
+                        "تقدّمك في المصحف", color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 15.sp, fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        "${arabicNum(readPages * 100 / TOTAL_PAGES)}٪",
+                        color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Box(
+                    Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth((readPages.toFloat() / TOTAL_PAGES).coerceIn(0f, 1f))
+                            .height(8.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary)
+                    )
+                }
+                Spacer(Modifier.height(8.dp))
+                Row {
+                    Text(
+                        "قرأت ${arabicNum(readPages)} من ٦٠٤ صفحة",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        "فاضل ${arabicNum(TOTAL_PAGES - readPages)} صفحة",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                    )
+                }
+            }
+        }
         if (bookmarks.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -794,7 +846,7 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
             }
         }
         Spacer(Modifier.height(10.dp))
-        LazyColumn(Modifier.fillMaxSize()) {
+        LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
             items(filtered) { s ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(16.dp))
@@ -842,6 +894,12 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     var showBookmarks by remember { mutableStateOf(false) }
     var bmVersion by remember { mutableIntStateOf(0) }
     val bookmarkList = remember(bmVersion) { Bookmarks.all(ctx) }
+    // The ayat he marked, so the page can draw a highlight over them wherever they sit.
+    val bookmarkedAyahs = bookmarkList.filter { it.isAyah }
+    // The daily wird is his to close: reaching the target asks him, and only his own yes
+    // marks the day done. "Not yet" leaves it open and the counter keeps going.
+    var wirdDone by remember { mutableStateOf(Progress.wirdConfirmed(ctx)) }
+    var showWirdAsk by remember { mutableStateOf(false) }
     val darkTheme = remember { Prefs.dark(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
@@ -907,7 +965,13 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
 
     LaunchedEffect(Unit) {
         Progress.migrateWird(ctx)
+        Progress.migrateReadPages(ctx)
         todayPages = Progress.todayPages(ctx)
+    }
+
+    // The question is put to him once, the first time the counter reaches the target.
+    LaunchedEffect(todayPages, wirdDone, inReader) {
+        if (inReader && !wirdDone && todayPages >= wirdTarget && !Progress.wirdAsked(ctx)) showWirdAsk = true
     }
 
     // The resume pointer follows the page straight away...
@@ -1024,16 +1088,36 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                         Text("ورد اليوم", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
                         Spacer(Modifier.width(8.dp))
                         Text(
-                            "${arabicNum(minOf(todayPages, wirdTarget))} من ${arabicNum(wirdTarget)} صفحة",
+                            "${arabicNum(todayPages)} من ${arabicNum(wirdTarget)} صفحة",
                             color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.weight(1f))
-                        if (todayPages >= wirdTarget) Text("خلصت الورد ✓", color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                        when {
+                            wirdDone -> Text(
+                                "خلصت الورد ✓", color = MaterialTheme.colorScheme.primary,
+                                fontSize = 12.sp, fontWeight = FontWeight.Bold
+                            )
+                            todayPages >= wirdTarget -> Text(
+                                "خلصته؟",
+                                color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                modifier = Modifier.clip(RoundedCornerShape(50)).clickable {
+                                    Progress.confirmWird(ctx)
+                                    wirdDone = true
+                                }.padding(horizontal = 8.dp, vertical = 2.dp)
+                            )
+                            else -> Text(
+                                "فاضل ${arabicNum(wirdTarget - todayPages)} صفحة",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                            )
+                        }
                     }
                     Spacer(Modifier.height(6.dp))
                     Box(Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.surfaceVariant)) {
                         Box(
-                            Modifier.fillMaxWidth((todayPages.toFloat() / wirdTarget.toFloat()).coerceIn(0f, 1f))
+                            Modifier.fillMaxWidth(
+                                if (wirdDone) 1f else (todayPages.toFloat() / wirdTarget.toFloat()).coerceIn(0f, 1f)
+                            )
                                 .height(6.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary)
                         )
                     }
@@ -1051,10 +1135,17 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                         pageSpacing = 4.dp
                     ) { index ->
                         if (imageMode) {
+                            val pageNo = pages[index].number
+                            // The highlight of every ayah he marked on this page, in image pixels.
+                            val marks = remember(bmVersion, pageNo) {
+                                bookmarkedAyahs.filter { it.page == pageNo }
+                                    .flatMap { AyahBoxes.rectsOf(ctx, pageNo, it.surah, it.ayah).toList() }
+                            }
                             MushafImagePage(
                                 page = pages[index],
                                 dark = darkTheme,
                                 zoom = zoom,
+                                highlight = marks,
                                 onZoom = { z ->
                                     if (kotlin.math.abs(z - zoom) > 0.001f) {
                                         zoom = z
@@ -1183,6 +1274,33 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                     )
                 }
             }
+        }
+        if (showWirdAsk) {
+            AlertDialog(
+                onDismissRequest = {
+                    Progress.markWirdAsked(ctx)
+                    showWirdAsk = false
+                },
+                title = { Text("خلصت ورد النهاردة؟") },
+                text = {
+                    Text(
+                        "وصلت ${arabicNum(todayPages)} صفحة من ${arabicNum(wirdTarget)}. تحب أحسب ورد النهاردة خلص؟"
+                    )
+                },
+                confirmButton = {
+                    TextButton(onClick = {
+                        Progress.confirmWird(ctx)
+                        wirdDone = true
+                        showWirdAsk = false
+                    }) { Text("أيوه، خلصته") }
+                },
+                dismissButton = {
+                    TextButton(onClick = {
+                        Progress.markWirdAsked(ctx)
+                        showWirdAsk = false
+                    }) { Text("لسه مخلصتوش") }
+                }
+            )
         }
         if (showBookmarks) {
             BookmarksDialog(
@@ -1399,6 +1517,7 @@ fun MushafImagePage(
     onZoom: (Float) -> Unit,
     onNextPage: () -> Unit,
     onPreviousPage: () -> Unit,
+    highlight: List<FloatArray> = emptyList(),
     onPickAyah: (Int, Int) -> Unit = { _, _ -> }
 ) {
     val ctx = LocalContext.current
@@ -1427,6 +1546,11 @@ fun MushafImagePage(
                 imageHeight = image.height,
                 onNextPage = onNextPage,
                 onPreviousPage = onPreviousPage,
+                // A marked ayah carries a translucent wash so he can see where he left a mark:
+                // amber on the light page, mint on the dark one, always over the printed text.
+                highlightRects = highlight,
+                highlightFill = if (dark) Color(0x4D4ADE80) else Color(0x59FFC53D),
+                highlightStroke = if (dark) Color(0xCC4ADE80) else Color(0xB3E8A200),
                 onTapImage = { x, y ->
                     // The ayah under the finger, or the closest one when the tap lands between
                     // two lines or in the margin, so a tap on the page always answers.
@@ -1470,6 +1594,9 @@ fun ZoomablePage(
     imageHeight: Int,
     onNextPage: () -> Unit,
     onPreviousPage: () -> Unit,
+    highlightRects: List<FloatArray> = emptyList(),
+    highlightFill: Color = Color.Transparent,
+    highlightStroke: Color = Color.Transparent,
     onTapImage: (Float, Float) -> Unit = { _, _ -> },
     content: @Composable () -> Unit
 ) {
@@ -1633,7 +1760,32 @@ fun ZoomablePage(
                     translationX = offset.x
                     translationY = offset.y
                 }
-        ) { content() }
+        ) {
+            content()
+            // The highlight sits inside the same scaled box as the page, so it stays on the right
+            // ayah at every zoom level and moves with the page when he pans.
+            if (highlightRects.isNotEmpty() && box.width > 0 && box.height > 0 &&
+                imageWidth > 0 && imageHeight > 0
+            ) {
+                val fit = minOf(box.width.toFloat() / imageWidth.toFloat(), box.height.toFloat() / imageHeight.toFloat())
+                val drawnW = imageWidth * fit
+                val drawnH = imageHeight * fit
+                val left = (box.width - drawnW) / 2f
+                val top = (box.height - drawnH) / 2f
+                Canvas(Modifier.fillMaxSize()) {
+                    val corner = CornerRadius(4.dp.toPx(), 4.dp.toPx())
+                    highlightRects.forEach { r ->
+                        val tl = Offset(left + r[0] * fit, top + r[1] * fit)
+                        val size = Size((r[2] - r[0]) * fit, (r[3] - r[1]) * fit)
+                        drawRoundRect(color = highlightFill, topLeft = tl, size = size, cornerRadius = corner)
+                        drawRoundRect(
+                            color = highlightStroke, topLeft = tl, size = size, cornerRadius = corner,
+                            style = Stroke(width = 1.2.dp.toPx())
+                        )
+                    }
+                }
+            }
+        }
     }
 }
 

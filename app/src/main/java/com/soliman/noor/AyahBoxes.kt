@@ -101,6 +101,13 @@ object AyahBoxes {
         return best
     }
 
+    /** Where one ayah sits on one page, in page-image pixels. Empty when it is not on that page. */
+    fun rectsOf(ctx: Context, page: Int, surah: Int, ayah: Int): List<FloatArray> {
+        val list = load(ctx)[page] ?: return emptyList()
+        for (b in list) if (b.surah == surah && b.ayah == ayah) return b.rects
+        return emptyList()
+    }
+
     /** Every ayah on a page, in reading order, as (surah, ayah). */
     fun ayatOn(ctx: Context, page: Int): List<Pair<Int, Int>> =
         (load(ctx)[page] ?: emptyList()).map { it.surah to it.ayah }
