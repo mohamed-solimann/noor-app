@@ -58,8 +58,12 @@ jobs:
             adb shell am start -n com.soliman.noor/.MainActivity
             sleep 10
             python3 tools/shots.py shots
-            gradle connectedDebugAndroidTest --no-daemon || echo "widget render test failed"
+            adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+            adb shell am instrument -w -e class com.soliman.noor.WidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "widget render test failed"
             for n in widget_day widget_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night; do adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true; done
+            adb shell dumpsys notification --noredact > shots/notifications.txt || true
+            adb shell settings get secure tts_default_synth > shots/tts.txt || true
+            adb shell pm list packages >> shots/tts.txt || true
             ls -la shots
       - uses: actions/upload-artifact@v4
         if: always()
