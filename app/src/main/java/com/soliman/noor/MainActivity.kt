@@ -182,6 +182,7 @@ fun NoorApp() {
                         4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
                         else -> MoreScreen(
                             onOpenSettings = { overlay = Overlay.SettingsPage },
+                            onOpenProphets = { overlay = Overlay.ProphetsPage },
                             onOpenLibrary = { tab = 4 },
                             onOpenCalendar = { overlay = Overlay.CalendarPage },
                             onOpenReports = { overlay = Overlay.ReportsPage }
@@ -206,6 +207,7 @@ fun NoorApp() {
                         when (page) {
                             Overlay.CalendarPage -> HijriCalendarScreen(onBack = { overlay = null })
                             Overlay.ReportsPage -> ReportsScreen(onBack = { overlay = null })
+                            Overlay.ProphetsPage -> ProphetStoriesScreen(onBack = { overlay = null })
                             Overlay.SettingsPage -> AppSettingsScreen(
                                 dark = dark,
                                 onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
@@ -599,6 +601,7 @@ fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: Str
 @Composable
 fun MoreScreen(
     onOpenSettings: () -> Unit,
+    onOpenProphets: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
     onOpenCalendar: () -> Unit = {},
     onOpenReports: () -> Unit = {}
@@ -657,6 +660,8 @@ fun MoreScreen(
             LibraryEntry(onOpen = onOpenLibrary)
             Spacer(Modifier.height(10.dp))
             OasisEntry(onOpen = { showOasis = true })
+            Spacer(Modifier.height(10.dp))
+            ProphetStoriesEntry(onOpen = onOpenProphets)
             Spacer(Modifier.height(20.dp))
             Text("السبحة", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
@@ -743,9 +748,7 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
         return surahs.getOrNull(pg.surah - 1)?.name ?: ""
     }
     var q by remember { mutableStateOf("") }
-    val filtered = remember(q) {
-        if (q.isBlank()) surahs else surahs.filter { it.name.contains(q) || it.english.contains(q, true) || it.number.toString() == q }
-    }
+    val filtered = remember(surahs, q) { SurahSearch.filter(surahs, q) }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         Spacer(Modifier.height(12.dp))
         Text("المصحف الشريف", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
@@ -880,6 +883,10 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
         }
         Spacer(Modifier.height(10.dp))
         LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+            if (filtered.isEmpty()) item {
+                Text("مفيش سورة بالاسم ده", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp), fontSize = 14.sp)
+            }
             items(filtered) { s ->
                 Row(
                     Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(16.dp))
@@ -2086,7 +2093,7 @@ fun QiblaScreen(coords: Pair<Double, Double>) {
 }
 
 /** The pages that open over the app from صفحة المزيد or the header. */
-private enum class Overlay { CalendarPage, ReportsPage, SettingsPage }
+private enum class Overlay { CalendarPage, ReportsPage, SettingsPage, ProphetsPage }
 
 /** How much of a page the floating bar takes: the pill, its shadow and the gap under it. */
 private val NavBarRoom = 84.dp

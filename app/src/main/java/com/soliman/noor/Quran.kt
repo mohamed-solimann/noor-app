@@ -13,6 +13,46 @@ data class Page(val number: Int, val surah: Int, val ayah: Int, val count: Int)
 /** Pages in the Madinah mushaf, so progress can be stated out of the whole book. */
 const val TOTAL_PAGES = 604
 
+/** Search keys only. Never modify the displayed Surah titles or any Qur'an text. */
+internal object SurahSearch {
+    private val marks = Regex("[\\p{M}\\p{Cf}ـ]")
+    private val whitespace = Regex("[\\p{Z}\\s]+")
+    private val prefix = Regex("^سوره(?:\\s+|$)")
+
+    private fun normalize(value: String): String {
+        val decomposed = java.text.Normalizer.normalize(value, java.text.Normalizer.Form.NFKD)
+        val plain = marks.replace(decomposed, "")
+        return whitespace.replace(buildString {
+            for (c in plain) append(when (c) {
+                'ٱ' -> 'ا'
+                'ة' -> 'ه'
+                'ى' -> 'ي'
+                in '٠'..'٩' -> '0' + (c - '٠')
+                in '۰'..'۹' -> '0' + (c - '۰')
+                else -> c
+            })
+        }.trim(), " ")
+    }
+
+    fun filter(surahs: List<Surah>, query: String): List<Surah> {
+        val trimmed = query.trim()
+        if (trimmed.isEmpty()) return surahs
+        val name = prefix.replace(normalize(trimmed), "")
+        if (name.isEmpty()) return surahs
+        val matches = surahs.mapNotNull { s ->
+            val title = prefix.replace(normalize(s.name), "")
+            val rank = when {
+                s.number.toString() == name || s.english.equals(trimmed, true) -> 0
+                title == name || title.removePrefix("ال").replace(" ", "") == name.removePrefix("ال").replace(" ", "") -> 0
+                title.contains(name) || s.english.contains(trimmed, ignoreCase = true) -> 1
+                else -> return@mapNotNull null
+            }
+            rank to s
+        }
+        return matches.sortedBy { it.first }.map { it.second }
+    }
+}
+
 object QuranRepo {
     private var loaded: List<Surah>? = null
     private var pages: List<Page>? = null

@@ -1,0 +1,176 @@
+[
+  {
+    "id": "01",
+    "label": "آدم",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "02",
+    "label": "إدريس",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "03",
+    "label": "نوح",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "04",
+    "label": "هود",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "05",
+    "label": "صالح",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "06",
+    "label": "إبراهيم",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "07",
+    "label": "لوط",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "08",
+    "label": "شعيب",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "09",
+    "label": "إسماعيل",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "10",
+    "label": "إسحاق",
+    "detail": "ويُذكر يعقوب في آخر هذا الباب",
+    "kind": "story"
+  },
+  {
+    "id": "11",
+    "label": "يوسف",
+    "detail": "وفيه ذكر يعقوب عليه السلام",
+    "kind": "story"
+  },
+  {
+    "id": "12",
+    "label": "أيوب",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "13",
+    "label": "ذو الكفل",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "14",
+    "label": "أمم أهلكوا بعامة",
+    "detail": "أبواب الأمم",
+    "kind": "appendix"
+  },
+  {
+    "id": "15",
+    "label": "أصحاب الرس",
+    "detail": "أبواب الأمم",
+    "kind": "appendix"
+  },
+  {
+    "id": "16",
+    "label": "قوم يس",
+    "detail": "أبواب الأمم",
+    "kind": "appendix"
+  },
+  {
+    "id": "17",
+    "label": "يونس",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "18",
+    "label": "موسى",
+    "detail": "وفيه ذكر هارون عليه السلام",
+    "kind": "story"
+  },
+  {
+    "id": "19",
+    "label": "يوشع",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "20",
+    "label": "الخضر وإلياس",
+    "detail": "إلياس مذكور في هذا الباب المشترك",
+    "kind": "story"
+  },
+  {
+    "id": "21",
+    "label": "حزقيل",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "22",
+    "label": "اليسع",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "23",
+    "label": "شمويل",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "24",
+    "label": "داود",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "25",
+    "label": "سليمان",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "26",
+    "label": "دانيال",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "27",
+    "label": "عزير",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "28",
+    "label": "زكريا ويحيى",
+    "detail": "",
+    "kind": "story"
+  },
+  {
+    "id": "29",
+    "label": "عيسى",
+    "detail": "",
+    "kind": "story"
+  }
+]

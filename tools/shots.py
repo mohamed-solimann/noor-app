@@ -81,6 +81,41 @@ def back(wait=1.2):
     time.sleep(wait)
 
 
+def prophet_story_check():
+    if not tap("المزيد", "bottom"):
+        raise RuntimeError("Could not open More")
+    for _ in range(5):
+        if find("قصص الأنبياء"):
+            break
+        adb("shell", "input", "swipe", "540", "1810", "540", "670", "340")
+        time.sleep(0.6)
+    if not find("قصص الأنبياء"):
+        raise RuntimeError("Missing prophet stories entry")
+    shot("12-prophets-more")
+    tap("قصص الأنبياء")
+    if not find("نقلاً عن ويكي مصدر") or not find("آدم"):
+        raise RuntimeError("Missing story list or attribution")
+    shot("13-prophets-index")
+    if not tap("آدم"):
+        raise RuntimeError("Could not open Adam's story")
+    shot("14-prophets-story")
+    for _ in range(2):
+        adb("shell", "input", "swipe", "550", "1850", "550", "640", "440")
+        time.sleep(0.8)
+    raw = adb("shell", "run-as", PKG, "cat", "shared_prefs/noor_prophet_text.xml")
+    m = re.search(r'<int name="[^"]+:paragraph" value="(\d+)"', raw)
+    if not m or int(m.group(1)) == 0:
+        raise RuntimeError("Scroll position was not persisted")
+    back()
+    if not find("تابع القراءة") or not tap("آدم"):
+        raise RuntimeError("Could not reopen saved story")
+    after = adb("shell", "run-as", PKG, "cat", "shared_prefs/noor_prophet_text.xml")
+    if m.group(0) not in after:
+        raise RuntimeError("Reopened story did not retain its position")
+    shot("15-prophets-resume")
+    print("Prophet story list, attribution, scrolling and resume passed")
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     adb("shell", "wm", "density")
@@ -151,6 +186,7 @@ def main():
     tap("اليوم", "bottom")
     tap("القبلة", "bottom", wait=2.5)
     shot("11-qibla")
+    prophet_story_check()
 
 
 if __name__ == "__main__":
