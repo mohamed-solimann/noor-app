@@ -3,8 +3,6 @@ package com.soliman.noor
 import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.Typeface
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Chronometer
@@ -29,7 +27,7 @@ import java.util.Calendar
 @RunWith(AndroidJUnit4::class)
 class WidgetShotTest {
 
-    private data class Shot(val tag: String, val w: Int, val h: Int, val size: PrayerWidget.Size)
+    private data class Shot(val tag: String, val w: Int, val h: Int)
 
     private val ctx get() = InstrumentationRegistry.getInstrumentation().targetContext
     private val out get() = File(ctx.filesDir, "widget").apply { mkdirs() }
@@ -52,13 +50,12 @@ class WidgetShotTest {
         name: String,
         w: Int,
         h: Int,
-        size: PrayerWidget.Size,
         night: Boolean,
         now: Calendar
     ): View {
         val t = themed(night)
         val parent = FrameLayout(t)
-        val view = PrayerWidget.views(ctx, size, now).apply(t, parent)
+        val view = PrayerWidget.views(t, w, h, now).apply(t, parent)
         val dm = t.resources.displayMetrics
         val pw = (w * dm.density).toInt()
         val ph = (h * dm.density).toInt()
@@ -81,23 +78,23 @@ class WidgetShotTest {
         Tracker.log(ctx, Tracker.dayKey(Calendar.getInstance()), "dhuhr", 2)
         val now = at(15, 5)
         val shots = listOf(
-            Shot("", 320, 340, PrayerWidget.Size.XL),
-            Shot("_4x4", 320, 300, PrayerWidget.Size.FULL),
-            Shot("_medium", 320, 245, PrayerWidget.Size.MEDIUM),
-            Shot("_compact", 320, 180, PrayerWidget.Size.COMPACT)
+            Shot("", 350, 355),
+            Shot("_4x4", 350, 265),
+            Shot("_medium", 310, 215),
+            Shot("_compact", 300, 152)
         )
         for (shot in shots) {
             for (night in listOf(false, true)) {
                 draw(
                     "widget" + shot.tag + if (night) "_night" else "_day",
-                    shot.w, shot.h, shot.size, night, now
+                    shot.w, shot.h, night, now
                 )
             }
         }
         // The same card twenty minutes after dhuhr and five minutes before asr: the bar, the
         // percentage and the words must all have moved on.
-        draw("widget_early_day", 320, 300, PrayerWidget.Size.FULL, false, at(12, 20))
-        draw("widget_late_day", 320, 300, PrayerWidget.Size.FULL, false, at(15, 20))
+        draw("widget_early_day", 320, 300, false, at(12, 20))
+        draw("widget_late_day", 320, 300, false, at(15, 20))
     }
 
     @Test
@@ -118,48 +115,18 @@ class WidgetShotTest {
                 .append('\n')
         }
 
-        // 2. What the applied card actually came out as: font per text, ticks, footer.
-        val t = themed(false)
-        val view = PrayerWidget.views(t, PrayerWidget.Size.FULL, at(15, 5)).apply(t, FrameLayout(t))
-        for (id in listOf(
-            R.id.widget_day, R.id.widget_dates, R.id.widget_next_label, R.id.widget_name,
-            R.id.widget_time, R.id.widget_countdown, R.id.widget_remaining, R.id.widget_cta
-        )) {
-            val tv = view.findViewById<TextView>(id)
-            val name = ctx.resources.getResourceEntryName(id)
-            val text = tv.text?.toString().orEmpty()
-            val own = tv.paint.measureText(text)
-            val plain = Paint(tv.paint).apply { typeface = Typeface.DEFAULT }
-            val plainWidth = plain.measureText(text)
-            log.append("font ").append(name)
-                .append(" typeface=").append(if (tv.typeface == null) "null" else "set")
-                .append(" width=").append(own.toInt())
-                .append(" widthInDefault=").append(plainWidth.toInt())
-                .append(" differsFromDefault=").append(own != plainWidth)
-                .append(" text=").append(text)
-                .append('\n')
-        }
+        // Compare actual shaped image pixels, not typeface attributes or glyph widths from a TextView.
         val f = PrayerWidget.frame(ctx, at(15, 5))
-        for (card in f.cards) {
-            log.append("card ").append(card.label)
-                .append(" state=").append(card.state)
-                .append(" marked=").append(card.marked)
-                .append(" next=").append(card.isNext)
-                .append('\n')
-        }
-        // How tall the card wants to be with nothing constraining it, in dp: the number that says
-        // whether a 4x4 cell holds the whole thing.
-        run {
-            val dm = t.resources.displayMetrics
-            val probe = PrayerWidget.views(t, PrayerWidget.Size.FULL, at(15, 5)).apply(t, FrameLayout(t))
-            probe.measure(
-                View.MeasureSpec.makeMeasureSpec((300 * dm.density).toInt(), View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-            )
-            log.append("naturalHeightDp=").append((probe.measuredHeight / dm.density).toInt()).append('\n')
-        }
-        log.append("footer=").append(view.findViewById<TextView>(R.id.widget_footer_text).text).append('\n')
-        log.append("cta=").append(view.findViewById<TextView>(R.id.widget_cta).text).append('\n')
+        val cairo = PrayerWidgetArt.draw(ctx, f, 350, 355, false).bitmap
+        val fallback = PrayerWidgetArt.draw(ctx, f, 350, 355, false, cairo = false).bitmap
+        val a = IntArray(cairo.width * cairo.height)
+        val b = IntArray(fallback.width * fallback.height)
+        cairo.getPixels(a, 0, cairo.width, 0, 0, cairo.width, cairo.height)
+        fallback.getPixels(b, 0, fallback.width, 0, 0, fallback.width, fallback.height)
+        val different = a.indices.count { a[it] != b[it] }
+        org.junit.Assert.assertTrue("Expected visibly different Cairo pixels", different > 500)
+        log.append("Rendered Cairo differs from system fallback at $different pixels\n")
+        FileOutputStream(File(out, "widget-system-font.png")).use { fallback.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
         // 3. The countdown ticks by itself: put the card in a real window and read the Chronometer
         //    twice, three seconds apart, without touching it in between.
@@ -168,7 +135,7 @@ class WidgetShotTest {
                 val holder = arrayOfNulls<Chronometer>(1)
                 scenario.onActivity { act ->
                     val parent = FrameLayout(act)
-                    val applied = PrayerWidget.views(act, PrayerWidget.Size.FULL).apply(act, parent)
+                    val applied = PrayerWidget.views(act).apply(act, parent)
                     act.addContentView(
                         applied,
                         ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1500)
@@ -181,13 +148,14 @@ class WidgetShotTest {
                 Thread.sleep(3200)
                 var second = ""
                 scenario.onActivity { second = holder[0]?.text?.toString().orEmpty() }
+                org.junit.Assert.assertTrue(seconds(first) - seconds(second) in 2..5)
                 log.append("chronometer t0=").append(first)
                     .append(" t+3.2s=").append(second)
                     .append(" seconds=").append(seconds(first)).append("->").append(seconds(second))
                     .append('\n')
             }
         } catch (e: Throwable) {
-            log.append("chronometer check failed: ").append(e.toString()).append('\n')
+            throw AssertionError("chronometer check failed", e)
         }
 
         File(out, "check.txt").writeText(log.toString())

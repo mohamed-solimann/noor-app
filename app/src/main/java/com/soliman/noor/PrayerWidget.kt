@@ -7,15 +7,10 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.Paint
 import android.os.Build
 import android.os.SystemClock
 import android.util.TypedValue
-import android.view.View
 import android.widget.RemoteViews
-import androidx.core.content.ContextCompat
 import java.util.Calendar
 
 /**
@@ -41,12 +36,6 @@ object PrayerWidget {
     const val EXTRA_PRAYER = "prayer"
 
     private const val TICK_MS = 60_000L
-
-    /** How much of the card a placed widget has room for. The launcher hands us the height, and a
-     *  shorter copy drops rows instead of clipping them: XL keeps the three quieter codes as well,
-     *  FULL is the reference card, MEDIUM loses the codes and the day's total, and COMPACT keeps
-     *  only the header and the prayer coming up. */
-    enum class Size { XL, FULL, MEDIUM, COMPACT }
 
     /** One prayer of the day as the card row shows it. A sunrise card carries no key: it is a time,
      *  not a prayer, so it has nothing to tick off. */
@@ -94,26 +83,8 @@ object PrayerWidget {
     /** The six cards, in the order PrayerCalc returns the times: the card, its icon, its name, its
      *  time, its tick box and the word under it. */
     private val CARD_IDS = listOf(
-        intArrayOf(R.id.widget_card_fajr, R.id.widget_c_fajr_icon, R.id.widget_c_fajr_name, R.id.widget_c_fajr_time, R.id.widget_c_fajr_tick, R.id.widget_c_fajr_state),
-        intArrayOf(R.id.widget_card_sunrise, R.id.widget_c_sunrise_icon, R.id.widget_c_sunrise_name, R.id.widget_c_sunrise_time, R.id.widget_c_sunrise_tick, R.id.widget_c_sunrise_state),
-        intArrayOf(R.id.widget_card_dhuhr, R.id.widget_c_dhuhr_icon, R.id.widget_c_dhuhr_name, R.id.widget_c_dhuhr_time, R.id.widget_c_dhuhr_tick, R.id.widget_c_dhuhr_state),
-        intArrayOf(R.id.widget_card_asr, R.id.widget_c_asr_icon, R.id.widget_c_asr_name, R.id.widget_c_asr_time, R.id.widget_c_asr_tick, R.id.widget_c_asr_state),
-        intArrayOf(R.id.widget_card_maghrib, R.id.widget_c_maghrib_icon, R.id.widget_c_maghrib_name, R.id.widget_c_maghrib_time, R.id.widget_c_maghrib_tick, R.id.widget_c_maghrib_state),
-        intArrayOf(R.id.widget_card_isha, R.id.widget_c_isha_icon, R.id.widget_c_isha_name, R.id.widget_c_isha_time, R.id.widget_c_isha_tick, R.id.widget_c_isha_state)
-    )
-
-    private val ICONS = listOf(
-        R.drawable.widget_ic_fajr, R.drawable.widget_ic_sunrise, R.drawable.widget_ic_dhuhr,
-        R.drawable.widget_ic_asr, R.drawable.widget_ic_maghrib, R.drawable.widget_ic_isha
-    )
-
-    private val ICONS_DIM = listOf(
-        R.drawable.widget_ic_fajr_dim, R.drawable.widget_ic_sunrise_dim, R.drawable.widget_ic_dhuhr_dim,
-        R.drawable.widget_ic_asr_dim, R.drawable.widget_ic_maghrib_dim, R.drawable.widget_ic_isha_dim
-    )
-
-    private val SEGMENTS = listOf(
-        R.id.widget_seg_1, R.id.widget_seg_2, R.id.widget_seg_3, R.id.widget_seg_4, R.id.widget_seg_5
+        R.id.widget_card_fajr, R.id.widget_card_sunrise, R.id.widget_card_dhuhr,
+        R.id.widget_card_asr, R.id.widget_card_maghrib, R.id.widget_card_isha
     )
 
     /** [now] is the clock the card is drawn for. It is a parameter rather than a hidden read of the
@@ -124,7 +95,11 @@ object PrayerWidget {
         val method = PrayerConfig.method(ctx)
         val times = PrayerCalc.times(now, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes)
         val nowMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
-        val (next, left) = PrayerCalc.next(times, nowMin)
+        val (todayNext, _) = PrayerCalc.next(times, nowMin)
+        val tomorrow = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, 1) }
+        val next = if (todayNext.minutes() <= nowMin) {
+            PrayerCalc.times(tomorrow, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes).first()
+        } else todayNext
 
         // The instant the next prayer comes in, which is what the countdown counts down to.
         val target = (now.clone() as Calendar).apply {
@@ -135,6 +110,7 @@ object PrayerWidget {
             if (timeInMillis <= now.timeInMillis) add(Calendar.DAY_OF_MONTH, 1)
         }
         val leftMs = (target.timeInMillis - now.timeInMillis).coerceAtLeast(0L)
+        val left = ((leftMs + 59_999L) / 60_000L).toInt()
 
         // The prayer he is praying right now is the latest one whose time has already come in.
         // Before fajr that is last night's isha, so a late isha lands on the day it belongs to.
@@ -201,7 +177,7 @@ object PrayerWidget {
             currentKey = key,
             currentLabel = label,
             currentDay = day,
-            done = cards.count { it.key.isNotEmpty() && it.state > 0 }
+            done = Tracker.dayDone(ctx, todayKey)
         )
     }
 
@@ -256,150 +232,60 @@ object PrayerWidget {
         }
     }
 
-    fun views(ctx: Context): RemoteViews = views(ctx, Size.FULL)
+    fun views(ctx: Context): RemoteViews = views(ctx, 320, 325)
 
-    fun views(ctx: Context, size: Size, now: Calendar = Calendar.getInstance()): RemoteViews {
-        val rv = RemoteViews(ctx.packageName, R.layout.widget_prayer)
+    fun views(ctx: Context, width: Int, height: Int, now: Calendar = Calendar.getInstance()): RemoteViews {
+        val compact = height < 200 || width < 245
         val f = frame(ctx, now)
-
-        rv.setTextViewText(R.id.widget_day, f.dayName)
-        rv.setTextViewText(R.id.widget_dates, f.dates)
-        rv.setTextViewText(R.id.widget_city, f.city)
-
-        rv.setTextViewText(R.id.widget_name, "صلاة " + f.nextName)
-        rv.setTextViewText(R.id.widget_time, f.nextTime)
-        // The countdown is a Chronometer counting down to the next prayer's own minute: the
-        // launcher repaints the seconds itself, so nothing of ours runs between refreshes.
+        val art = PrayerWidgetArt.draw(ctx, f, width, height, compact)
+        val rv = RemoteViews(ctx.packageName, if (compact) R.layout.widget_prayer_compact else R.layout.widget_prayer)
+        rv.setImageViewBitmap(R.id.widget_art, art.bitmap)
+        rv.setContentDescription(R.id.widget_root, "${f.dayName}، ${f.dates}، ${f.city}، الصلاة القادمة ${f.nextName} ${f.nextTime}")
+        rv.setOnClickPendingIntent(R.id.widget_root, openIntent(ctx))
+        // Static labels and card copy are Cairo pixels, independent of the launcher. A native
+        // widget Chronometer keeps the seconds live without background redraws or a persistent service.
         rv.setChronometerCountDown(R.id.widget_countdown, true)
-        rv.setChronometer(
-            R.id.widget_countdown,
-            SystemClock.elapsedRealtime() + f.leftMs,
-            null,
-            true
-        )
-        rv.setTextViewText(R.id.widget_remaining, f.remaining)
-        rv.setTextViewText(R.id.widget_percent, f.percent)
-        rv.setImageViewBitmap(R.id.widget_bar, barBitmap(ctx, f))
-
-        // The pill and the three codes all record the prayer he is inside of now.
-        val logged = Tracker.get(ctx, f.currentDay, f.currentKey)
-        for ((id, state) in CODES) {
-            val on = logged == state
-            if (id == R.id.widget_cta) {
-                rv.setTextViewText(
-                    id,
-                    if (on) "تم إتمام " + f.currentLabel + " ✓" else "تم إتمام " + f.currentLabel
-                )
-                rv.setInt(
-                    id, "setBackgroundResource",
-                    if (on) R.drawable.widget_primary_on else R.drawable.widget_primary
-                )
-            } else {
-                rv.setInt(
-                    id, "setBackgroundResource",
-                    if (on) R.drawable.widget_chip_on else R.drawable.widget_chip
-                )
-            }
+        rv.setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime() + f.leftMs, null, true)
+        rv.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_DIP, art.clockSizeDp)
+        val d = ctx.resources.displayMetrics.density
+        rv.setViewPadding(R.id.widget_countdown, 0, (height * .035f * d).toInt(), (width * .057f * d).toInt(), 0)
+        if (Build.VERSION.SDK_INT >= 31) {
+            val heroH = if (compact) .70f else .34f
+            rv.setViewLayoutHeight(R.id.widget_actions, height * heroH * .32f, TypedValue.COMPLEX_UNIT_DIP)
+        }
+        val actionNames = listOf("تم إتمام ${f.currentLabel}", "في الوقت", "جماعة", "في المسجد")
+        CODES.forEachIndexed { i, (id, state) ->
+            rv.setContentDescription(id, actionNames[i])
             rv.setOnClickPendingIntent(id, logIntent(ctx, 100 + state, null, state))
         }
-
-        f.cards.forEachIndexed { i, card ->
-            val ids = CARD_IDS.getOrNull(i) ?: return@forEachIndexed
-            rv.setInt(
-                ids[0], "setBackgroundResource",
-                if (card.marked || card.isNext) R.drawable.widget_card_hl else R.drawable.widget_card
-            )
-            rv.setImageViewResource(ids[1], if (card.marked || card.isNext) ICONS[i] else ICONS_DIM[i])
-            rv.setTextViewText(ids[2], card.label)
-            rv.setTextViewText(ids[3], card.time)
-            // The tick box carries the recorded state; the word under it is only for the prayer
-            // coming up, so a card never says the same thing twice.
-            rv.setImageViewResource(
-                ids[4],
-                if (card.marked) R.drawable.widget_tick_on else R.drawable.widget_tick
-            )
-            rv.setTextViewText(ids[5], if (card.isNext) "قادمة" else "")
-            if (card.key.isNotEmpty()) {
-                rv.setOnClickPendingIntent(ids[0], logIntent(ctx, 200 + i, card.key, Tracker.PRAYED))
-            }
+        if (!compact) f.cards.forEachIndexed { i, card ->
+            val id = CARD_IDS.getOrNull(i) ?: return@forEachIndexed
+            rv.setContentDescription(id, "${card.label} ${card.time}" + if (card.marked) "، تم التسجيل" else "")
+            if (card.key.isNotEmpty()) rv.setOnClickPendingIntent(id, logIntent(ctx, 200 + i, card.key, Tracker.PRAYED))
         }
-
-        rv.setTextViewText(R.id.widget_footer_text, "صلوات اليوم " + arabicNum(f.done) + "/٥ تمت")
-        f.cards.filter { it.key.isNotEmpty() }.forEachIndexed { i, card ->
-            val seg = SEGMENTS.getOrNull(i) ?: return@forEachIndexed
-            rv.setInt(
-                seg, "setBackgroundResource",
-                if (card.state > 0) R.drawable.widget_seg_on else R.drawable.widget_seg
-            )
-        }
-
-        when (size) {
-            Size.XL, Size.FULL -> {}
-            Size.MEDIUM -> rv.setViewVisibility(R.id.widget_footer, View.GONE)
-            Size.COMPACT -> {
-                rv.setViewVisibility(R.id.widget_cards, View.GONE)
-                rv.setViewVisibility(R.id.widget_footer, View.GONE)
-                rv.setViewVisibility(R.id.widget_dates, View.GONE)
-                rv.setViewVisibility(R.id.widget_remaining, View.GONE)
-                rv.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_SP, 23f)
-                rv.setTextViewTextSize(R.id.widget_name, TypedValue.COMPLEX_UNIT_SP, 14f)
-            }
-        }
-
-        rv.setOnClickPendingIntent(R.id.widget_root, openIntent(ctx))
         return rv
     }
 
-    /** The bar under the countdown: the track, the fill up to now, and the dot that marks the end of
-     *  it. The launcher refuses to inflate a SeekBar inside a widget and a ProgressBar cannot carry a
-     *  marker that rides its fill, so the whole bar is drawn here and handed over as one image. It
-     *  fills from the right, the way the card reads. */
-    private fun barBitmap(ctx: Context, f: Frame): Bitmap {
-        val dm = ctx.resources.displayMetrics
-        val w = Math.max(2, ((300 - 54) * dm.density).toInt())
-        val h = Math.max(2, (12 * dm.density).toInt())
-        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bmp)
-        val barH = 5f * dm.density
-        val top = (h - barH) / 2f
-        val radius = barH / 2f
-        val track = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = ContextCompat.getColor(ctx, R.color.widget_track)
-        }
-        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = ContextCompat.getColor(ctx, R.color.widget_accent)
-        }
-        val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = ContextCompat.getColor(ctx, R.color.widget_marker_ring)
-        }
-        val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = ContextCompat.getColor(ctx, R.color.widget_marker)
-        }
-        canvas.drawRoundRect(0f, top, w.toFloat(), top + barH, radius, radius, track)
-        val frac = if (f.span <= 0) 0f else (f.elapsed.toFloat() / f.span).coerceIn(0f, 1f)
-        val dotR = 5f * dm.density
-        val dotX = w - dotR - (w - 2 * dotR) * frac
-        if (frac > 0f) {
-            canvas.drawRoundRect(dotX, top, w.toFloat(), top + barH, radius, radius, fill)
-        }
-        canvas.drawCircle(dotX, h / 2f, dotR + 1.2f * dm.density, ring)
-        canvas.drawCircle(dotX, h / 2f, dotR, dot)
-        return bmp
-    }
-
-    /** The card as it should be drawn for one placed widget: how tall the launcher made it decides
-     *  how much of the design it gets. */
+    /** Use the measured launcher rectangle, not thresholds based on nominal cell count. */
     fun viewsFor(ctx: Context, widgetId: Int): RemoteViews {
         val opts = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(widgetId)
-        val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
-        val size = when {
-            h <= 0 -> Size.FULL
-            h >= 330 -> Size.XL
-            h >= 295 -> Size.FULL
-            h >= 230 -> Size.MEDIUM
-            else -> Size.COMPACT
+        val narrow = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 320).takeIf { it > 0 } ?: 320
+        val short = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 325).takeIf { it > 0 } ?: 325
+        if (Build.VERSION.SDK_INT >= 33) {
+            val sizes = opts.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, android.util.SizeF::class.java)
+            // Two orientation alternatives fit the bitmap budget even on small-memory phones.
+            // Newer launchers advertise the exact width/height pair they use for each one.
+            if (!sizes.isNullOrEmpty() && sizes.size <= 2) {
+                val exact = sizes.distinct().filter { it.width > 0 && it.height > 0 }
+                if (exact.isNotEmpty()) return RemoteViews(exact.associateWith {
+                    views(ctx, it.width.toInt(), it.height.toInt())
+                })
+            }
         }
-        return views(ctx, size)
+        val wide = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH, narrow).coerceAtLeast(narrow)
+        val tall = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, short).coerceAtLeast(short)
+        return if (wide == narrow && short == tall) views(ctx, narrow, tall)
+        else RemoteViews(views(ctx, wide, short), views(ctx, narrow, tall))
     }
 
     /** Redraws every copy of the widget on the home screen, re-arms the minute tick, and sets the
