@@ -81,7 +81,7 @@ class WidgetShotTest {
         Tracker.log(ctx, Tracker.dayKey(Calendar.getInstance()), "dhuhr", 2)
         val now = at(15, 5)
         val shots = listOf(
-            Shot("", 320, 350, PrayerWidget.Size.XL),
+            Shot("", 320, 340, PrayerWidget.Size.XL),
             Shot("_4x4", 320, 300, PrayerWidget.Size.FULL),
             Shot("_medium", 320, 245, PrayerWidget.Size.MEDIUM),
             Shot("_compact", 320, 180, PrayerWidget.Size.COMPACT)

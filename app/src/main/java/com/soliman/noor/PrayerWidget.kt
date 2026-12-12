@@ -334,14 +334,9 @@ object PrayerWidget {
         }
 
         when (size) {
-            Size.XL -> {}
-            Size.FULL -> rv.setViewVisibility(R.id.widget_codes, View.GONE)
-            Size.MEDIUM -> {
-                rv.setViewVisibility(R.id.widget_codes, View.GONE)
-                rv.setViewVisibility(R.id.widget_footer, View.GONE)
-            }
+            Size.XL, Size.FULL -> {}
+            Size.MEDIUM -> rv.setViewVisibility(R.id.widget_footer, View.GONE)
             Size.COMPACT -> {
-                rv.setViewVisibility(R.id.widget_codes, View.GONE)
                 rv.setViewVisibility(R.id.widget_cards, View.GONE)
                 rv.setViewVisibility(R.id.widget_footer, View.GONE)
                 rv.setViewVisibility(R.id.widget_dates, View.GONE)
@@ -399,9 +394,9 @@ object PrayerWidget {
         val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
         val size = when {
             h <= 0 -> Size.FULL
-            h >= 335 -> Size.XL
-            h >= 285 -> Size.FULL
-            h >= 225 -> Size.MEDIUM
+            h >= 330 -> Size.XL
+            h >= 295 -> Size.FULL
+            h >= 230 -> Size.MEDIUM
             else -> Size.COMPACT
         }
         return views(ctx, size)
