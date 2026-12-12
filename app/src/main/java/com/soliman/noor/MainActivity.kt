@@ -244,7 +244,7 @@ private val HeaderStatWidth = 64.dp
 /** A single header stat. [icon] may be null: the slot is still reserved so two of these stack
  *  identically and their value and label lines sit at the same height. */
 @Composable
-private fun HeaderStat(value: String, label: String, icon: String?, modifier: Modifier = Modifier) {
+private fun HeaderStat(value: String, label: String, icon: String? = null, modifier: Modifier = Modifier) {
     Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f), modifier = modifier) {
         Column(
             Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 6.dp),
