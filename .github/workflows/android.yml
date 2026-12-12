@@ -56,11 +56,8 @@ jobs:
             adb shell pm grant com.soliman.noor android.permission.ACCESS_COARSE_LOCATION
             adb shell pm grant com.soliman.noor android.permission.POST_NOTIFICATIONS
             adb shell am force-stop com.soliman.noor
-            adb shell "screenrecord --time-limit 6 /sdcard/splash.mp4 &"
-            sleep 1
             adb shell am start -n com.soliman.noor/.SplashActivity
             sleep 8
-            adb pull /sdcard/splash.mp4 shots/splash.mp4 || true
             python3 tools/shots.py shots
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e class com.soliman.noor.WidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/widget-test.txt
@@ -79,6 +76,8 @@ jobs:
             grep -F 'OK (1 test)' shots/surah-search.txt
             adb shell am instrument -w -e class com.soliman.noor.AppIdentityTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/app-identity.txt
             grep -F 'OK (1 test)' shots/app-identity.txt
+            adb shell am instrument -w -e class com.soliman.noor.AboutTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/about-test.txt
+            grep -F 'OK (1 test)' shots/about-test.txt
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true
             adb shell pm list packages >> shots/tts.txt || true

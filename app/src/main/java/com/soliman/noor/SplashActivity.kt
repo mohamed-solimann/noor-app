@@ -28,11 +28,14 @@ class SplashActivity : ComponentActivity() {
         setContentView(poster)
         WindowInsetsControllerCompat(window, poster).isAppearanceLightStatusBars = false
         WindowInsetsControllerCompat(window, poster).isAppearanceLightNavigationBars = false
-        // The poster stays on screen for exactly as long as the app takes to start.
-        window.decorView.post {
-            startActivity(Intent(this, MainActivity::class.java))
-            overridePendingTransition(0, 0)
-            finish()
-        }
+        // The poster stays up for exactly as long as the app takes to start: this screen leaves
+        // the foreground only once the app itself is on screen, so there is no gap and no timer.
+        startActivity(Intent(this, MainActivity::class.java))
+        overridePendingTransition(0, 0)
+    }
+
+    override fun onStop() {
+        super.onStop()
+        if (!isFinishing) finish()
     }
 }

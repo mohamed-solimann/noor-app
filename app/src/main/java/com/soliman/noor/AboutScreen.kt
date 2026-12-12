@@ -52,13 +52,16 @@ private fun installedVersion(ctx: Context): Pair<String, Long> {
     return name to code
 }
 
+/** The message he gets: addressed to him, subject filled in, nothing written or sent by the app. */
+internal fun contributeIntent(): Intent = Intent(
+    Intent.ACTION_SENDTO,
+    Uri.parse("mailto:" + Uri.encode(CONTRIBUTE_MAIL) + "?subject=" + Uri.encode(CONTRIBUTE_SUBJECT))
+)
+
 /** Opens a mail app with the message already addressed. Nothing is sent from here. */
 private fun writeToUs(ctx: Context) {
-    val uri = Uri.parse(
-        "mailto:" + Uri.encode(CONTRIBUTE_MAIL) + "?subject=" + Uri.encode(CONTRIBUTE_SUBJECT)
-    )
     try {
-        ctx.startActivity(Intent(Intent.ACTION_SENDTO, uri))
+        ctx.startActivity(contributeIntent())
     } catch (e: ActivityNotFoundException) {
         Toast.makeText(ctx, "مفيش تطبيق بريد على الجهاز", Toast.LENGTH_LONG).show()
     }
