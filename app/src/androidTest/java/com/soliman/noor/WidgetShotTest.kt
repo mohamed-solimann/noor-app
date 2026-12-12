@@ -147,6 +147,17 @@ class WidgetShotTest {
                 .append(" next=").append(card.isNext)
                 .append('\n')
         }
+        // How tall the card wants to be with nothing constraining it, in dp: the number that says
+        // whether a 4x4 cell holds the whole thing.
+        run {
+            val dm = t.resources.displayMetrics
+            val probe = PrayerWidget.views(t, PrayerWidget.Size.FULL, at(15, 5)).apply(t, FrameLayout(t))
+            probe.measure(
+                View.MeasureSpec.makeMeasureSpec((300 * dm.density).toInt(), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+            )
+            log.append("naturalHeightDp=").append((probe.measuredHeight / dm.density).toInt()).append('\n')
+        }
         log.append("footer=").append(view.findViewById<TextView>(R.id.widget_footer_text).text).append('\n')
         log.append("cta=").append(view.findViewById<TextView>(R.id.widget_cta).text).append('\n')
 
