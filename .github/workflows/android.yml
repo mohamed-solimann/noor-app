@@ -68,6 +68,8 @@ jobs:
             adb shell am instrument -w -e class com.soliman.noor.AdhanShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "adhan check failed"
             adb exec-out run-as com.soliman.noor cat files/adhan/check.txt > shots/adhan-check.txt || true
             cat shots/adhan-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.ReadResetTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/reset-check.txt
+            grep -F 'OK (1 test)' shots/reset-check.txt
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true
             adb shell pm list packages >> shots/tts.txt || true

@@ -91,20 +91,32 @@ def main():
 
     # The settings live at the bottom of المزيد, including the adhan card: scroll to them, shoot
     # them, then come back up so the taps below still find the entries.
-    for _ in range(3):
-        adb("shell", "input", "swipe", "540", "1900", "540", "600", "260")
-        time.sleep(0.8)
-    shot("02b-more-settings")
-    for _ in range(6):
-        if find("مستوى صوت الأذان"):
-            shot("02d-adhan-volume")
+    # The entry sits directly under the tasbih. Capture the entry and the actual settings page.
+    for _ in range(5):
+        if find("إعدادات التطبيق"):
             break
-        adb("shell", "input", "swipe", "540", "500", "540", "950", "450")
+        adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
         time.sleep(0.8)
-    # The adhan card, and the list of muezzin voices he can pick from and add to.
-    if tap("صوت المؤذن"):
-        shot("02c-adhan-voices")
+    if not find("إعدادات التطبيق"):
+        raise RuntimeError("Settings entry is missing from More")
+    shot("02b-more-settings-entry")
+    tap("إعدادات التطبيق")
+    if not find("طريقة حساب المواقيت"):
+        raise RuntimeError("Settings did not open")
+    shot("02c-app-settings")
+    for label, dialog in [("المدينة", "اختر المدينة"), ("طريقة حساب المواقيت", "طريقة الحساب"), ("الورد اليومي", "الورد اليومي (صفحات)")]:
+        if not tap(label) or not find(dialog):
+            raise RuntimeError(f"Missing settings picker: {label}")
         back()
+    for _ in range(5):
+        if find("إعادة ضبط القراءة"):
+            break
+        adb("shell", "input", "swipe", "540", "1860", "540", "710", "320")
+        time.sleep(0.8)
+    if not find("إعادة ضبط القراءة"):
+        raise RuntimeError("Reading reset is missing from Settings")
+    shot("02d-reading-reset")
+    back()
     for _ in range(3):
         adb("shell", "input", "swipe", "540", "600", "540", "1900", "260")
         time.sleep(0.8)

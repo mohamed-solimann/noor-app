@@ -99,7 +99,8 @@ class AdhanShotTest {
 
         // ---- the adhan, with the alarm stream at zero ----
         am.setStreamVolume(AudioManager.STREAM_ALARM, 0, 0)
-        out.append("alarm at zero: ").append(am.getStreamVolume(AudioManager.STREAM_ALARM)).append('\n')
+        val baseline = am.getStreamVolume(AudioManager.STREAM_ALARM)
+        out.append("alarm baseline: ").append(baseline).append('\n')
         start(ctx, Adhan.ACTION_ADHAN, "maghrib")
         Thread.sleep(2_500)
         out.append("adhan notification: ").append(active(nm).joinToString("; ")).append('\n')
@@ -107,7 +108,7 @@ class AdhanShotTest {
         out.append("alarm during the adhan: ").append(am.getStreamVolume(AudioManager.STREAM_ALARM)).append('\n')
         ctx.startService(Intent(ctx, AdhanService::class.java).setAction(Adhan.ACTION_STOP))
         Thread.sleep(2_000)
-        assertEquals(0, am.getStreamVolume(AudioManager.STREAM_ALARM))
+        assertEquals(baseline, am.getStreamVolume(AudioManager.STREAM_ALARM))
         out.append("alarm after the adhan: ").append(am.getStreamVolume(AudioManager.STREAM_ALARM)).append('\n')
         out.append("notifications after stop: ").append(active(nm).joinToString("; ")).append('\n')
 

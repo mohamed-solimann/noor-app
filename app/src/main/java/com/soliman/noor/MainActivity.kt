@@ -181,8 +181,7 @@ fun NoorApp() {
                         3 -> AdhkarScreen()
                         4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
                         else -> MoreScreen(
-                            dark,
-                            onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
+                            onOpenSettings = { overlay = Overlay.SettingsPage },
                             onOpenLibrary = { tab = 4 },
                             onOpenCalendar = { overlay = Overlay.CalendarPage },
                             onOpenReports = { overlay = Overlay.ReportsPage }
@@ -207,6 +206,11 @@ fun NoorApp() {
                         when (page) {
                             Overlay.CalendarPage -> HijriCalendarScreen(onBack = { overlay = null })
                             Overlay.ReportsPage -> ReportsScreen(onBack = { overlay = null })
+                            Overlay.SettingsPage -> AppSettingsScreen(
+                                dark = dark,
+                                onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
+                                onBack = { overlay = null }
+                            )
                         }
                     }
                 }
@@ -594,17 +598,12 @@ fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: Str
 
 @Composable
 fun MoreScreen(
-    dark: Boolean,
-    onToggleDark: (Boolean) -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenLibrary: () -> Unit = {},
     onOpenCalendar: () -> Unit = {},
     onOpenReports: () -> Unit = {}
 ) {
     val ctx = LocalContext.current
-    var pickCity by remember { mutableStateOf(false) }
-    var pickMethod by remember { mutableStateOf(false) }
-    var pickWird by remember { mutableStateOf(false) }
-    var refresh by remember { mutableIntStateOf(0) }
     // واحة الاستغفار opens from here and takes the whole tab until he comes back.
     var showOasis by remember { mutableStateOf(false) }
     val dataV = DataSignal.version
@@ -664,125 +663,9 @@ fun MoreScreen(
         }
         item { TasbihCard() }
         item {
-            Spacer(Modifier.height(18.dp))
-            Text("الإعدادات", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(10.dp))
-            SettingRow(
-                icon = Icons.Rounded.Place,
-                title = "المدينة",
-                value = PrayerConfig.cities.getOrNull(Prefs.city(ctx))?.name ?: "موقعي الحالي",
-                onClick = { pickCity = true }
-            )
-            Spacer(Modifier.height(8.dp))
-            SettingRow(
-                icon = Icons.Rounded.Calculate,
-                title = "طريقة حساب المواقيت",
-                value = PrayerConfig.method(ctx).name,
-                onClick = { pickMethod = true }
-            )
-            Spacer(Modifier.height(8.dp))
-            SettingRow(
-                icon = Icons.Rounded.AutoStories,
-                title = "الورد اليومي",
-                value = "${arabicNum(Prefs.wirdTarget(ctx))} صفحة",
-                onClick = { pickWird = true }
-            )
-            Spacer(Modifier.height(8.dp))
-            var mushafImages by remember { mutableStateOf(Prefs.mushafImages(ctx)) }
-            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.AutoStories, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.width(12.dp))
-                    Text("صور مصحف المدينة", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    Switch(checked = mushafImages, onCheckedChange = { mushafImages = it; Prefs.setMushafImages(ctx, it) })
-                }
-            }
-            Spacer(Modifier.height(18.dp))
-            AdhanSettings()
-            Spacer(Modifier.height(18.dp))
-            Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
-                Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(if (dark) Icons.Rounded.LightMode else Icons.Rounded.DarkMode, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    Spacer(Modifier.width(12.dp))
-                    Text("الوضع الداكن", color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    Switch(checked = dark, onCheckedChange = { onToggleDark(it) })
-                }
-            }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(14.dp))
+            SettingsEntry(onClick = onOpenSettings)
         }
-    }
-    if (pickCity) {
-        AlertDialog(
-            onDismissRequest = { pickCity = false },
-            title = { Text("اختر المدينة") },
-            text = {
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                    items(PrayerConfig.cities.size) { i ->
-                        val c = PrayerConfig.cities[i]
-                        Row(
-                            Modifier.fillMaxWidth().clickable {
-                                Prefs.setCity(ctx, i); pickCity = false; refresh++
-                            }.padding(vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(c.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
-                            Spacer(Modifier.weight(1f))
-                            if (Prefs.city(ctx) == i) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { pickCity = false }) { Text("تم") } }
-        )
-    }
-    if (pickMethod) {
-        AlertDialog(
-            onDismissRequest = { pickMethod = false },
-            title = { Text("طريقة الحساب") },
-            text = {
-                LazyColumn(Modifier.heightIn(max = 420.dp)) {
-                    items(PrayerConfig.methods.size) { i ->
-                        val mm = PrayerConfig.methods[i]
-                        Row(
-                            Modifier.fillMaxWidth().clickable {
-                                Prefs.setMethod(ctx, i); pickMethod = false; refresh++
-                            }.padding(vertical = 12.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(mm.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp)
-                            Spacer(Modifier.weight(1f))
-                            if (Prefs.method(ctx) == i) Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { pickMethod = false }) { Text("تم") } }
-        )
-    }
-    if (pickWird) {
-        AlertDialog(
-            onDismissRequest = { pickWird = false },
-            title = { Text("الورد اليومي (صفحات)") },
-            text = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-                    listOf(1, 2, 4, 5, 10).forEach { n ->
-                        Surface(
-                            shape = RoundedCornerShape(50),
-                            color = if (Prefs.wirdTarget(ctx) == n) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
-                            modifier = Modifier.clickable { Prefs.setWirdTarget(ctx, n); pickWird = false; refresh++ }
-                        ) {
-                            Text(
-                                arabicNum(n),
-                                color = if (Prefs.wirdTarget(ctx) == n) MaterialTheme.colorScheme.onPrimaryContainer else MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
-                            )
-                        }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { pickWird = false }) { Text("تم") } }
-        )
     }
 }
 
@@ -2203,7 +2086,7 @@ fun QiblaScreen(coords: Pair<Double, Double>) {
 }
 
 /** The pages that open over the app from صفحة المزيد or the header. */
-private enum class Overlay { CalendarPage, ReportsPage }
+private enum class Overlay { CalendarPage, ReportsPage, SettingsPage }
 
 /** How much of a page the floating bar takes: the pill, its shadow and the gap under it. */
 private val NavBarRoom = 84.dp

@@ -146,6 +146,21 @@ object Progress {
         }
     }
 
+    /** Reset only the selected counters, not bookmarks, reading position, goal or past daily logs. */
+    fun resetReadCounts(ctx: Context, mushaf: Boolean, today: Boolean) {
+        val prefs = sp(ctx)
+        val editor = prefs.edit()
+        if (mushaf) editor.remove("read_pages").putBoolean("read_seeded", true)
+        if (today) {
+            val day = todayKey()
+            editor.remove("wird_$day").putInt("wird_ver", 2)
+            for (flag in listOf("wird_done_day", "wird_asked_day")) {
+                if (prefs.getString(flag, null) == day) editor.remove(flag)
+            }
+        }
+        editor.apply()
+    }
+
     // ---- the daily wird is his to close ----
     // Reaching the target only raises the question; the day counts as done when he says so,
     // and saying "not yet" leaves it open so the counter keeps going.
