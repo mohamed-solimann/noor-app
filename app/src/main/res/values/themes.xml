@@ -4,4 +4,11 @@
         <item name="android:navigationBarColor">#0B1020</item>
         <item name="android:windowBackground">#0B1020</item>
     </style>
+    <!-- The launch screen: the poster's own green behind it, bars left to the poster. -->
+    <style name="Theme.Masira.Splash" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0E4034</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+    </style>
 </resources>

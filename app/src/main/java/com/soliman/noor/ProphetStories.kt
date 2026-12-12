@@ -28,9 +28,9 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 
-private const val CREDIT = "النص من كتاب قصص الأنبياء للإمام ابن كثير (ت 774هـ)، نقلاً عن ويكي مصدر تحت رخصة المشاع الإبداعي — النسبة 4.0 — الترخيص بالمثل"
-private const val SOURCE = "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير"
-private const val LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
+internal const val CREDIT = "النص من كتاب قصص الأنبياء للإمام ابن كثير (ت 774هـ)، نقلاً عن ويكي مصدر تحت رخصة المشاع الإبداعي — النسبة 4.0 — الترخيص بالمثل"
+internal const val SOURCE = "https://ar.wikisource.org/wiki/قصص_الأنبياء_لابن_كثير"
+internal const val LICENSE = "https://creativecommons.org/licenses/by-sa/4.0/"
 
 internal data class ProphetChapter(val id: String, val label: String, val detail: String)
 

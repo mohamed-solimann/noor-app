@@ -43,7 +43,7 @@ fun SettingsEntry(onClick: () -> Unit) {
 }
 
 @Composable
-fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: () -> Unit) {
+fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: () -> Unit, onOpenAbout: () -> Unit = {}) {
     val ctx = LocalContext.current
     var pickCity by remember { mutableStateOf(false) }
     var pickMethod by remember { mutableStateOf(false) }
@@ -112,6 +112,14 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
                 }
             }
             item { AdhanSettings() }
+            item {
+                SettingRow(
+                    icon = Icons.Rounded.Info,
+                    title = "عن التطبيق",
+                    value = "",
+                    onClick = onOpenAbout
+                )
+            }
             item {
                 Surface(shape = RoundedCornerShape(24.dp), color = colors.surface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

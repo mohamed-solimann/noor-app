@@ -21,16 +21,22 @@
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
         android:theme="@style/Theme.Noor">
+        <!-- The poster he chose shows while the app starts, then hands over to the app itself. -->
         <activity
-            android:name=".MainActivity"
+            android:name=".SplashActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.Noor">
+            android:theme="@style/Theme.Masira.Splash">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.Noor" />
 
         <!-- Plays the adhan at the prayer time with the app closed; a foreground service so the
              process lives for the length of the recording. -->

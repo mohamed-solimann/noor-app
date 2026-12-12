@@ -161,9 +161,19 @@ def prophet_story_check():
     print("Prophet story list, attribution, scrolling and resume passed")
 
 
+def splash_check():
+    adb("shell", "am", "force-stop", PKG)
+    time.sleep(1.2)
+    adb("shell", "am", "start", "-n", PKG + "/.SplashActivity")
+    time.sleep(0.6)
+    shot("00-splash", allow_old=True)
+    time.sleep(4.5)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     adb("shell", "wm", "density")
+    splash_check()
     shot("01-home")
 
     tap("المزيد", "bottom")
@@ -196,6 +206,30 @@ def main():
     if not find("إعادة ضبط القراءة"):
         raise RuntimeError("Reading reset is missing from Settings")
     shot("02d-reading-reset")
+    # About: the version, the credits, and the way to write to him.
+    for _ in range(4):
+        if find("عن التطبيق"):
+            break
+        adb("shell", "input", "swipe", "540", "700", "540", "1800", "280")
+        time.sleep(0.7)
+    if not tap("عن التطبيق"):
+        raise RuntimeError("About entry is missing from Settings")
+    if not find("محمد سليمان الفقي") or not find("مجاني ولا يهدف للربح"):
+        raise RuntimeError("About screen is missing the credits or the free-app line")
+    shot("02e-about")
+    for _ in range(3):
+        if find("ساهم معنا"):
+            break
+        adb("shell", "input", "swipe", "540", "1700", "540", "900", "300")
+        time.sleep(0.7)
+    if not find("ساهم معنا"):
+        raise RuntimeError("Contribute button is missing from About")
+    shot("02e2-about-bottom")
+    if not tap("ساهم معنا", wait=2.8):
+        raise RuntimeError("Contribute button did not open")
+    shot("02f-contribute", allow_old=True)
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(1.6)
     back()
     for _ in range(3):
         adb("shell", "input", "swipe", "540", "600", "540", "1900", "260")
