@@ -49,3 +49,21 @@ object AdhkarData {
         )
     )
 }
+
+/** How many times a dhikr is said, read off his own count line: the figures in it added up
+ *  ("٣ مرات" is ٣, "٣٣، ٣٣، ٣٣، ٣٤" is ١٣٣), and once when the line carries no figure at all. */
+fun dhikrTarget(count: String): Int {
+    val digits = "٠١٢٣٤٥٦٧٨٩"
+    var sum = 0
+    var cur = -1
+    for (ch in count) {
+        val d = digits.indexOf(ch)
+        when {
+            d >= 0 -> cur = if (cur < 0) d else cur * 10 + d
+            ch in '0'..'9' -> cur = if (cur < 0) (ch - '0') else cur * 10 + (ch - '0')
+            else -> if (cur >= 0) { sum += cur; cur = -1 }
+        }
+    }
+    if (cur >= 0) sum += cur
+    return if (sum <= 0) 1 else sum
+}

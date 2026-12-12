@@ -557,10 +557,16 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
     var pickMethod by remember { mutableStateOf(false) }
     var pickWird by remember { mutableStateOf(false) }
     var refresh by remember { mutableIntStateOf(0) }
+    // واحة الاستغفار opens from here and takes the whole tab until he comes back.
+    var showOasis by remember { mutableStateOf(false) }
     val points = remember { Tracker.totalPoints(ctx) }
     val streak = remember { Tracker.streak(ctx) }
     val week = remember { Tracker.weekCount(ctx) }
     val month = remember { Tracker.monthPoints(ctx) }
+    if (showOasis) {
+        OasisScreen(onBack = { showOasis = false })
+        return
+    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
         item {
             Text("التقارير", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
@@ -578,6 +584,10 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
             }
             Spacer(Modifier.height(16.dp))
             WeekStrip(ctx)
+            Spacer(Modifier.height(18.dp))
+        }
+        item {
+            OasisEntry(onOpen = { showOasis = true })
             Spacer(Modifier.height(20.dp))
             Text("السبحة", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
@@ -2117,51 +2127,5 @@ fun QiblaScreen(coords: Pair<Double, Double>) {
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
             )
         }
-    }
-}
-
-@Composable
-fun AdhkarScreen() {
-    var open by remember { mutableIntStateOf(0) }
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
-        item {
-            Text("الأذكار", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-            Spacer(Modifier.height(12.dp))
-        }
-        items(AdhkarData.groups.size) { gi ->
-            val g = AdhkarData.groups[gi]
-            val isOpen = gi == open
-            Surface(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp).clickable { open = if (isOpen) -1 else gi },
-                shape = RoundedCornerShape(26.dp),
-                color = MaterialTheme.colorScheme.surface
-            ) {
-                Column(Modifier.padding(18.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text(g.title, color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Spacer(Modifier.weight(1f))
-                        Icon(
-                            if (isOpen) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                            null, tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    AnimatedVisibility(visible = isOpen) {
-                        Column {
-                            Spacer(Modifier.height(10.dp))
-                            g.items.forEach { d ->
-                                Column(Modifier.padding(vertical = 8.dp)) {
-                                    Text(d.text, color = MaterialTheme.colorScheme.onSurface, fontSize = 19.sp, lineHeight = 34.sp)
-                                    if (d.count.isNotEmpty()) {
-                                        Spacer(Modifier.height(4.dp))
-                                        Text(d.count, color = MaterialTheme.colorScheme.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        item { Spacer(Modifier.height(20.dp)) }
     }
 }
