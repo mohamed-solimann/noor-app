@@ -302,7 +302,15 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                     Column {
                         Row(verticalAlignment = Alignment.Top) {
                             Column(Modifier.weight(1f)) {
-                                Text(ArabicDate.today(), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                                // The equal stat cards take a little more room than the old pair, so on a
+                                // narrow phone the date drops a size instead of wrapping onto two lines.
+                                BoxWithConstraints {
+                                    Text(
+                                        ArabicDate.today(), color = Color.White,
+                                        fontSize = if (maxWidth < 170.dp) 19.sp else 22.sp,
+                                        fontWeight = FontWeight.ExtraBold
+                                    )
+                                }
                                 Spacer(Modifier.height(2.dp))
                                 Text(Hijri.today(), color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
                                 Spacer(Modifier.height(2.dp))
