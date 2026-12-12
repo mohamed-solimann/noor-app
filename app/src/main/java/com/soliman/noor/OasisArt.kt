@@ -146,6 +146,19 @@ internal fun oasisPalette(dark: Boolean): OasisPalette = if (dark) OasisPalette(
 )
 
 /** A point on a quadratic curve, so drops and the pour can ride the same path they are drawn on. */
+/** A point on a cubic curve, for the water running from the well to a new planting. */
+internal fun cbez(
+    x0: Float, y0: Float, x1: Float, y1: Float,
+    x2: Float, y2: Float, x3: Float, y3: Float, u: Float
+): Offset {
+    val m = 1f - u
+    val a = m * m * m
+    val b = 3f * m * m * u
+    val c = 3f * m * u * u
+    val d = u * u * u
+    return Offset(a * x0 + b * x1 + c * x2 + d * x3, a * y0 + b * y1 + c * y2 + d * y3)
+}
+
 internal fun qbez(x0: Float, y0: Float, x1: Float, y1: Float, x2: Float, y2: Float, u: Float): Offset {
     val a = (1f - u) * (1f - u)
     val b = 2f * (1f - u) * u
@@ -200,21 +213,26 @@ internal fun DrawScope.drawOasis(
         val spot = TreeSpots[pourSpot]
         val tx = spot.x * w
         val ty = spot.y * h
-        val sx = cx
-        val sy = h * 0.632f - h * 0.02f
-        val arc = (1f - pour)
+        val side = if (tx >= cx) 1f else -1f
+        val sx = cx + side * w * 0.20f
+        val sy = h * 0.632f - h * 0.020f
+        val c1x = sx + side * w * 0.07f
+        val c1y = sy - h * 0.030f
+        val c2x = tx - side * w * 0.06f
+        val c2y = ty - h * 0.100f
+        val arc = 1f - pour
         val stream = Path().apply {
             moveTo(sx, sy)
-            quadraticBezierTo((sx + tx) * 0.5f, minOf(sy, ty) - h * 0.10f, tx, ty)
+            cubicTo(c1x, c1y, c2x, c2y, tx, ty)
         }
         drawPath(
             stream,
-            p.water.copy(alpha = 0.55f * arc),
-            style = Stroke(width = (4.4f * arc).dp.toPx().coerceAtLeast(1f), cap = StrokeCap.Round)
+            p.water.copy(alpha = 0.50f * arc),
+            style = Stroke(width = (3.4f * arc).dp.toPx().coerceAtLeast(0.8f), cap = StrokeCap.Round)
         )
         for (k in 0 until 9) {
             val u = ((pour * 1.6f) + k / 9f) % 1f
-            val pt = qbez(sx, sy, (sx + tx) * 0.5f, minOf(sy, ty) - h * 0.10f, tx, ty, u)
+            val pt = cbez(sx, sy, c1x, c1y, c2x, c2y, tx, ty, u)
             drawCircle(p.waterLight.copy(alpha = 0.85f * arc), radius = w * 0.006f, center = pt)
         }
         drawOval(
@@ -647,7 +665,7 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
     // ones, so the crown has depth instead of reading as a flat fan
     val frond = h * 0.112f * s
     for (k in 0 until 5) {
-        frondLeaf(topX, topY, (-PI * 0.78 + k * PI * 0.155).toFloat(), frond * 0.60f, frond * 0.12f, p.leafA, alpha)
+        frondArc(topX, topY, (-PI * 0.78 + k * PI * 0.155).toFloat(), frond * 0.58f, (2.4f * s).dp.toPx(), p.leafA, alpha)
     }
     for (k in 0 until 9) {
         val a = (-PI * 0.93 + k * PI * 0.107).toFloat()
@@ -656,7 +674,7 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
             1 -> p.leafB
             else -> p.leafA
         }
-        frondLeaf(topX, topY, a, frond * (0.84f + 0.16f * ((k * 37) % 7) / 6f), frond * 0.17f, leaf, alpha)
+        frondArc(topX, topY, a, frond * (0.84f + 0.16f * ((k * 37) % 7) / 6f), (3.2f * s).dp.toPx(), leaf, alpha)
     }
     // dates hanging under the crown
     for (k in 0 until 3) {
@@ -669,13 +687,13 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
     drawCircle(p.leafA.copy(alpha = alpha), radius = (2.2f * s).dp.toPx().coerceAtLeast(1f), center = Offset(topX, topY))
 }
 
-/** One palm frond: a lens-shaped leaf from the crown out to a drooping tip. */
-private fun DrawScope.frondLeaf(
+/** One palm frond: a curved, thick blade that arches out of the crown and droops at its tip. */
+private fun DrawScope.frondArc(
     cx: Float,
     cy: Float,
     a: Float,
     len: Float,
-    halfW: Float,
+    width: Float,
     color: Color,
     alpha: Float
 ) {
@@ -683,17 +701,13 @@ private fun DrawScope.frondLeaf(
     val sa = sin(a)
     val ex = cx + ca * len
     val ey = cy + sa * len * 0.52f + len * 0.30f
-    val m1x = cx + ca * len * 0.52f - sa * halfW
-    val m1y = cy + sa * len * 0.30f - len * 0.20f + ca * halfW * 0.30f
-    val m2x = cx + ca * len * 0.52f + sa * halfW
-    val m2y = cy + sa * len * 0.30f - len * 0.08f - ca * halfW * 0.30f
+    val mx = cx + ca * len * 0.56f - sa * len * 0.10f
+    val my = cy + sa * len * 0.32f - len * 0.20f
     val path = Path().apply {
         moveTo(cx, cy)
-        quadraticBezierTo(m1x, m1y, ex, ey)
-        quadraticBezierTo(m2x, m2y, cx, cy)
-        close()
+        quadraticBezierTo(mx, my, ex, ey)
     }
-    drawPath(path, color, alpha = alpha)
+    drawPath(path, color, alpha = alpha, style = Stroke(width = width.coerceAtLeast(0.8f), cap = StrokeCap.Round))
 }
 
 /** An olive or a broad leafy tree: a short trunk and a crown of overlapping blobs, lit from one side. */
