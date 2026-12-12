@@ -89,6 +89,16 @@ def main():
     tap("المزيد", "bottom")
     shot("02-more")
 
+    # The settings live at the bottom of المزيد, including the adhan card: scroll to them, shoot
+    # them, then come back up so the taps below still find the entries.
+    for _ in range(3):
+        adb("shell", "input", "swipe", "540", "1900", "540", "600", "260")
+        time.sleep(0.8)
+    shot("02b-more-settings")
+    for _ in range(3):
+        adb("shell", "input", "swipe", "540", "600", "540", "1900", "260")
+        time.sleep(0.8)
+
     if tap("المكتبة"):
         shot("03-library")
         tap("السيرة النبوية", wait=7)
