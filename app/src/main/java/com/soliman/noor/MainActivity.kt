@@ -137,6 +137,8 @@ fun NoorApp() {
         // Set by the mushaf reader while it is in reading-only mode, so the app's bottom bar
         // gets out of the way and the page has the whole screen.
         var mushafOnly by remember { mutableStateOf(false) }
+        // Same idea for the library reader: while it is in reading-only mode the bottom bar goes.
+        var libraryOnly by remember { mutableStateOf(false) }
         var coords by remember { mutableStateOf(deviceLocation(ctx)) }
         val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
             coords = deviceLocation(ctx)
@@ -150,7 +152,7 @@ fun NoorApp() {
         Scaffold(
             containerColor = MaterialTheme.colorScheme.background,
             bottomBar = {
-                if (!(tab == 1 && mushafOnly)) {
+                if (!(tab == 1 && mushafOnly) && !(tab == 4 && libraryOnly)) {
                 Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 14.dp) {
                     NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
                         val items = listOf(
@@ -158,7 +160,8 @@ fun NoorApp() {
                             Triple("المصحف", Icons.Rounded.MenuBook, 1),
                             Triple("القبلة", Icons.Rounded.Explore, 2),
                             Triple("الأذكار", Icons.Rounded.AutoStories, 3),
-                            Triple("المزيد", Icons.Rounded.GridView, 4)
+                            Triple("المكتبة", Icons.Rounded.LocalLibrary, 4),
+                            Triple("المزيد", Icons.Rounded.GridView, 5)
                         )
                         items.forEach { (label, icon, idx) ->
                             NavigationBarItem(
@@ -186,7 +189,12 @@ fun NoorApp() {
                     1 -> MushafScreen(onImmersiveChange = { mushafOnly = it })
                     2 -> QiblaScreen(coords)
                     3 -> AdhkarScreen()
-                    else -> MoreScreen(dark, onToggleDark = { dark = it; Prefs.setDark(ctx, it) })
+                    4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
+                    else -> MoreScreen(
+                        dark,
+                        onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
+                        onOpenLibrary = { tab = 4 }
+                    )
                 }
             }
         }
@@ -551,7 +559,7 @@ fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: Str
 }
 
 @Composable
-fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
+fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onOpenLibrary: () -> Unit = {}) {
     val ctx = LocalContext.current
     var pickCity by remember { mutableStateOf(false) }
     var pickMethod by remember { mutableStateOf(false) }
@@ -587,6 +595,8 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit) {
             Spacer(Modifier.height(18.dp))
         }
         item {
+            LibraryEntry(onOpen = onOpenLibrary)
+            Spacer(Modifier.height(10.dp))
             OasisEntry(onOpen = { showOasis = true })
             Spacer(Modifier.height(20.dp))
             Text("السبحة", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
