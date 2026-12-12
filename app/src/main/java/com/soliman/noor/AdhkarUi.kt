@@ -16,6 +16,7 @@ import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.DirectionsWalk
 import androidx.compose.material.icons.rounded.Mosque
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.Replay
@@ -45,6 +46,7 @@ private val AdhkarIcons = listOf<ImageVector>(
     Icons.Rounded.NightsStay,
     Icons.Rounded.Bedtime,
     Icons.Rounded.Mosque,
+    Icons.Rounded.DirectionsWalk,
     Icons.Rounded.Spa
 )
 
