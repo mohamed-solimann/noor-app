@@ -6,11 +6,14 @@ import org.json.JSONObject
 /**
  * Where every ayah sits on the 604 Madinah mushaf page images.
  *
- * The page images are the 1080 x 2160 King Fahd Complex pages. The rectangles come from the
- * ayah polygon layer published for the same KFQC mushaf (quran-ws/quran-svg, CC BY 4.0), mapped
- * onto the real page images by fitting the fifteen line rows of each page, then checked against
- * the printed pages. Coordinates are in page-image pixels, so a tap on the image can be turned
- * into the ayah under the finger.
+ * The page images are the 1080 x 2160 sheets rendered by the KFGQPC V4 layout engine, so the
+ * rectangles were measured from that same engine instead of being fitted afterwards: every page
+ * was laid out at the image size, each printed word's box was read off the page, the words were
+ * matched in order to the ayah they belong to (the quran.com page word list; 601 of 604 pages
+ * carry exactly the same number of words, and on the three that differ by one word the extra
+ * word stays with the ayah before it), and the words of one ayah on one line were merged into a
+ * single rectangle. Coordinates are page-image pixels, so a tap on the image can be turned into
+ * the ayah under the finger at any zoom level.
  */
 object AyahBoxes {
     /** One ayah on one page: it can cover several lines, so it carries a list of rectangles. */
@@ -68,6 +71,34 @@ object AyahBoxes {
             }
         }
         return null
+    }
+
+    /** The ayah nearest to a point of the page image, so a tap that lands between two lines or
+     *  in the margin still picks the ayah he meant instead of doing nothing. */
+    fun nearest(ctx: Context, page: Int, x: Float, y: Float): Pair<Int, Int>? {
+        val list = load(ctx)[page] ?: return null
+        var best: Pair<Int, Int>? = null
+        var bestD = Float.MAX_VALUE
+        for (b in list) {
+            for (r in b.rects) {
+                val dx = when {
+                    x < r[0] -> r[0] - x
+                    x > r[2] -> x - r[2]
+                    else -> 0f
+                }
+                val dy = when {
+                    y < r[1] -> r[1] - y
+                    y > r[3] -> y - r[3]
+                    else -> 0f
+                }
+                val d = dx * dx + dy * dy
+                if (d < bestD) {
+                    bestD = d
+                    best = b.surah to b.ayah
+                }
+            }
+        }
+        return best
     }
 
     /** Every ayah on a page, in reading order, as (surah, ayah). */

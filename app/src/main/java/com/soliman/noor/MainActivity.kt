@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -1047,7 +1048,7 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                     HorizontalPager(
                         state = pagerState,
                         modifier = Modifier.fillMaxSize(),
-                        pageSpacing = 12.dp
+                        pageSpacing = 4.dp
                     ) { index ->
                         if (imageMode) {
                             MushafImagePage(
@@ -1415,7 +1416,7 @@ fun MushafImagePage(
     val image = bmp
     when {
         image != null -> Surface(
-            modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+            modifier = Modifier.fillMaxSize().padding(horizontal = 1.dp),
             shape = RoundedCornerShape(18.dp),
             color = if (dark) Color(0xFF0D0F12) else Color.White
         ) {
@@ -1427,7 +1428,10 @@ fun MushafImagePage(
                 onNextPage = onNextPage,
                 onPreviousPage = onPreviousPage,
                 onTapImage = { x, y ->
+                    // The ayah under the finger, or the closest one when the tap lands between
+                    // two lines or in the margin, so a tap on the page always answers.
                     val hit = AyahBoxes.at(ctx, page.number, x, y)
+                        ?: AyahBoxes.nearest(ctx, page.number, x, y)
                     if (hit != null) onPickAyah(hit.first, hit.second)
                 }
             ) {
@@ -1453,11 +1457,11 @@ fun MushafImagePage(
 private const val MushafMaxZoom = 4f
 
 /** A mushaf page he can pinch or double tap to zoom, pannable to its edges once zoomed in.
- *  While the page is at 1x a single finger is left alone so the pager still turns the page.
- *  While zoomed in, a one finger drag pans the page until it reaches its edge; pulling further
- *  past that edge turns the page, so page turning still works at any zoom level.
- *  A tap reports the point it landed on in page-image pixels, so the ayah under the finger
- *  can be found even while the page is zoomed and panned. */
+ *  One gesture loop owns the whole page surface. A one finger drag pans the page while it is
+ *  zoomed in (and turns the page once it runs past the edge of the page); at 1x the same drag is
+ *  left to the pager. A pinch zooms. A finger that lifts again without travelling is a tap, and
+ *  it reports the point it landed on in page-image pixels, so the ayah under it can be found at
+ *  any zoom level. Nothing else competes for the gesture, so a tap always reaches the ayah. */
 @Composable
 fun ZoomablePage(
     zoom: Float,
@@ -1472,10 +1476,16 @@ fun ZoomablePage(
     var scale by remember { mutableFloatStateOf(zoom.coerceIn(1f, MushafMaxZoom)) }
     var offset by remember { mutableStateOf(Offset.Zero) }
     var box by remember { mutableStateOf(IntSize.Zero) }
-    // How far this gesture has pulled past the edge of the page, and whether it already turned one.
+    // How far this gesture has pulled past the edge of the page.
     var edgePull by remember { mutableFloatStateOf(0f) }
-    var turnedThisGesture by remember { mutableStateOf(false) }
     val edgeTurnPx = with(LocalDensity.current) { 56.dp.toPx() }
+    // A finger that travels further than this was dragging, not tapping.
+    val tapSlopPx = with(LocalDensity.current) { 14.dp.toPx() }
+    val doubleTapSlopPx = with(LocalDensity.current) { 48.dp.toPx() }
+    val scope = rememberCoroutineScope()
+    var tapJob by remember { mutableStateOf<Job?>(null) }
+    var lastTapAt by remember { mutableLongStateOf(0L) }
+    var lastTapPos by remember { mutableStateOf(Offset.Zero) }
 
     fun drawnSize(): Pair<Float, Float> {
         if (box.width == 0 || box.height == 0 || imageWidth == 0 || imageHeight == 0) return 0f to 0f
@@ -1514,6 +1524,16 @@ fun ZoomablePage(
         return x to y
     }
 
+    // A zoomed page opens on its first line instead of its middle, so reading carries on
+    // downwards from the top of the page. Only once, when the page is first laid out.
+    var started by remember { mutableStateOf(false) }
+    LaunchedEffect(box) {
+        if (!started && box != IntSize.Zero) {
+            started = true
+            if (scale > 1.001f) offset = clampOffset(Offset(0f, 1e6f), scale)
+        }
+    }
+
     // A page that opens later picks up the level he chose on an earlier page.
     LaunchedEffect(zoom) {
         val z = zoom.coerceIn(1f, MushafMaxZoom)
@@ -1524,13 +1544,20 @@ fun ZoomablePage(
         modifier = Modifier
             .fillMaxSize()
             .onSizeChanged { box = it }
+            // One gesture loop owns the page: a pinch zooms, a one finger drag pans (and turns
+            // the page when it runs past the edge), and a down that lifts again without
+            // travelling is a tap on the ayah under the finger. Everything used to sit in two
+            // stacked detectors, and the pan one ate the gesture before the tap detector saw it.
             .pointerInput(Unit) {
                 awaitEachGesture {
-                    awaitFirstDown(requireUnconsumed = false)
-                    edgePull = 0f
-                    turnedThisGesture = false
+                    val down = awaitFirstDown(requireUnconsumed = false)
+                    val downPos = down.position
+                    var travel = 0f
+                    var turned = false
+                    var lastTime = down.uptimeMillis
                     while (true) {
                         val event = awaitPointerEvent()
+                        lastTime = event.changes.maxOfOrNull { it.uptimeMillis } ?: lastTime
                         val pressed = event.changes.count { it.pressed }
                         if (pressed >= 2) {
                             val zoomChange = event.calculateZoom()
@@ -1541,10 +1568,12 @@ fun ZoomablePage(
                                 offset = if (next <= 1.001f) Offset.Zero else clampOffset(offset + panChange, next)
                             }
                             edgePull = 0f
+                            travel = tapSlopPx * 2f
                             event.changes.forEach { if (it.pressed) it.consume() }
-                        } else if (pressed == 1 && scale > 1.001f) {
+                        } else if (pressed == 1) {
                             val panChange = event.calculatePan()
-                            if (panChange != Offset.Zero) {
+                            travel += panChange.getDistance()
+                            if (scale > 1.001f && panChange != Offset.Zero) {
                                 val wanted = offset + panChange
                                 val clamped = clampOffset(wanted, scale)
                                 offset = clamped
@@ -1554,15 +1583,15 @@ fun ZoomablePage(
                                 val sideways = kotlin.math.abs(panChange.x) > kotlin.math.abs(panChange.y)
                                 edgePull = if (sideways && kotlin.math.abs(pastEdge) > 0.5f) edgePull + pastEdge else 0f
                                 event.changes.forEach { if (it.pressed) it.consume() }
-                                if (!turnedThisGesture) {
+                                if (!turned) {
                                     // Pulling rightward past the left edge of the page is the same
                                     // direction that turns forward in the right-to-left pager.
                                     if (edgePull > edgeTurnPx) {
-                                        turnedThisGesture = true
+                                        turned = true
                                         edgePull = 0f
                                         onNextPage()
                                     } else if (edgePull < -edgeTurnPx) {
-                                        turnedThisGesture = true
+                                        turned = true
                                         edgePull = 0f
                                         onPreviousPage()
                                     }
@@ -1572,18 +1601,27 @@ fun ZoomablePage(
                         if (pressed == 0) break
                     }
                     onZoom(scale)
-                }
-            }
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onDoubleTap = {
+                    if (turned || travel > tapSlopPx) return@awaitEachGesture
+                    // A tap selects the ayah under the finger. The second tap of a double tap
+                    // zooms instead, so a single tap waits out the double tap window first.
+                    val isDouble = lastTime - lastTapAt < 300L &&
+                        (downPos - lastTapPos).getDistance() < doubleTapSlopPx
+                    if (isDouble) {
+                        tapJob?.cancel()
+                        tapJob = null
+                        lastTapAt = 0L
                         applyScale(if (scale > 1.01f) 1f else 2.2f)
                         onZoom(scale)
-                    },
-                    onTap = { point ->
-                        toImage(point)?.let { (x, y) -> onTapImage(x, y) }
+                    } else {
+                        lastTapAt = lastTime
+                        lastTapPos = downPos
+                        tapJob?.cancel()
+                        tapJob = scope.launch {
+                            delay(260)
+                            toImage(downPos)?.let { (x, y) -> onTapImage(x, y) }
+                        }
                     }
-                )
+                }
             }
     ) {
         Box(

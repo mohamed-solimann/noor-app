@@ -29,6 +29,10 @@ val Mint = Color(0xFF9FD9B6)
 val TextMain = Color(0xFFF1F4F0)
 val TextDim = Color(0xFF9FB2A6)
 
+/** How big a mushaf page opens before he zooms it himself: bigger than the plain fit, so the
+ *  page nearly fills the width of the screen and reads at a comfortable size. */
+const val MushafDefaultZoom = 1.25f
+
 val Cairo = FontFamily(
     Font(R.font.cairo_regular, FontWeight.Normal),
     Font(R.font.cairo_semibold, FontWeight.SemiBold),
@@ -50,7 +54,18 @@ object Prefs {
     fun mushafImages(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_images", true)
     fun setMushafImages(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("mushaf_images", v).apply() }
     // Zoom level chosen for the mushaf pages, shared by every page until he changes it.
-    fun mushafZoom(ctx: Context): Float = sp(ctx).getFloat("mushaf_zoom", 1f).coerceIn(1f, 4f)
+    // 2.0 opens the page bigger than before: a stored 1.0 (the old default) or no stored level
+    // becomes MushafDefaultZoom once, and a level he set himself above that is left alone.
+    fun mushafZoom(ctx: Context): Float {
+        val prefs = sp(ctx)
+        if (!prefs.getBoolean("mushaf_zoom_v2", false)) {
+            val old = prefs.getFloat("mushaf_zoom", 1f)
+            val next = if (old <= 1.05f) MushafDefaultZoom else old
+            prefs.edit().putFloat("mushaf_zoom", next).putBoolean("mushaf_zoom_v2", true).apply()
+            return next.coerceIn(1f, 4f)
+        }
+        return prefs.getFloat("mushaf_zoom", MushafDefaultZoom).coerceIn(1f, 4f)
+    }
     fun setMushafZoom(ctx: Context, v: Float) { sp(ctx).edit().putFloat("mushaf_zoom", v.coerceIn(1f, 4f)).apply() }
     // Reading-only mode of the mushaf (everything hidden but the page), remembered until he changes it.
     fun mushafImmersive(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_immersive", false)
