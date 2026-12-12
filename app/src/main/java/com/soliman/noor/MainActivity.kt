@@ -13,6 +13,7 @@ import android.location.LocationManager
 import android.os.Bundle
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -245,27 +246,25 @@ fun WeekStrip(ctx: Context) {
 }
 
 /** One width for both stat cards in the اليوم header, so the pair is symmetrical. */
-private val HeaderStatWidth = 64.dp
+private val HeaderStatWidth = 54.dp
 
-/** A single header stat. [icon] may be null: the slot is still reserved so two of these stack
- *  identically and their value and label lines sit at the same height. */
+/** A single header stat, small enough to stay out of the date's way. The pair are the same size
+ *  because they share [HeaderStatWidth] and the row's height, and each one centres its own two
+ *  lines, so the value and the label sit on the same lines across the two cards. */
 @Composable
-private fun HeaderStat(value: String, label: String, icon: String? = null, modifier: Modifier = Modifier) {
-    Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f), modifier = modifier) {
+private fun HeaderStat(value: String, label: String, modifier: Modifier = Modifier) {
+    Surface(shape = RoundedCornerShape(16.dp), color = Color.White.copy(alpha = 0.15f), modifier = modifier) {
         Column(
-            Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 6.dp),
+            Modifier.fillMaxSize().padding(horizontal = 4.dp, vertical = 6.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Box(Modifier.height(16.dp), contentAlignment = Alignment.Center) {
-                if (icon != null) Text(icon, fontSize = 13.sp, maxLines = 1, softWrap = false)
-            }
             Text(
-                value, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                value, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold,
                 maxLines = 1, softWrap = false
             )
             Text(
-                label, color = Color.White.copy(alpha = 0.7f), fontSize = 9.sp,
+                label, color = Color.White.copy(alpha = 0.7f), fontSize = 8.5.sp,
                 maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
             )
         }
@@ -308,13 +307,19 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                     Column {
                         Row(verticalAlignment = Alignment.Top) {
                             Column(Modifier.weight(1f)) {
-                                // The equal stat cards take a little more room than the old pair, so on a
-                                // narrow phone the date drops a size instead of wrapping onto two lines.
+                                // The stat pair takes room from the date, so on a narrow phone the date
+                                // drops a size instead of wrapping: one line always, never two, so the
+                                // header keeps its height whatever the cards measure.
                                 BoxWithConstraints {
+                                    val dateSize = when {
+                                        maxWidth < 150.dp -> 16.sp
+                                        maxWidth < 190.dp -> 19.sp
+                                        else -> 22.sp
+                                    }
                                     Text(
                                         ArabicDate.today(), color = Color.White,
-                                        fontSize = if (maxWidth < 170.dp) 19.sp else 22.sp,
-                                        fontWeight = FontWeight.ExtraBold
+                                        fontSize = dateSize, fontWeight = FontWeight.ExtraBold,
+                                        maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
                                     )
                                 }
                                 Spacer(Modifier.height(2.dp))
@@ -327,7 +332,7 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                                 }
                             }
                             // The two header stats read as one pair: same width, same height, one even gap.
-                            // Both reserve the same icon line, so the values and labels line up across them.
+                            // No icon: the pair stays compact and each card centres its value over its label.
                             Row(
                                 Modifier.height(IntrinsicSize.Min),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -335,7 +340,6 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                                 HeaderStat(
                                     value = arabicNum(streak),
                                     label = "أيام متتالية",
-                                    icon = "🔥",
                                     modifier = Modifier.width(HeaderStatWidth).fillMaxHeight()
                                 )
                                 HeaderStat(
@@ -360,17 +364,36 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                             color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp
                         )
                         Spacer(Modifier.height(16.dp))
-                        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            times.forEach { p ->
-                                val isNext = p.name == next.name
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Text(p.name, color = Color.White.copy(alpha = if (isNext) 1f else 0.75f), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                                    Text(p.text(), color = Color.White.copy(alpha = if (isNext) 1f else 0.6f), fontSize = 11.sp)
-                                    Spacer(Modifier.height(4.dp))
-                                    Box(
-                                        Modifier.size(6.dp).clip(CircleShape)
-                                            .background(if (isNext) Color(0xFF9FD9B6) else Color.White.copy(alpha = 0.3f))
-                                    )
+                        // All the day's times live in one rounded panel, so they read as a single block
+                        // instead of columns floating on the header. Every column takes an equal share
+                        // of the width, which keeps the six of them evenly spaced on a narrow phone.
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(18.dp),
+                            color = Color.White.copy(alpha = 0.12f)
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                times.forEach { p ->
+                                    val isNext = p.name == next.name
+                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(
+                                            p.name, color = Color.White.copy(alpha = if (isNext) 1f else 0.75f),
+                                            fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                                            maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
+                                        )
+                                        Text(
+                                            p.text(), color = Color.White.copy(alpha = if (isNext) 1f else 0.6f),
+                                            fontSize = 10.sp, maxLines = 1, softWrap = false
+                                        )
+                                        Spacer(Modifier.height(4.dp))
+                                        Box(
+                                            Modifier.size(6.dp).clip(CircleShape)
+                                                .background(if (isNext) Color(0xFF9FD9B6) else Color.White.copy(alpha = 0.3f))
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -1043,6 +1066,19 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
+    // While he is in the reader the screen stays on, so the one-minute page clock can finish even
+    // when his phone's screen timeout is shorter than that. The flag is cleared the moment he
+    // leaves the reader, and again while the app is in the background, so no other screen of the
+    // app ever holds the display on.
+    DisposableEffect(inReader, appInFront) {
+        val act = ctx.findActivity()
+        if (act != null) {
+            if (inReader && appInFront) act.window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+            else act.window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+        onDispose { ctx.findActivity()?.window?.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) }
     }
     LaunchedEffect(pagerState.currentPage, inReader, appInFront) {
         if (!inReader || !appInFront) return@LaunchedEffect
