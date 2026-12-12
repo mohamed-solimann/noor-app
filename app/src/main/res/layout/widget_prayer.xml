@@ -48,7 +48,9 @@
             android:fontFamily="@font/cairo_regular"
             android:maxLines="1" />
 
-        <View
+        <!-- A weighted TextView, not a plain View: RemoteViews only inflates a fixed set of
+             framework widgets, and a bare View fails the whole widget with an InflateException. -->
+        <TextView
             android:layout_width="0dp"
             android:layout_height="1dp"
             android:layout_weight="1" />
