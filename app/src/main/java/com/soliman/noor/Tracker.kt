@@ -1,10 +1,21 @@
 package com.soliman.noor
 
 import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import java.util.Calendar
 import java.util.Locale
 
 data class PrayerLog(val state: Int, val points: Int)
+
+/** Bumped every time a prayer is logged, from inside the app or from the home-screen widget, so
+ *  the day list, the points, the streak and the reports all read the new numbers at once. */
+object DataSignal {
+    var version by mutableIntStateOf(0)
+        private set
+    fun bump() { version++ }
+}
 
 object Tracker {
     val PRAYERS = listOf("fajr" to "الفجر", "dhuhr" to "الظهر", "asr" to "العصر", "maghrib" to "المغرب", "isha" to "العشاء")
@@ -34,6 +45,9 @@ object Tracker {
 
     fun log(ctx: Context, day: String, prayer: String, state: Int) {
         sp(ctx).edit().putInt(key(day, prayer), state).apply()
+        // One write path for every log, so the screens and the widget both hear about it here.
+        DataSignal.bump()
+        PrayerWidget.refresh(ctx)
     }
 
     fun get(ctx: Context, day: String, prayer: String): Int = sp(ctx).getInt(key(day, prayer), 0)

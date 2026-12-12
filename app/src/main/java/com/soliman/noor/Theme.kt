@@ -6,7 +6,10 @@ import androidx.compose.material3.Typography
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -120,7 +123,12 @@ private val type = Typography(
 @Composable
 fun NoorTheme(darkTheme: Boolean, content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = if (darkTheme) dark else light, typography = type) {
-        androidx.compose.runtime.CompositionLocalProvider(
+        // The app is Arabic only, so it reads right to left whatever language the phone is set to.
+        // Without this the whole layout followed the phone's language: on an English phone every
+        // row ran left to right and every arrow sat on the wrong edge pointing the wrong way.
+        // Pinned here, at the top, so every screen, sheet and dialog inherits it.
+        CompositionLocalProvider(
+            LocalLayoutDirection provides LayoutDirection.Rtl,
             androidx.compose.material3.LocalTextStyle provides TextStyle(fontFamily = Cairo)
         ) { content() }
     }

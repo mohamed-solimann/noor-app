@@ -304,9 +304,11 @@ fun HomeScreen(
     val mins = nextPair.second
     val today = Tracker.dayKey(cal)
     var refresh by remember { mutableIntStateOf(0) }
-    val points = remember(refresh) { Tracker.totalPoints(ctx) }
-    val streak = remember(refresh) { Tracker.streak(ctx) }
-    val doneToday = remember(refresh) { Tracker.dayDone(ctx, today) }
+    // A log made from the home-screen widget bumps this, so the day re-reads without a restart.
+    val dataV = DataSignal.version
+    val points = remember(refresh, dataV) { Tracker.totalPoints(ctx) }
+    val streak = remember(refresh, dataV) { Tracker.streak(ctx) }
+    val doneToday = remember(refresh, dataV) { Tracker.dayDone(ctx, today) }
     var editing by remember { mutableStateOf<String?>(null) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
@@ -595,10 +597,11 @@ fun MoreScreen(
     var refresh by remember { mutableIntStateOf(0) }
     // واحة الاستغفار opens from here and takes the whole tab until he comes back.
     var showOasis by remember { mutableStateOf(false) }
-    val points = remember { Tracker.totalPoints(ctx) }
-    val streak = remember { Tracker.streak(ctx) }
-    val week = remember { Tracker.weekCount(ctx) }
-    val month = remember { Tracker.monthPoints(ctx) }
+    val dataV = DataSignal.version
+    val points = remember(dataV) { Tracker.totalPoints(ctx) }
+    val streak = remember(dataV) { Tracker.streak(ctx) }
+    val week = remember(dataV) { Tracker.weekCount(ctx) }
+    val month = remember(dataV) { Tracker.monthPoints(ctx) }
     if (showOasis) {
         OasisScreen(onBack = { showOasis = false })
         return

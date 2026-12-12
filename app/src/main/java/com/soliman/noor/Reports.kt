@@ -108,9 +108,10 @@ fun ReportsScreen(onBack: () -> Unit) {
 
     val start = if (period == 0) today - (ReportData.DAYS_IN_PERIOD - 1) else today - 13
     val end = if (period == 0) today else today - 7
-    val days = remember(period) { ReportData.range(ctx, start, end) }
-    val streak = remember(period) { Tracker.streak(ctx) }
-    val best = remember(period) { Tracker.bestStreak(ctx) }
+    val dataV = DataSignal.version
+    val days = remember(period, dataV) { ReportData.range(ctx, start, end) }
+    val streak = remember(period, dataV) { Tracker.streak(ctx) }
+    val best = remember(period, dataV) { Tracker.bestStreak(ctx) }
 
     val total = ReportData.DAYS_IN_PERIOD * ReportData.PRAYERS_PER_DAY
     val logged = days.sumOf { it.logged }

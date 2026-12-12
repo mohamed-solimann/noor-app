@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The home-screen widget. Pinned right to left here as well, because a widget is drawn by the
+     launcher and would otherwise follow the launcher's language rather than the app's. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:orientation="vertical"
+    android:background="@drawable/widget_bg"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/widget_next_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="الصلاة الجاية"
+            android:textColor="@color/widget_dim"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_regular"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="العصر"
+            android:textColor="@color/widget_accent"
+            android:textSize="19sp"
+            android:fontFamily="@font/cairo_bold"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="٣:٤٥ م"
+            android:textColor="@color/widget_dim"
+            android:textSize="12sp"
+            android:fontFamily="@font/cairo_regular"
+            android:maxLines="1" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/widget_countdown_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="باقي"
+            android:textColor="@color/widget_dim"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_regular"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="٠:٤٥"
+            android:textColor="@color/widget_ink"
+            android:textSize="16sp"
+            android:fontFamily="@font/cairo_bold"
+            android:maxLines="1" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_log_caption"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="سجّل الظهر"
+        android:textColor="@color/widget_dim"
+        android:textSize="10sp"
+        android:fontFamily="@font/cairo_regular"
+        android:maxLines="1" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_chip_ontime"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_chip"
+            android:gravity="center"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:text="في الوقت"
+            android:textColor="@color/widget_ink"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_semibold"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_chip_jamaa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_chip"
+            android:gravity="center"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:text="جماعة"
+            android:textColor="@color/widget_ink"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_semibold"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_chip_mosque"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/widget_chip"
+            android:gravity="center"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:text="في المسجد"
+            android:textColor="@color/widget_ink"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_semibold"
+            android:maxLines="1" />
+
+        <TextView
+            android:id="@+id/widget_chip_prayed"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/widget_chip"
+            android:gravity="center"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp"
+            android:text="تم الصلاة"
+            android:textColor="@color/widget_ink"
+            android:textSize="10sp"
+            android:fontFamily="@font/cairo_semibold"
+            android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

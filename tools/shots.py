@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Walks the app on a device and saves a screenshot of every screen.
+
+Used by CI to check layout direction (right-to-left rows, arrows on the right edge) on a real
+render instead of from the source. Taps are found by matching the accessibility text of a node,
+so it does not depend on pixel coordinates.
+"""
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+OUT = sys.argv[1] if len(sys.argv) > 1 else "shots"
+PKG = "com.soliman.noor"
+
+
+def adb(*args, binary=False):
+    if binary:
+        return subprocess.run(["adb", *args], capture_output=True).stdout
+    return subprocess.run(["adb", *args], capture_output=True, text=True).stdout
+
+
+def nodes():
+    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
+    raw = adb("shell", "cat", "/sdcard/ui.xml")
+    if not raw.strip().startswith("<?xml"):
+        return []
+    try:
+        root = ET.fromstring(raw)
+    except ET.ParseError:
+        return []
+    out = []
+    for n in root.iter("node"):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+        if not m:
+            continue
+        x1, y1, x2, y2 = (int(v) for v in m.groups())
+        out.append({
+            "text": n.get("text") or "",
+            "desc": n.get("content-desc") or "",
+            "cx": (x1 + x2) // 2,
+            "cy": (y1 + y2) // 2,
+            "h": y2 - y1,
+        })
+    return out
+
+
+def find(label, pick="first"):
+    ns = nodes()
+    hits = [n for n in ns if n["text"] == label or n["desc"] == label]
+    if not hits:
+        hits = [n for n in ns if label in n["text"] or label in n["desc"]]
+    if not hits:
+        return None
+    if pick == "bottom":
+        return max(hits, key=lambda n: n["cy"])
+    return hits[0]
+
+
+def tap(label, pick="first", wait=1.6):
+    n = find(label, pick)
+    if not n:
+        print(f"  miss: {label}")
+        return False
+    adb("shell", "input", "tap", str(n["cx"]), str(n["cy"]))
+    time.sleep(wait)
+    return True
+
+
+def shot(name):
+    path = os.path.join(OUT, name + ".png")
+    with open(path, "wb") as fh:
+        fh.write(adb("exec-out", "screencap", "-p", binary=True))
+    print(f"  shot: {name}")
+
+
+def back(wait=1.2):
+    adb("shell", "input", "keyevent", "4")
+    time.sleep(wait)
+
+
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    adb("shell", "wm", "density")
+    shot("01-home")
+
+    tap("المزيد", "bottom")
+    shot("02-more")
+
+    if tap("المكتبة"):
+        shot("03-library")
+        tap("السيرة النبوية", wait=7)
+        shot("04-book-reader")
+        back(2)
+        back()
+    tap("المزيد", "bottom")
+    if tap("واحة الاستغفار"):
+        shot("05-oasis")
+        back()
+    tap("المزيد", "bottom")
+    if tap("التقويم الهجري"):
+        shot("06-calendar")
+        back()
+    tap("المزيد", "bottom")
+    if tap("التقارير"):
+        shot("07-reports")
+        back()
+
+    tap("الأذكار", "bottom")
+    shot("08-adhkar")
+    if tap("أذكار الصباح"):
+        shot("09-adhkar-section")
+        back()
+
+    tap("المصحف", "bottom")
+    shot("10-mushaf-index")
+    tap("اليوم", "bottom")
+    tap("القبلة", "bottom", wait=2.5)
+    shot("11-qibla")
+
+
+if __name__ == "__main__":
+    main()

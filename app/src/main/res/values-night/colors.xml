@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same widget at night: the app's night card, mint accent. -->
+    <color name="widget_bg">#15211B</color>
+    <color name="widget_ink">#F1F4F0</color>
+    <color name="widget_dim">#9FB2A6</color>
+    <color name="widget_accent">#9FD9B6</color>
+    <color name="widget_chip_bg">#1B2A22</color>
+</resources>
