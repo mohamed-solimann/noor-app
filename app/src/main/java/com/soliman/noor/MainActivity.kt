@@ -146,7 +146,17 @@ fun NoorApp() {
         }
         LaunchedEffect(Unit) {
             val ok = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-            if (!ok) permLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+            val notifOk = android.os.Build.VERSION.SDK_INT < 33 ||
+                ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+            if (!ok || !notifOk) {
+                val ask = mutableListOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+                if (android.os.Build.VERSION.SDK_INT >= 33) ask.add(Manifest.permission.POST_NOTIFICATIONS)
+                permLauncher.launch(ask.toTypedArray())
+            }
+            // The adhan and its ten-minute warning live on alarms, so they are booked the moment the
+            // app opens and re-booked on every fire, reboot and time change after that.
+            Adhan.ensureChannels(ctx)
+            Adhan.schedule(ctx)
         }
         // التقويم والتقارير open over the whole app, from صفحة المزيد or from the header itself.
         var overlay by remember { mutableStateOf<Overlay?>(null) }
@@ -687,6 +697,8 @@ fun MoreScreen(
                     Switch(checked = mushafImages, onCheckedChange = { mushafImages = it; Prefs.setMushafImages(ctx, it) })
                 }
             }
+            Spacer(Modifier.height(18.dp))
+            AdhanSettings()
             Spacer(Modifier.height(18.dp))
             Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
                 Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
