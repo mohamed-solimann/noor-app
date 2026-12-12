@@ -1,10 +1,20 @@
 <resources>
     <color name="ic_launcher_background">#0B1020</color>
 
-    <!-- The home-screen widget, light theme: his cream card with the green accent. -->
-    <color name="widget_bg">#F4F1E8</color>
+    <!-- The home-screen widget, light theme: his cream card, a white panel for the prayer coming
+         up, and the green accent on the countdown bar and the prayer cards. -->
+    <color name="widget_bg">#F7F4EC</color>
+    <color name="widget_bg2">#EFEBDF</color>
+    <color name="widget_stroke">#E1DBC9</color>
+    <color name="widget_hero">#FFFFFF</color>
+    <color name="widget_hero_stroke">#E7E1D0</color>
+    <color name="widget_card">#FBF9F3</color>
+    <color name="widget_card_stroke">#E6E0CF</color>
+    <color name="widget_panel">#FDFCF8</color>
+    <color name="widget_track">#DCE6DC</color>
     <color name="widget_ink">#1F2A24</color>
     <color name="widget_dim">#5D6B62</color>
     <color name="widget_accent">#2E6B4F</color>
+    <color name="widget_on_accent">#FFFFFF</color>
     <color name="widget_chip_bg">#E3EDE6</color>
 </resources>

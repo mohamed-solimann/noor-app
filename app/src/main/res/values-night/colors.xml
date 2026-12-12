@@ -1,9 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The same widget at night: the app's night card, mint accent. -->
-    <color name="widget_bg">#15211B</color>
+    <!-- The same widget at night: the app's night card, a slightly lifted panel, mint accent. -->
+    <color name="widget_bg">#16241D</color>
+    <color name="widget_bg2">#101B16</color>
+    <color name="widget_stroke">#253830</color>
+    <color name="widget_hero">#1C2C24</color>
+    <color name="widget_hero_stroke">#2C4036</color>
+    <color name="widget_card">#17251E</color>
+    <color name="widget_card_stroke">#26382E</color>
+    <color name="widget_panel">#1D2D25</color>
+    <color name="widget_track">#2A3D32</color>
     <color name="widget_ink">#F1F4F0</color>
     <color name="widget_dim">#9FB2A6</color>
     <color name="widget_accent">#9FD9B6</color>
-    <color name="widget_chip_bg">#1B2A22</color>
+    <color name="widget_on_accent">#06281B</color>
+    <color name="widget_chip_bg">#22332A</color>
 </resources>

@@ -12,13 +12,14 @@ import kotlin.math.sin
 import kotlin.math.tan
 
 data class Prayer(val name: String, val hour: Double) {
+    /** 3:45 م, never 15:45: the whole app is on a 12-hour clock. The numerals themselves are left
+     *  exactly as they were, so this changes the clock and nothing else. */
     fun text(): String {
-        var h = hour
-        if (h < 0) h += 24.0
-        if (h >= 24) h -= 24.0
-        val hh = h.toInt()
-        val mm = ((h - hh) * 60).toInt()
-        return String.format(Locale.US, "%02d:%02d", hh, mm)
+        val mins = minutes()
+        val h24 = (mins / 60) % 24
+        val suffix = if (h24 < 12) "ص" else "م"
+        val h = if (h24 % 12 == 0) 12 else h24 % 12
+        return String.format(Locale.US, "%d:%02d %s", h, mins % 60, suffix)
     }
     fun minutes(): Int {
         var h = hour

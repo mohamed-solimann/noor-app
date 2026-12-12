@@ -59,8 +59,10 @@ jobs:
             sleep 10
             python3 tools/shots.py shots
             gradle connectedDebugAndroidTest --no-daemon || echo "widget render test failed"
-            adb exec-out run-as com.soliman.noor cat files/widget/widget_day.png > shots/widget_day.png || true
-            adb exec-out run-as com.soliman.noor cat files/widget/widget_night.png > shots/widget_night.png || true
+            for n in widget_day widget_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night; do
+              adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true
+            done
+            ls -la shots
       - uses: actions/upload-artifact@v4
         with:
           name: noor-screens

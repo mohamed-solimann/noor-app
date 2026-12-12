@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Four cells wide and four tall, which is the size the whole card needs: the day with both its
+     dates and the city, the prayer coming up with the countdown and the bar, the six prayer cards
+     and the day's total. It resizes both ways; a copy with less room drops the prayer cards and
+     the footer, and a short one also drops the dates and the extra codes, so it never clips. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="250dp"
-    android:minHeight="110dp"
+    android:minHeight="240dp"
     android:targetCellWidth="4"
-    android:targetCellHeight="2"
+    android:targetCellHeight="4"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_prayer"
     android:previewLayout="@layout/widget_prayer"
