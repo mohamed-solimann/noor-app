@@ -379,7 +379,7 @@ object Adhan {
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(when { follow -> "صلاة $label"; adhan -> "أذان $label"; else -> "اقتربت صلاة $label" })
             .setContentText(when {
-                follow -> "لو صلّيت، سجّل الصلاة في نور عشان التذكير يقف."
+                follow -> "لو صلّيت، سجّل الصلاة عشان التذكير يقف."
                 adhan -> "حان وقت الصلاة"
                 else -> "فاضل ${arabicNum(REMINDER_MINUTES)} دقايق على أذان $label"
             })

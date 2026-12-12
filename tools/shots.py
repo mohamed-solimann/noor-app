@@ -69,16 +69,61 @@ def tap(label, pick="first", wait=1.6):
     return True
 
 
-def shot(name):
+def screen_text():
+    return " ".join((n["text"] or "") + " " + (n["desc"] or "") for n in nodes())
+
+
+def shot(name, allow_old=False):
     path = os.path.join(OUT, name + ".png")
     with open(path, "wb") as fh:
         fh.write(adb("exec-out", "screencap", "-p", binary=True))
     print(f"  shot: {name}")
+    # The app was renamed: no screen may still print the old name. المنورة is a city, not the app.
+    if not allow_old:
+        left = screen_text().replace("المنورة", "")
+        if "نور" in left:
+            raise RuntimeError(f"The old app name is still on screen: {name}")
 
 
 def back(wait=1.2):
     adb("shell", "input", "keyevent", "4")
     time.sleep(wait)
+
+
+def widget_picker_check():
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(1.5)
+    adb("shell", "input", "swipe", "540", "1150", "540", "1150", "900")
+    time.sleep(2.0)
+    if not tap("Widgets", wait=2.2):
+        print("  note: the launcher offered no Widgets entry")
+        return
+    for _ in range(4):
+        if "مسيرة" in screen_text():
+            break
+        adb("shell", "input", "swipe", "540", "1700", "540", "900", "300")
+        time.sleep(1.0)
+    found = "مسيرة" in screen_text()
+    shot("00-widget-picker", allow_old=True)
+    print("  widget picker lists the app as مسيرة" if found else "  note: the widget picker did not show the app name")
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(1.2)
+
+
+def launcher_check():
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(1.5)
+    adb("shell", "input", "keyevent", "284")  # open the app drawer
+    time.sleep(2.5)
+    found = "مسيرة" in screen_text()
+    if not found:
+        adb("shell", "input", "swipe", "540", "1900", "540", "500", "300")
+        time.sleep(1.5)
+        found = "مسيرة" in screen_text()
+    shot("00-launcher-icon", allow_old=True)
+    print("  launcher drawer shows the app as مسيرة" if found else "  note: the app drawer did not show the app name")
+    adb("shell", "input", "keyevent", "3")
+    time.sleep(1.0)
 
 
 def prophet_story_check():
@@ -187,6 +232,8 @@ def main():
     tap("القبلة", "bottom", wait=2.5)
     shot("11-qibla")
     prophet_story_check()
+    widget_picker_check()
+    launcher_check()
 
 
 if __name__ == "__main__":

@@ -64,7 +64,7 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
             IconButton(onClick = onBack) { Icon(Icons.Rounded.ChevronRight, "رجوع") }
             Column {
                 Text("إعدادات التطبيق", fontWeight = FontWeight.Bold, fontSize = 22.sp, color = colors.onBackground)
-                Text("اضبط نور على طريقتك", fontSize = 12.sp, color = colors.onSurfaceVariant)
+                Text("اضبط التطبيق على طريقتك", fontSize = 12.sp, color = colors.onSurfaceVariant)
             }
         }
         LazyColumn(Modifier.fillMaxWidth().weight(1f), contentPadding = PaddingValues(16.dp),

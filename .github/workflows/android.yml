@@ -73,6 +73,8 @@ jobs:
             grep -F 'OK (1 test)' shots/reset-check.txt
             adb shell am instrument -w -e class com.soliman.noor.SurahSearchTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/surah-search.txt
             grep -F 'OK (1 test)' shots/surah-search.txt
+            adb shell am instrument -w -e class com.soliman.noor.AppIdentityTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/app-identity.txt
+            grep -F 'OK (1 test)' shots/app-identity.txt
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true
             adb shell pm list packages >> shots/tts.txt || true

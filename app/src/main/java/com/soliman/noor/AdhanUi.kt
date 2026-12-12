@@ -103,7 +103,7 @@ fun AdhanSettings() {
                 modifier = Modifier.fillMaxWidth().semantics { contentDescription = "مستوى صوت الأذان" }
             )
             Text(
-                "بيتحكم في صوت الأذان وتذكير الصلاة في نور بس. ٠٪ يكتم الصوت ويخلّي الإشعار يبان.",
+                "بيتحكم في صوت الأذان وتذكير الصلاة جوه التطبيق بس. ٠٪ يكتم الصوت ويخلّي الإشعار يبان.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 11.sp
             )
