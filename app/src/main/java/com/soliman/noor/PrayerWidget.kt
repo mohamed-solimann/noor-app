@@ -7,11 +7,15 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.os.Build
 import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
+import androidx.core.content.ContextCompat
 import java.util.Calendar
 
 /**
@@ -275,8 +279,7 @@ object PrayerWidget {
         )
         rv.setTextViewText(R.id.widget_remaining, f.remaining)
         rv.setTextViewText(R.id.widget_percent, f.percent)
-        rv.setInt(R.id.widget_bar, "setMax", f.span)
-        rv.setInt(R.id.widget_bar, "setProgress", f.elapsed)
+        rv.setImageViewBitmap(R.id.widget_bar, barBitmap(ctx, f))
 
         // The pill and the three codes all record the prayer he is inside of now.
         val logged = Tracker.get(ctx, f.currentDay, f.currentKey)
@@ -350,6 +353,43 @@ object PrayerWidget {
 
         rv.setOnClickPendingIntent(R.id.widget_root, openIntent(ctx))
         return rv
+    }
+
+    /** The bar under the countdown: the track, the fill up to now, and the dot that marks the end of
+     *  it. The launcher refuses to inflate a SeekBar inside a widget and a ProgressBar cannot carry a
+     *  marker that rides its fill, so the whole bar is drawn here and handed over as one image. It
+     *  fills from the right, the way the card reads. */
+    private fun barBitmap(ctx: Context, f: Frame): Bitmap {
+        val dm = ctx.resources.displayMetrics
+        val w = Math.max(2, ((300 - 54) * dm.density).toInt())
+        val h = Math.max(2, (12 * dm.density).toInt())
+        val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bmp)
+        val barH = 5f * dm.density
+        val top = (h - barH) / 2f
+        val radius = barH / 2f
+        val track = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ContextCompat.getColor(ctx, R.color.widget_track)
+        }
+        val fill = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ContextCompat.getColor(ctx, R.color.widget_accent)
+        }
+        val ring = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ContextCompat.getColor(ctx, R.color.widget_marker_ring)
+        }
+        val dot = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ContextCompat.getColor(ctx, R.color.widget_marker)
+        }
+        canvas.drawRoundRect(0f, top, w.toFloat(), top + barH, radius, radius, track)
+        val frac = if (f.span <= 0) 0f else (f.elapsed.toFloat() / f.span).coerceIn(0f, 1f)
+        val dotR = 5f * dm.density
+        val dotX = w - dotR - (w - 2 * dotR) * frac
+        if (frac > 0f) {
+            canvas.drawRoundRect(dotX, top, w.toFloat(), top + barH, radius, radius, fill)
+        }
+        canvas.drawCircle(dotX, h / 2f, dotR + 1.2f * dm.density, ring)
+        canvas.drawCircle(dotX, h / 2f, dotR, dot)
+        return bmp
     }
 
     /** The card as it should be drawn for one placed widget: how tall the launcher made it decides

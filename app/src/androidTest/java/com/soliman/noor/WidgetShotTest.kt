@@ -120,7 +120,7 @@ class WidgetShotTest {
 
         // 2. What the applied card actually came out as: font per text, ticks, footer.
         val t = themed(false)
-        val view = PrayerWidget.views(ctx, PrayerWidget.Size.FULL, at(15, 5)).apply(t, FrameLayout(t))
+        val view = PrayerWidget.views(t, PrayerWidget.Size.FULL, at(15, 5)).apply(t, FrameLayout(t))
         for (id in listOf(
             R.id.widget_day, R.id.widget_dates, R.id.widget_next_label, R.id.widget_name,
             R.id.widget_time, R.id.widget_countdown, R.id.widget_remaining, R.id.widget_cta
