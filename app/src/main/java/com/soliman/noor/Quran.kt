@@ -59,6 +59,37 @@ object QuranRepo {
         return 1
     }
 
+    /** Page that holds a given ayah. */
+    fun pageOfAyah(ctx: Context, surah: Int, ayah: Int): Int {
+        val surahs = all(ctx)
+        val pages = pages(ctx)
+        var idx = 1
+        for (i in 0 until (surah - 1).coerceAtLeast(0)) idx += surahs.getOrNull(i)?.ayahs?.size ?: 0
+        idx += (ayah - 1).coerceAtLeast(0)
+        var acc = 1
+        for (pg in pages) {
+            val start = acc
+            val end = acc + pg.count - 1
+            if (idx in start..end) return pg.number
+            acc = end + 1
+        }
+        return 1
+    }
+
+    fun ayahText(ctx: Context, surah: Int, ayah: Int): String {
+        val s = all(ctx).getOrNull(surah - 1) ?: return ""
+        return s.ayahs.getOrNull(ayah - 1) ?: ""
+    }
+
+    /** The ayah after (surah, ayah) in mushaf order, or null at the end of the Qur'an. */
+    fun nextAyah(ctx: Context, surah: Int, ayah: Int): Pair<Int, Int>? {
+        val surahs = all(ctx)
+        val s = surahs.getOrNull(surah - 1) ?: return null
+        if (ayah < s.ayahs.size) return surah to ayah + 1
+        if (surah < surahs.size) return surah + 1 to 1
+        return null
+    }
+
     /** Ayahs of a page as (surahNumber, ayahIndexZeroBased, text). */
     fun pageAyahs(ctx: Context, page: Page): List<Triple<Int, Int, String>> {
         val surahs = all(ctx)
@@ -112,35 +143,55 @@ object Progress {
     }
 }
 
-/** A place he marked in the mushaf: the page he was on, and when he marked it. */
-data class Bookmark(val page: Int, val addedAt: Long)
+/** A place he marked in the mushaf: a page, or one ayah on a page, and when he marked it. */
+data class Bookmark(val page: Int, val addedAt: Long, val surah: Int = 0, val ayah: Int = 0) {
+    val isAyah: Boolean get() = surah > 0 && ayah > 0
+}
 
 object Bookmarks {
     private const val P = "noor_bookmarks"
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences(P, Context.MODE_PRIVATE)
 
-    /** Newest first. */
+    /** Newest first. Reads both the old "page|time" entries and the newer "page|time|surah|ayah". */
     fun all(ctx: Context): List<Bookmark> =
         (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).mapNotNull { raw ->
-            val page = raw.split('|').firstOrNull()?.toIntOrNull() ?: return@mapNotNull null
-            Bookmark(page, raw.split('|').getOrNull(1)?.toLongOrNull() ?: 0L)
+            val parts = raw.split('|')
+            val page = parts.getOrNull(0)?.toIntOrNull() ?: return@mapNotNull null
+            Bookmark(
+                page,
+                parts.getOrNull(1)?.toLongOrNull() ?: 0L,
+                parts.getOrNull(2)?.toIntOrNull() ?: 0,
+                parts.getOrNull(3)?.toIntOrNull() ?: 0
+            )
         }.sortedByDescending { it.addedAt }
 
-    fun has(ctx: Context, page: Int): Boolean = all(ctx).any { it.page == page }
+    private fun store(ctx: Context, list: Collection<Bookmark>) {
+        sp(ctx).edit().putStringSet(
+            "list", list.map { "${it.page}|${it.addedAt}|${it.surah}|${it.ayah}" }.toSet()
+        ).apply()
+    }
 
     /** One bookmark per page: marking a page again just moves it to the top. */
     fun add(ctx: Context, page: Int) {
-        val cur = (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).toMutableSet()
-        cur.removeAll { it.split('|').firstOrNull()?.toIntOrNull() == page }
-        cur.add("$page|${System.currentTimeMillis()}")
-        sp(ctx).edit().putStringSet("list", cur).apply()
+        store(ctx, all(ctx).filterNot { it.page == page && !it.isAyah } + Bookmark(page, System.currentTimeMillis()))
     }
 
-    fun remove(ctx: Context, page: Int) {
-        val cur = (sp(ctx).getStringSet("list", emptySet()) ?: emptySet()).toMutableSet()
-        cur.removeAll { it.split('|').firstOrNull()?.toIntOrNull() == page }
-        sp(ctx).edit().putStringSet("list", cur).apply()
+    /** One bookmark per ayah: marking the same ayah again just moves it to the top. */
+    fun addAyah(ctx: Context, page: Int, surah: Int, ayah: Int) {
+        store(
+            ctx,
+            all(ctx).filterNot { it.page == page && it.surah == surah && it.ayah == ayah } +
+                Bookmark(page, System.currentTimeMillis(), surah, ayah)
+        )
+    }
+
+    fun remove(ctx: Context, b: Bookmark) {
+        store(ctx, all(ctx).filterNot { it.page == b.page && it.surah == b.surah && it.ayah == b.ayah })
+    }
+
+    fun removePage(ctx: Context, page: Int) {
+        store(ctx, all(ctx).filterNot { it.page == page && !it.isAyah })
     }
 }
 

@@ -68,6 +68,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -750,13 +751,16 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            "صفحة ${arabicNum(b.page)}",
+                            if (b.isAyah) "آية ${arabicNum(b.ayah)} • صفحة ${arabicNum(b.page)}" else "صفحة ${arabicNum(b.page)}",
                             color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
                         )
                         Spacer(Modifier.width(8.dp))
-                        Text(surahNameOfPage(b.page), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        Text(
+                            surahs.getOrNull((if (b.isAyah) b.surah else (pages.getOrNull(b.page - 1)?.surah ?: 1)) - 1)?.name ?: "",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                        )
                         Spacer(Modifier.weight(1f))
-                        IconButton(onClick = { Bookmarks.remove(ctx, b.page); bmVersion++ }, modifier = Modifier.size(32.dp)) {
+                        IconButton(onClick = { Bookmarks.remove(ctx, b); bmVersion++ }, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
@@ -820,8 +824,11 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     var pendingPage by remember { mutableStateOf<Int?>(null) }
     val pagerState = rememberPagerState(initialPage = (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1)) { pages.size }
     var playing by remember { mutableStateOf(false) }
+    // The ayah that is being recited right now, so the screen can show it.
+    var nowPlaying by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var showJump by remember { mutableStateOf(false) }
     var showReciters by remember { mutableStateOf(false) }
+    var showPicker by remember { mutableStateOf(false) }
     var jumpText by remember { mutableStateOf("") }
     var reciter by remember { mutableStateOf(Reciters.byId(Prefs.reciter(ctx))) }
     var todayPages by remember { mutableIntStateOf(0) }
@@ -837,8 +844,38 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     val darkTheme = remember { Prefs.dark(ctx) }
     val player = remember { AyahPlayer(ctx) }
     val scope = rememberCoroutineScope()
+    // The ayah he tapped on the page (or chose from the list), shown in a small card,
+    // and the page it belongs to, so turning the page puts the card away.
+    var sel by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    var selPage by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(reciter) { player.reciter = reciter }
+
+    LaunchedEffect(pagerState.currentPage) {
+        if (sel != null && selPage != pagerState.currentPage + 1) sel = null
+    }
+
+    // The ayah rectangles are read once, off the main thread, so the first tap is instant.
+    LaunchedEffect(Unit) { withContext(Dispatchers.IO) { AyahBoxes.prepare(ctx) } }
+
+    // Plays one ayah and keeps going through the ayat after it, across pages and surahs,
+    // until the end of the Qur'an or until he stops.
+    fun playFrom(surah: Int, ayah: Int) {
+        playing = true
+        nowPlaying = surah to ayah
+        player.onAdvance = { s, a ->
+            val next = QuranRepo.nextAyah(ctx, s, a)
+            if (next != null) playFrom(next.first, next.second)
+            else { playing = false; nowPlaying = null }
+        }
+        player.play(surah, ayah)
+    }
+
+    fun stopAudio() {
+        player.stop()
+        playing = false
+        nowPlaying = null
+    }
 
     // Reading-only mode hides the app bars and the phone's status/navigation bars; leaving it
     // (or the reader) puts everything back.
@@ -922,11 +959,13 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     }
 
     BackHandler {
-        if (immersive) {
-            immersive = false
-            Prefs.setMushafImmersive(ctx, false)
-        } else {
-            player.stop(); playing = false; inReader = false
+        when {
+            sel != null -> sel = null
+            immersive -> {
+                immersive = false
+                Prefs.setMushafImmersive(ctx, false)
+            }
+            else -> { stopAudio(); inReader = false }
         }
     }
 
@@ -937,33 +976,35 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                 Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                IconButton(onClick = { player.stop(); playing = false; inReader = false }) {
+                IconButton(onClick = { stopAudio(); inReader = false }) {
                     Icon(Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text(
-                    surahs.getOrNull(pages[pagerState.currentPage].surah - 1)?.name ?: "المصحف",
-                    color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.weight(1f))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        surahs.getOrNull(pages[pagerState.currentPage].surah - 1)?.name ?: "المصحف",
+                        color = MaterialTheme.colorScheme.onBackground, fontSize = 17.sp, fontWeight = FontWeight.Bold
+                    )
+                    val np = nowPlaying
+                    if (np != null) {
+                        Text(
+                            "يقرأ: ${surahs.getOrNull(np.first - 1)?.name ?: ""} • آية ${arabicNum(np.second)}",
+                            color = MaterialTheme.colorScheme.primary, fontSize = 11.sp
+                        )
+                    }
+                }
                 IconButton(onClick = { showReciters = true }) {
                     Icon(Icons.Rounded.RecordVoiceOver, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 IconButton(onClick = { showJump = true }) { Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }
                 IconButton(onClick = {
-                    val page = pages[pagerState.currentPage]
-                    if (playing) { player.stop(); playing = false }
+                    if (playing) stopAudio()
                     else {
-                        val first = QuranRepo.pageAyahs(ctx, page).firstOrNull()
-                        if (first != null) {
-                            playing = true
-                            player.onAdvance = { s, a ->
-                                val list = QuranRepo.pageAyahs(ctx, page)
-                                val idx = list.indexOfFirst { it.first == s && it.second == a }
-                                if (idx >= 0 && idx + 1 < list.size) player.play(list[idx + 1].first, list[idx + 1].second + 1)
-                                else { playing = false }
-                            }
-                            player.play(first.first, first.second + 1)
-                        }
+                        // Start at the ayah he has selected, else at the top of the page.
+                        val start = sel
+                            ?: AyahBoxes.ayatOn(ctx, pages[pagerState.currentPage].number).firstOrNull()
+                            ?: QuranRepo.pageAyahs(ctx, pages[pagerState.currentPage]).firstOrNull()
+                                ?.let { it.first to it.second + 1 }
+                        if (start != null) playFrom(start.first, start.second)
                     }
                 }) {
                     Icon(
@@ -1024,10 +1065,40 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                                 },
                                 onPreviousPage = {
                                     scope.launch { pagerState.animateScrollToPage((index - 1).coerceAtLeast(0)) }
+                                },
+                                onPickAyah = { s, a ->
+                                    selPage = pages[index].number
+                                    sel = s to a
                                 }
                             )
                         } else MushafTextPage(pages[index])
                     }
+                }
+                // The ayah he tapped: its text, a bookmark button and a listen button.
+                val chosen = sel
+                if (chosen != null) {
+                    AyahSelectionCard(
+                        surahName = surahs.getOrNull(chosen.first - 1)?.name ?: "",
+                        ayah = chosen.second,
+                        text = QuranRepo.ayahText(ctx, chosen.first, chosen.second),
+                        playing = playing && nowPlaying == chosen,
+                        onBookmark = {
+                            val page = QuranRepo.pageOfAyah(ctx, chosen.first, chosen.second)
+                            Bookmarks.addAyah(ctx, page, chosen.first, chosen.second)
+                            bmVersion++
+                            android.widget.Toast.makeText(
+                                ctx,
+                                "علامة عند ${surahs.getOrNull(chosen.first - 1)?.name ?: ""} • آية ${arabicNum(chosen.second)}",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        },
+                        onPlay = {
+                            if (playing && nowPlaying == chosen) stopAudio()
+                            else playFrom(chosen.first, chosen.second)
+                        },
+                        onClose = { sel = null },
+                        modifier = Modifier.align(Alignment.BottomCenter)
+                    )
                 }
             }
             if (!immersive) {
@@ -1050,13 +1121,19 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                                 ctx, "تمت إضافة علامة عند صفحة ${arabicNum(page)}", android.widget.Toast.LENGTH_SHORT
                             ).show()
                         }
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(6.dp))
                         MushafAction(
                             icon = Icons.Rounded.Bookmarks,
                             label = "العلامات",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
                         ) { showBookmarks = true }
-                        Spacer(Modifier.width(10.dp))
+                        Spacer(Modifier.width(6.dp))
+                        MushafAction(
+                            icon = Icons.Rounded.FormatListNumbered,
+                            label = "آية",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        ) { showPicker = true }
+                        Spacer(Modifier.width(6.dp))
                         MushafAction(
                             icon = Icons.Rounded.Fullscreen,
                             label = "قراءة فقط",
@@ -1109,19 +1186,36 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
         if (showBookmarks) {
             BookmarksDialog(
                 bookmarks = bookmarkList,
-                titleOf = { p ->
-                    val pg = pages.getOrNull(p - 1)
-                    "سورة " + (surahs.getOrNull((pg?.surah ?: 1) - 1)?.name ?: "")
-                },
-                onJump = { p ->
+                surahName = { n -> surahs.getOrNull(n - 1)?.name ?: "" },
+                onJump = { b ->
                     showBookmarks = false
-                    scope.launch { pagerState.scrollToPage((p - 1).coerceIn(0, pages.size - 1)) }
+                    scope.launch {
+                        pagerState.scrollToPage((b.page - 1).coerceIn(0, pages.size - 1))
+                        if (b.isAyah) {
+                            selPage = b.page
+                            sel = b.surah to b.ayah
+                        }
+                    }
                 },
-                onDelete = { p ->
-                    Bookmarks.remove(ctx, p)
+                onDelete = { b ->
+                    Bookmarks.remove(ctx, b)
                     bmVersion++
                 },
                 onDismiss = { showBookmarks = false }
+            )
+        }
+        if (showPicker) {
+            AyahPickerDialog(
+                surahs = surahs,
+                onPick = { s, a ->
+                    showPicker = false
+                    selPage = QuranRepo.pageOfAyah(ctx, s, a)
+                    sel = s to a
+                    scope.launch {
+                        pagerState.scrollToPage((selPage - 1).coerceIn(0, pages.size - 1))
+                    }
+                },
+                onDismiss = { showPicker = false }
             )
         }
         if (showReciters) {
@@ -1136,8 +1230,7 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                                     reciter = r
                                     Prefs.setReciter(ctx, r.id)
                                     showReciters = false
-                                    player.stop()
-                                    playing = false
+                                    stopAudio()
                                 }.padding(vertical = 12.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
@@ -1176,6 +1269,127 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     }
 }
 
+/** The ayah he tapped: its text, a bookmark button and a listen button. */
+@Composable
+fun AyahSelectionCard(
+    surahName: String,
+    ayah: Int,
+    text: String,
+    playing: Boolean,
+    onBookmark: () -> Unit,
+    onPlay: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(20.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 8.dp,
+        modifier = modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 8.dp)
+    ) {
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "سورة $surahName • آية ${arabicNum(ayah)}",
+                    color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.weight(1f))
+                IconButton(onClick = onClose, modifier = Modifier.size(30.dp)) {
+                    Icon(
+                        Icons.Rounded.Close, contentDescription = "إغلاق",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Text(
+                text,
+                fontFamily = QuranFont,
+                fontSize = 16.sp,
+                lineHeight = 30.sp,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(6.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = onBookmark) {
+                    Icon(Icons.Rounded.BookmarkAdd, null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text("علامة على الآية")
+                }
+                Spacer(Modifier.width(4.dp))
+                TextButton(onClick = onPlay) {
+                    Icon(
+                        if (playing) Icons.Rounded.StopCircle else Icons.Rounded.PlayCircle,
+                        null, modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (playing) "إيقاف" else "استمع")
+                }
+            }
+        }
+    }
+}
+
+/** Pick an ayah by surah and number, for pages where tapping the page is not what he wants. */
+@Composable
+fun AyahPickerDialog(
+    surahs: List<Surah>,
+    onPick: (Int, Int) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var chosen by remember { mutableStateOf<Surah?>(null) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(if (chosen == null) "اختر السورة" else "سورة ${chosen!!.name}") },
+        text = {
+            val s = chosen
+            if (s == null) {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(surahs) { item ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                                .clickable { chosen = item }.padding(vertical = 10.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(arabicNum(item.number), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                            Spacer(Modifier.width(10.dp))
+                            Text(item.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
+                            Spacer(Modifier.weight(1f))
+                            Text("${arabicNum(item.ayahs.size)} آية", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                    items(s.ayahs.size) { i ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+                                .clickable { onPick(s.number, i + 1) }.padding(vertical = 10.dp, horizontal = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                arabicNum(i + 1), color = MaterialTheme.colorScheme.primary,
+                                fontSize = 13.sp, fontWeight = FontWeight.Bold
+                            )
+                            Spacer(Modifier.width(10.dp))
+                            Text(
+                                s.ayahs[i], fontFamily = QuranFont, fontSize = 15.sp,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1, overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = {
+            if (chosen != null) TextButton(onClick = { chosen = null }) { Text("رجوع") }
+            else TextButton(onClick = onDismiss) { Text("إلغاء") }
+        }
+    )
+}
+
 @Composable
 fun MushafImagePage(
     page: Page,
@@ -1183,7 +1397,8 @@ fun MushafImagePage(
     zoom: Float,
     onZoom: (Float) -> Unit,
     onNextPage: () -> Unit,
-    onPreviousPage: () -> Unit
+    onPreviousPage: () -> Unit,
+    onPickAyah: (Int, Int) -> Unit = { _, _ -> }
 ) {
     val ctx = LocalContext.current
     var bmp by remember(page.number, dark) { mutableStateOf<Bitmap?>(null) }
@@ -1210,7 +1425,11 @@ fun MushafImagePage(
                 imageWidth = image.width,
                 imageHeight = image.height,
                 onNextPage = onNextPage,
-                onPreviousPage = onPreviousPage
+                onPreviousPage = onPreviousPage,
+                onTapImage = { x, y ->
+                    val hit = AyahBoxes.at(ctx, page.number, x, y)
+                    if (hit != null) onPickAyah(hit.first, hit.second)
+                }
             ) {
                 Image(
                     bitmap = image.asImageBitmap(),
@@ -1236,7 +1455,9 @@ private const val MushafMaxZoom = 4f
 /** A mushaf page he can pinch or double tap to zoom, pannable to its edges once zoomed in.
  *  While the page is at 1x a single finger is left alone so the pager still turns the page.
  *  While zoomed in, a one finger drag pans the page until it reaches its edge; pulling further
- *  past that edge turns the page, so page turning still works at any zoom level. */
+ *  past that edge turns the page, so page turning still works at any zoom level.
+ *  A tap reports the point it landed on in page-image pixels, so the ayah under the finger
+ *  can be found even while the page is zoomed and panned. */
 @Composable
 fun ZoomablePage(
     zoom: Float,
@@ -1245,6 +1466,7 @@ fun ZoomablePage(
     imageHeight: Int,
     onNextPage: () -> Unit,
     onPreviousPage: () -> Unit,
+    onTapImage: (Float, Float) -> Unit = { _, _ -> },
     content: @Composable () -> Unit
 ) {
     var scale by remember { mutableFloatStateOf(zoom.coerceIn(1f, MushafMaxZoom)) }
@@ -1272,6 +1494,24 @@ fun ZoomablePage(
         val next = s.coerceIn(1f, MushafMaxZoom)
         scale = next
         offset = if (next <= 1.001f) Offset.Zero else clampOffset(offset, next)
+    }
+
+    /** A point on screen, undone through the zoom and pan, to a pixel of the page image. */
+    fun toImage(point: Offset): Pair<Float, Float>? {
+        if (box.width == 0 || box.height == 0 || imageWidth == 0 || imageHeight == 0) return null
+        val fit = minOf(box.width.toFloat() / imageWidth.toFloat(), box.height.toFloat() / imageHeight.toFloat())
+        val drawnW = imageWidth * fit
+        val drawnH = imageHeight * fit
+        val left = (box.width - drawnW) / 2f
+        val top = (box.height - drawnH) / 2f
+        val cx = box.width / 2f
+        val cy = box.height / 2f
+        val contentX = cx + (point.x - offset.x - cx) / scale
+        val contentY = cy + (point.y - offset.y - cy) / scale
+        val x = (contentX - left) / fit
+        val y = (contentY - top) / fit
+        if (x < 0f || y < 0f || x > imageWidth || y > imageHeight) return null
+        return x to y
     }
 
     // A page that opens later picks up the level he chose on an earlier page.
@@ -1335,10 +1575,15 @@ fun ZoomablePage(
                 }
             }
             .pointerInput(Unit) {
-                detectTapGestures(onDoubleTap = {
-                    applyScale(if (scale > 1.01f) 1f else 2.2f)
-                    onZoom(scale)
-                })
+                detectTapGestures(
+                    onDoubleTap = {
+                        applyScale(if (scale > 1.01f) 1f else 2.2f)
+                        onZoom(scale)
+                    },
+                    onTap = { point ->
+                        toImage(point)?.let { (x, y) -> onTapImage(x, y) }
+                    }
+                )
             }
     ) {
         Box(
@@ -1361,11 +1606,11 @@ fun MushafAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: S
         Modifier
             .clip(RoundedCornerShape(50))
             .clickable { onClick() }
-            .padding(horizontal = 10.dp, vertical = 7.dp),
+            .padding(horizontal = 9.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(18.dp))
-        Spacer(Modifier.width(5.dp))
+        Spacer(Modifier.width(4.dp))
         Text(label, color = tint, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }
@@ -1373,9 +1618,9 @@ fun MushafAction(icon: androidx.compose.ui.graphics.vector.ImageVector, label: S
 @Composable
 fun BookmarksDialog(
     bookmarks: List<Bookmark>,
-    titleOf: (Int) -> String,
-    onJump: (Int) -> Unit,
-    onDelete: (Int) -> Unit,
+    surahName: (Int) -> String,
+    onJump: (Bookmark) -> Unit,
+    onDelete: (Bookmark) -> Unit,
     onDismiss: () -> Unit
 ) {
     AlertDialog(
@@ -1384,30 +1629,35 @@ fun BookmarksDialog(
         text = {
             if (bookmarks.isEmpty()) {
                 Text(
-                    "لا توجد علامات بعد. اضغط زر علامة وأنت على الصفحة التي تريد الرجوع إليها.",
+                    "لا توجد علامات بعد. اضغط زر علامة وأنت على الصفحة التي تريد الرجوع إليها، أو المس آية على الصفحة لتحفظها.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp
                 )
             } else {
                 LazyColumn(Modifier.heightIn(max = 380.dp)) {
-                    items(bookmarks, key = { it.page }) { b ->
+                    items(bookmarks, key = { "${it.page}-${it.surah}-${it.ayah}-${it.addedAt}" }) { b ->
                         Row(
                             Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                                .clickable { onJump(b.page) }.padding(vertical = 8.dp),
+                                .clickable { onJump(b) }.padding(vertical = 8.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.primary,
+                                if (b.isAyah) Icons.Rounded.BookmarkAdded else Icons.Rounded.Bookmark,
+                                null, tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(Modifier.width(10.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(
-                                    "صفحة ${arabicNum(b.page)}",
+                                    if (b.isAyah) "سورة ${surahName(b.surah)} • آية ${arabicNum(b.ayah)}"
+                                    else "صفحة ${arabicNum(b.page)}",
                                     color = MaterialTheme.colorScheme.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold
                                 )
-                                Text(titleOf(b.page), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                                Text(
+                                    if (b.isAyah) "صفحة ${arabicNum(b.page)}" else "علامة صفحة",
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                                )
                             }
-                            IconButton(onClick = { onDelete(b.page) }, modifier = Modifier.size(36.dp)) {
+                            IconButton(onClick = { onDelete(b) }, modifier = Modifier.size(36.dp)) {
                                 Icon(
                                     Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
@@ -1421,6 +1671,7 @@ fun BookmarksDialog(
         confirmButton = { TextButton(onClick = onDismiss) { Text("تم") } }
     )
 }
+
 
 @Composable
 fun MushafTextPage(page: Page) {
