@@ -397,7 +397,7 @@ private fun DhikrCard(gi: Int, di: Int, tick: Int, onCount: () -> Unit) {
                     color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
                 ) {
                     Text(
-                        if (done) "تم" else arabicNum(count) + " / " + arabicNum(target),
+                        if (done) "تم" else arabicNum(count) + " من " + arabicNum(target),
                         color = if (done) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
                         fontSize = 12.sp, fontWeight = FontWeight.Bold,
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)

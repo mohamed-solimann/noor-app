@@ -440,30 +440,31 @@ private fun DrawScope.drawPalm(
     if (s < 0.02f) return
     val baseX = spot.x * size.width
     val baseY = spot.y * size.height
-    val trunkH = size.height * 0.155f * s
+    val trunkH = size.height * 0.125f * s
     val topX = baseX - size.width * 0.012f * s
     val topY = baseY - trunkH
 
     drawOval(
         shadow,
-        topLeft = Offset(baseX - size.width * 0.05f * s, baseY - size.height * 0.006f),
-        size = Size(size.width * 0.10f * s, size.height * 0.016f * s)
+        topLeft = Offset(baseX - size.width * 0.06f * s, baseY - size.height * 0.006f),
+        size = Size(size.width * 0.12f * s, size.height * 0.016f * s)
     )
     drawLine(
         trunk, Offset(baseX, baseY), Offset(topX, topY),
-        strokeWidth = (2.6f * s).dp.toPx(), cap = StrokeCap.Round
+        strokeWidth = (3.2f * s).dp.toPx(), cap = StrokeCap.Round
     )
-    val frond = size.height * 0.075f * s
+    // six fronds fanning out of the crown and drooping at the tips
+    val frond = size.height * 0.105f * s
     for (k in 0 until 6) {
-        val a = -PI * 0.95 + k * PI * 0.18
+        val a = -PI * 0.93 + k * PI * 0.172
         val ex = topX + (cos(a) * frond).toFloat()
-        val ey = topY + (sin(a) * frond * 0.55).toFloat() + frond * 0.10f
+        val ey = topY + (sin(a) * frond * 0.62).toFloat() + frond * 0.16f
         drawLine(
             if (k % 2 == 0) leaf else leaf2, Offset(topX, topY), Offset(ex, ey),
-            strokeWidth = (2.1f * s).dp.toPx(), cap = StrokeCap.Round
+            strokeWidth = (2.6f * s).dp.toPx(), cap = StrokeCap.Round
         )
     }
-    drawCircle(leaf, radius = (1.9f * s).dp.toPx(), center = Offset(topX, topY))
+    drawCircle(leaf, radius = (2.2f * s).dp.toPx(), center = Offset(topX, topY))
 }
 
 private fun DrawScope.drawWell(
