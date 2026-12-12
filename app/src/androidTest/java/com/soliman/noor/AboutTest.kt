@@ -14,8 +14,11 @@ class AboutTest {
         val intent = contributeIntent()
         assertEquals(Intent.ACTION_SENDTO, intent.action)
         assertEquals("mailto", intent.data?.scheme)
-        assertEquals("mohamed.solimann01@gmail.com", intent.data?.schemeSpecificPart)
-        assertTrue(intent.data.toString().contains("subject=%D9%85%D8%B3%D9%8A%D8%B1%D8%A9"))
+        // A mailto: URI is opaque, so read the address and the subject out of its scheme-specific part.
+        val parts = intent.data?.schemeSpecificPart.orEmpty()
+        assertEquals("mohamed.solimann01@gmail.com", android.net.Uri.decode(parts.substringBefore("?")))
+        val subject = parts.substringAfter("subject=", "").substringBefore("&")
+        assertEquals("مسيرة - مساهمة", android.net.Uri.decode(subject))
         println("Contribute intent: ${intent.data}")
     }
 }

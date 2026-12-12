@@ -167,10 +167,10 @@ def splash_check():
     adb("shell", "am", "start", "-n", PKG + "/.SplashActivity")
     # Cold start is slow on the emulator, so the poster is up for a while; take a few stills of
     # the launch and keep them all, so the one that shows the poster is on record.
-    for i, wait in enumerate([0.6, 0.7, 0.8, 1.2]):
-        time.sleep(wait)
+    for i in range(8):
+        time.sleep(0.4)
         shot("00-splash" if i == 0 else f"00-splash-{i}", allow_old=True)
-    time.sleep(3.5)
+    time.sleep(3.0)
 
 
 def main():
