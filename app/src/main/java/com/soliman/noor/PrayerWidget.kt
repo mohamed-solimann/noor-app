@@ -7,24 +7,31 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.Build
+import android.os.SystemClock
 import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
 
 /**
- * The home-screen widget: today with both its dates, the prayer coming up with the time left on it,
- * a bar that fills as that time comes, the six prayers of the day as cards he can tick off, and the
- * chips that record a prayer in its own code, all without opening the app.
+ * The home-screen widget, drawn to his reference card: the day large with both its dates and the
+ * city, the prayer coming up in a glass panel with a countdown that ticks on its own, the bar with
+ * its marker and how much of the stretch has gone, the pill that records the prayer he is in, the
+ * six prayers of the day as cards he can tick off, and the day's total.
  *
  * It is a plain RemoteViews widget, so the launcher draws it and nothing has to stay running.
- * The countdown text is refreshed once a minute by an inexact repeating alarm, which the system
- * batches and which we never hold a wakelock for; the widget also refreshes itself the moment he
- * unlocks the phone, when the clock or the timezone changes, after a reboot, and after any prayer
- * is logged (from here or from inside the app), so the widget and the app never disagree.
+ * The countdown is a Chronometer counting down to the next prayer's time: the launcher repaints the
+ * seconds itself, so no alarm, service or wakeup of ours is behind the tick. Everything else on the
+ * card (bar, percentage, the words, the prayer states) is refreshed once a minute by an inexact
+ * repeating alarm the system is free to batch, and again the moment he unlocks the phone, when the
+ * clock or the timezone changes, after a reboot, and after any prayer is logged, so the widget and
+ * the app never disagree. One exact alarm is set for the next prayer's own minute so the countdown
+ * starts over on the next prayer instead of running past zero.
  */
 object PrayerWidget {
     const val ACTION_TICK = "com.soliman.noor.widget.TICK"
+    const val ACTION_FLIP = "com.soliman.noor.widget.FLIP"
     const val ACTION_LOG = "com.soliman.noor.widget.LOG"
     const val EXTRA_STATE = "state"
     const val EXTRA_PRAYER = "prayer"
@@ -32,8 +39,10 @@ object PrayerWidget {
     private const val TICK_MS = 60_000L
 
     /** How much of the card a placed widget has room for. The launcher hands us the height, and a
-     *  shorter copy drops rows instead of clipping them. */
-    enum class Size { FULL, MEDIUM, COMPACT }
+     *  shorter copy drops rows instead of clipping them: XL keeps the three quieter codes as well,
+     *  FULL is the reference card, MEDIUM loses the codes and the day's total, and COMPACT keeps
+     *  only the header and the prayer coming up. */
+    enum class Size { XL, FULL, MEDIUM, COMPACT }
 
     /** One prayer of the day as the card row shows it. A sunrise card carries no key: it is a time,
      *  not a prayer, so it has nothing to tick off. */
@@ -44,7 +53,9 @@ object PrayerWidget {
         val state: Int,
         val day: String,
         val isNext: Boolean
-    )
+    ) {
+        val marked: Boolean get() = state > 0
+    }
 
     /** Everything the widget draws. One frame per redraw, read from the same calculators and the
      *  same store the app reads, which is why the two can never drift apart. */
@@ -54,7 +65,8 @@ object PrayerWidget {
         val city: String,
         val nextName: String,
         val nextTime: String,
-        val countdown: String,
+        /** Milliseconds from now to the next prayer: what the Chronometer counts down. */
+        val leftMs: Long,
         val remaining: String,
         val percent: String,
         val elapsed: Int,
@@ -66,7 +78,7 @@ object PrayerWidget {
         val done: Int
     )
 
-    /** The four codes, in the order the row lays them out. The first is the big button: the usual
+    /** The four codes, in the order the card lays them out. The first is the big pill: the usual
      *  tap, and the only one that is filled. */
     private val CODES = listOf(
         R.id.widget_cta to Tracker.PRAYED,
@@ -75,14 +87,15 @@ object PrayerWidget {
         R.id.widget_chip_mosque to 3
     )
 
-    /** The six cards, in the order PrayerCalc returns the times. */
+    /** The six cards, in the order PrayerCalc returns the times: the card, its icon, its name, its
+     *  time, its tick box and the word under it. */
     private val CARD_IDS = listOf(
-        intArrayOf(R.id.widget_card_fajr, R.id.widget_c_fajr_icon, R.id.widget_c_fajr_name, R.id.widget_c_fajr_time, R.id.widget_c_fajr_state),
-        intArrayOf(R.id.widget_card_sunrise, R.id.widget_c_sunrise_icon, R.id.widget_c_sunrise_name, R.id.widget_c_sunrise_time, R.id.widget_c_sunrise_state),
-        intArrayOf(R.id.widget_card_dhuhr, R.id.widget_c_dhuhr_icon, R.id.widget_c_dhuhr_name, R.id.widget_c_dhuhr_time, R.id.widget_c_dhuhr_state),
-        intArrayOf(R.id.widget_card_asr, R.id.widget_c_asr_icon, R.id.widget_c_asr_name, R.id.widget_c_asr_time, R.id.widget_c_asr_state),
-        intArrayOf(R.id.widget_card_maghrib, R.id.widget_c_maghrib_icon, R.id.widget_c_maghrib_name, R.id.widget_c_maghrib_time, R.id.widget_c_maghrib_state),
-        intArrayOf(R.id.widget_card_isha, R.id.widget_c_isha_icon, R.id.widget_c_isha_name, R.id.widget_c_isha_time, R.id.widget_c_isha_state)
+        intArrayOf(R.id.widget_card_fajr, R.id.widget_c_fajr_icon, R.id.widget_c_fajr_name, R.id.widget_c_fajr_time, R.id.widget_c_fajr_tick, R.id.widget_c_fajr_state),
+        intArrayOf(R.id.widget_card_sunrise, R.id.widget_c_sunrise_icon, R.id.widget_c_sunrise_name, R.id.widget_c_sunrise_time, R.id.widget_c_sunrise_tick, R.id.widget_c_sunrise_state),
+        intArrayOf(R.id.widget_card_dhuhr, R.id.widget_c_dhuhr_icon, R.id.widget_c_dhuhr_name, R.id.widget_c_dhuhr_time, R.id.widget_c_dhuhr_tick, R.id.widget_c_dhuhr_state),
+        intArrayOf(R.id.widget_card_asr, R.id.widget_c_asr_icon, R.id.widget_c_asr_name, R.id.widget_c_asr_time, R.id.widget_c_asr_tick, R.id.widget_c_asr_state),
+        intArrayOf(R.id.widget_card_maghrib, R.id.widget_c_maghrib_icon, R.id.widget_c_maghrib_name, R.id.widget_c_maghrib_time, R.id.widget_c_maghrib_tick, R.id.widget_c_maghrib_state),
+        intArrayOf(R.id.widget_card_isha, R.id.widget_c_isha_icon, R.id.widget_c_isha_name, R.id.widget_c_isha_time, R.id.widget_c_isha_tick, R.id.widget_c_isha_state)
     )
 
     private val ICONS = listOf(
@@ -99,13 +112,25 @@ object PrayerWidget {
         R.id.widget_seg_1, R.id.widget_seg_2, R.id.widget_seg_3, R.id.widget_seg_4, R.id.widget_seg_5
     )
 
-    fun frame(ctx: Context): Frame {
-        val cal = Calendar.getInstance()
+    /** [now] is the clock the card is drawn for. It is a parameter rather than a hidden read of the
+     *  system clock, so a render test can draw the same card at two different minutes and see the
+     *  bar and the percentage move; on a phone it is always the current time. */
+    fun frame(ctx: Context, now: Calendar = Calendar.getInstance()): Frame {
         val loc = PrayerConfig.resolve(ctx, deviceLocation(ctx))
         val method = PrayerConfig.method(ctx)
-        val times = PrayerCalc.times(cal, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes)
-        val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
+        val times = PrayerCalc.times(now, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes)
+        val nowMin = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE)
         val (next, left) = PrayerCalc.next(times, nowMin)
+
+        // The instant the next prayer comes in, which is what the countdown counts down to.
+        val target = (now.clone() as Calendar).apply {
+            set(Calendar.HOUR_OF_DAY, next.minutes() / 60)
+            set(Calendar.MINUTE, next.minutes() % 60)
+            set(Calendar.SECOND, 0)
+            set(Calendar.MILLISECOND, 0)
+            if (timeInMillis <= now.timeInMillis) add(Calendar.DAY_OF_MONTH, 1)
+        }
+        val leftMs = (target.timeInMillis - now.timeInMillis).coerceAtLeast(0L)
 
         // The prayer he is praying right now is the latest one whose time has already come in.
         // Before fajr that is last night's isha, so a late isha lands on the day it belongs to.
@@ -113,9 +138,8 @@ object PrayerWidget {
             times.firstOrNull { it.name == l }?.let { Triple(k, l, it.minutes()) }
         }.filter { it.third <= nowMin }
 
-        val todayKey = Tracker.dayKey(cal)
-        val yesterdayCal = Calendar.getInstance()
-        yesterdayCal.add(Calendar.DAY_OF_MONTH, -1)
+        val todayKey = Tracker.dayKey(now)
+        val yesterdayCal = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, -1) }
         val yesterdayKey = Tracker.dayKey(yesterdayCal)
 
         var day = todayKey
@@ -164,9 +188,9 @@ object PrayerWidget {
             city = city,
             nextName = next.name,
             nextTime = clock(next.minutes()),
-            countdown = countdown(left),
+            leftMs = leftMs,
             remaining = remainingWords(left),
-            percent = "${arabicNum(Math.round(elapsed * 100f / span))}٪",
+            percent = arabicNum(Math.round(elapsed * 100f / span)) + "٪",
             elapsed = elapsed,
             span = span,
             cards = cards,
@@ -197,25 +221,23 @@ object PrayerWidget {
         val h24 = (minutes / 60) % 24
         val suffix = if (h24 < 12) "ص" else "م"
         val h = if (h24 % 12 == 0) 12 else h24 % 12
-        return "${arabicNum(h)}:${two(minutes % 60)} $suffix"
+        return arabicNum(h) + ":" + two(minutes % 60) + " " + suffix
     }
 
     private fun two(n: Int): String = if (n < 10) "٠" + arabicNum(n) else arabicNum(n)
 
-    private fun countdown(left: Int): String = "${arabicNum(left / 60)}:${two(left % 60)}"
-
     private fun hours(n: Int): String = when {
         n == 1 -> "ساعة"
         n == 2 -> "ساعتين"
-        n in 3..10 -> "${arabicNum(n)} ساعات"
-        else -> "${arabicNum(n)} ساعة"
+        n in 3..10 -> arabicNum(n) + " ساعات"
+        else -> arabicNum(n) + " ساعة"
     }
 
     private fun minutes(n: Int): String = when {
         n == 1 -> "دقيقة"
         n == 2 -> "دقيقتين"
-        n in 3..10 -> "${arabicNum(n)} دقائق"
-        else -> "${arabicNum(n)} دقيقة"
+        n in 3..10 -> arabicNum(n) + " دقائق"
+        else -> arabicNum(n) + " دقيقة"
     }
 
     /** "باقي ساعة و١٨ دقيقة", said the way it is said, not "باقي 1 ساعة". */
@@ -224,38 +246,46 @@ object PrayerWidget {
         val m = left % 60
         return when {
             h == 0 && m == 0 -> "دلوقتي"
-            h == 0 -> "باقي ${minutes(m)}"
-            m == 0 -> "باقي ${hours(h)}"
-            else -> "باقي ${hours(h)} و${minutes(m)}"
+            h == 0 -> "باقي " + minutes(m)
+            m == 0 -> "باقي " + hours(h)
+            else -> "باقي " + hours(h) + " و" + minutes(m)
         }
     }
 
     fun views(ctx: Context): RemoteViews = views(ctx, Size.FULL)
 
-    fun views(ctx: Context, size: Size): RemoteViews {
+    fun views(ctx: Context, size: Size, now: Calendar = Calendar.getInstance()): RemoteViews {
         val rv = RemoteViews(ctx.packageName, R.layout.widget_prayer)
-        val f = frame(ctx)
+        val f = frame(ctx, now)
 
         rv.setTextViewText(R.id.widget_day, f.dayName)
         rv.setTextViewText(R.id.widget_dates, f.dates)
         rv.setTextViewText(R.id.widget_city, f.city)
 
-        rv.setTextViewText(R.id.widget_name, "صلاة ${f.nextName}")
+        rv.setTextViewText(R.id.widget_name, "صلاة " + f.nextName)
         rv.setTextViewText(R.id.widget_time, f.nextTime)
-        rv.setTextViewText(R.id.widget_countdown, f.countdown)
+        // The countdown is a Chronometer counting down to the next prayer's own minute: the
+        // launcher repaints the seconds itself, so nothing of ours runs between refreshes.
+        rv.setChronometerCountDown(R.id.widget_countdown, true)
+        rv.setChronometer(
+            R.id.widget_countdown,
+            SystemClock.elapsedRealtime() + f.leftMs,
+            null,
+            true
+        )
         rv.setTextViewText(R.id.widget_remaining, f.remaining)
         rv.setTextViewText(R.id.widget_percent, f.percent)
         rv.setInt(R.id.widget_bar, "setMax", f.span)
         rv.setInt(R.id.widget_bar, "setProgress", f.elapsed)
 
-        // The chips all record the prayer he is inside of now, in whichever code he picks.
+        // The pill and the three codes all record the prayer he is inside of now.
         val logged = Tracker.get(ctx, f.currentDay, f.currentKey)
         for ((id, state) in CODES) {
             val on = logged == state
             if (id == R.id.widget_cta) {
                 rv.setTextViewText(
                     id,
-                    if (on) "تم إتمام ${f.currentLabel} ✓" else "تم إتمام ${f.currentLabel}"
+                    if (on) "تم إتمام " + f.currentLabel + " ✓" else "تم إتمام " + f.currentLabel
                 )
                 rv.setInt(
                     id, "setBackgroundResource",
@@ -272,28 +302,26 @@ object PrayerWidget {
 
         f.cards.forEachIndexed { i, card ->
             val ids = CARD_IDS.getOrNull(i) ?: return@forEachIndexed
-            val marked = card.state > 0
             rv.setInt(
                 ids[0], "setBackgroundResource",
-                if (marked || card.isNext) R.drawable.widget_card_hl else R.drawable.widget_card
+                if (card.marked || card.isNext) R.drawable.widget_card_hl else R.drawable.widget_card
             )
-            rv.setImageViewResource(ids[1], if (marked || card.isNext) ICONS[i] else ICONS_DIM[i])
+            rv.setImageViewResource(ids[1], if (card.marked || card.isNext) ICONS[i] else ICONS_DIM[i])
             rv.setTextViewText(ids[2], card.label)
             rv.setTextViewText(ids[3], card.time)
-            rv.setTextViewText(
+            // The tick box carries the recorded state; the word under it is only for the prayer
+            // coming up, so a card never says the same thing twice.
+            rv.setImageViewResource(
                 ids[4],
-                when {
-                    marked -> "✓ تمت"
-                    card.isNext -> "قادمة"
-                    else -> ""
-                }
+                if (card.marked) R.drawable.widget_tick_on else R.drawable.widget_tick
             )
+            rv.setTextViewText(ids[5], if (card.isNext) "قادمة" else "")
             if (card.key.isNotEmpty()) {
                 rv.setOnClickPendingIntent(ids[0], logIntent(ctx, 200 + i, card.key, Tracker.PRAYED))
             }
         }
 
-        rv.setTextViewText(R.id.widget_footer_text, "صلوات اليوم ${arabicNum(f.done)}/٥")
+        rv.setTextViewText(R.id.widget_footer_text, "صلوات اليوم " + arabicNum(f.done) + "/٥ تمت")
         f.cards.filter { it.key.isNotEmpty() }.forEachIndexed { i, card ->
             val seg = SEGMENTS.getOrNull(i) ?: return@forEachIndexed
             rv.setInt(
@@ -303,21 +331,20 @@ object PrayerWidget {
         }
 
         when (size) {
-            Size.FULL -> {}
+            Size.XL -> {}
+            Size.FULL -> rv.setViewVisibility(R.id.widget_codes, View.GONE)
             Size.MEDIUM -> {
-                rv.setViewVisibility(R.id.widget_cards, View.GONE)
+                rv.setViewVisibility(R.id.widget_codes, View.GONE)
                 rv.setViewVisibility(R.id.widget_footer, View.GONE)
             }
             Size.COMPACT -> {
+                rv.setViewVisibility(R.id.widget_codes, View.GONE)
                 rv.setViewVisibility(R.id.widget_cards, View.GONE)
                 rv.setViewVisibility(R.id.widget_footer, View.GONE)
                 rv.setViewVisibility(R.id.widget_dates, View.GONE)
                 rv.setViewVisibility(R.id.widget_remaining, View.GONE)
-                rv.setViewVisibility(R.id.widget_chip_ontime, View.GONE)
-                rv.setViewVisibility(R.id.widget_chip_jamaa, View.GONE)
-                rv.setViewVisibility(R.id.widget_chip_mosque, View.GONE)
-                rv.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_SP, 24f)
-                rv.setTextViewTextSize(R.id.widget_name, TypedValue.COMPLEX_UNIT_SP, 13f)
+                rv.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_SP, 23f)
+                rv.setTextViewTextSize(R.id.widget_name, TypedValue.COMPLEX_UNIT_SP, 14f)
             }
         }
 
@@ -332,17 +359,20 @@ object PrayerWidget {
         val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
         val size = when {
             h <= 0 -> Size.FULL
-            h >= 250 -> Size.FULL
-            h >= 205 -> Size.MEDIUM
+            h >= 335 -> Size.XL
+            h >= 285 -> Size.FULL
+            h >= 225 -> Size.MEDIUM
             else -> Size.COMPACT
         }
         return views(ctx, size)
     }
 
-    /** Redraws every copy of the widget on the home screen and re-arms the minute tick. */
+    /** Redraws every copy of the widget on the home screen, re-arms the minute tick, and sets the
+     *  one exact alarm that starts the countdown over on the next prayer. */
     fun refresh(ctx: Context) {
         updateAll(ctx)
         schedule(ctx)
+        scheduleFlip(ctx)
     }
 
     fun updateAll(ctx: Context) {
@@ -357,18 +387,44 @@ object PrayerWidget {
         val pi = tickIntent(ctx)
         am.cancel(pi)
         // Inexact on purpose: the system is free to batch this with other work, and the minute is
-        // all the countdown needs. No wakelock, no wake-up broadcast of our own.
+        // all the bar, the percentage and the words need. No wakelock, no wake-up broadcast.
         am.setInexactRepeating(AlarmManager.RTC, System.currentTimeMillis() + TICK_MS, TICK_MS, pi)
+    }
+
+    /** One alarm at the next prayer's own minute, so the countdown lands on the next prayer instead
+     *  of running past zero until the next minute tick. It is RTC, not RTC_WAKEUP: a sleeping phone
+     *  redraws the card when he unlocks it, which is the moment he would look at it anyway. */
+    private fun scheduleFlip(ctx: Context) {
+        val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        val pi = flipIntent(ctx)
+        am.cancel(pi)
+        val at = System.currentTimeMillis() + frame(ctx).leftMs + 1_000L
+        try {
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()) {
+                am.setExact(AlarmManager.RTC, at, pi)
+            } else {
+                am.set(AlarmManager.RTC, at, pi)
+            }
+        } catch (e: SecurityException) {
+            am.set(AlarmManager.RTC, at, pi)
+        }
     }
 
     fun stop(ctx: Context) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         am.cancel(tickIntent(ctx))
+        am.cancel(flipIntent(ctx))
     }
 
     private fun tickIntent(ctx: Context): PendingIntent = PendingIntent.getBroadcast(
         ctx, 1,
         Intent(ctx, PrayerWidgetProvider::class.java).setAction(ACTION_TICK),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    private fun flipIntent(ctx: Context): PendingIntent = PendingIntent.getBroadcast(
+        ctx, 3,
+        Intent(ctx, PrayerWidgetProvider::class.java).setAction(ACTION_FLIP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
@@ -432,6 +488,7 @@ class PrayerWidgetProvider : AppWidgetProvider() {
                 }
             }
             PrayerWidget.ACTION_TICK,
+            PrayerWidget.ACTION_FLIP,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,

@@ -1,20 +1,27 @@
 <resources>
     <color name="ic_launcher_background">#0B1020</color>
 
-    <!-- The home-screen widget, light theme: his cream card, a white panel for the prayer coming
-         up, and the green accent on the countdown bar and the prayer cards. -->
-    <color name="widget_bg">#F7F4EC</color>
-    <color name="widget_bg2">#EFEBDF</color>
-    <color name="widget_stroke">#E1DBC9</color>
-    <color name="widget_hero">#FFFFFF</color>
-    <color name="widget_hero_stroke">#E7E1D0</color>
-    <color name="widget_card">#FBF9F3</color>
-    <color name="widget_card_stroke">#E6E0CF</color>
+    <!-- The home-screen widget, day palette: his cream card, glass panels laid over it, and the
+         app's green as the one accent. Every panel is translucent white so the cream and the soft
+         green glow underneath show through, which is what gives the card its glass look. -->
+    <color name="widget_bg">#F8F5ED</color>
+    <color name="widget_bg2">#EDE7D6</color>
+    <color name="widget_stroke">#D8D0BC</color>
+    <color name="widget_shadow">#17000000</color>
+    <color name="widget_glow">#243E8F6A</color>
+    <color name="widget_hero">#E8FFFFFF</color>
+    <color name="widget_hero2">#B8FFFFFF</color>
+    <color name="widget_hero_stroke">#80FFFFFF</color>
+    <color name="widget_card">#F2FFFFFF</color>
+    <color name="widget_card_stroke">#57FFFFFF</color>
     <color name="widget_panel">#FDFCF8</color>
-    <color name="widget_track">#DCE6DC</color>
-    <color name="widget_ink">#1F2A24</color>
+    <color name="widget_track">#332E6B4F</color>
+    <color name="widget_ink">#17251E</color>
     <color name="widget_dim">#5D6B62</color>
     <color name="widget_accent">#2E6B4F</color>
     <color name="widget_on_accent">#FFFFFF</color>
-    <color name="widget_chip_bg">#E3EDE6</color>
+    <color name="widget_chip_bg">#E8E3EDE6</color>
+    <color name="widget_marker">#2E6B4F</color>
+    <color name="widget_marker_ring">#FFFFFF</color>
+    <color name="widget_tick_stroke">#8A3B4A41</color>
 </resources>
