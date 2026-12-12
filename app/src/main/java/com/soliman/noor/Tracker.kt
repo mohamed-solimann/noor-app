@@ -45,6 +45,8 @@ object Tracker {
 
     fun log(ctx: Context, day: String, prayer: String, state: Int) {
         sp(ctx).edit().putInt(key(day, prayer), state).apply()
+        if (state > 0) AdhanService.prayerLogged(day, prayer)
+        Adhan.schedule(ctx)
         // One write path for every log, so the screens and the widget both hear about it here.
         DataSignal.bump()
         PrayerWidget.refresh(ctx)

@@ -95,6 +95,12 @@ def main():
         adb("shell", "input", "swipe", "540", "1900", "540", "600", "260")
         time.sleep(0.8)
     shot("02b-more-settings")
+    for _ in range(6):
+        if find("مستوى صوت الأذان"):
+            shot("02d-adhan-volume")
+            break
+        adb("shell", "input", "swipe", "540", "500", "540", "950", "450")
+        time.sleep(0.8)
     # The adhan card, and the list of muezzin voices he can pick from and add to.
     if tap("صوت المؤذن"):
         shot("02c-adhan-voices")

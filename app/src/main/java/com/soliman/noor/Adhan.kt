@@ -18,7 +18,6 @@ import androidx.core.app.NotificationCompat
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
-import java.util.Locale
 
 /**
  * A muezzin he can pick: a recording bundled with the app, or a sound he added from his own phone.
@@ -49,15 +48,23 @@ data class Muezzin(
 object Adhan {
     const val ACTION_ADHAN = "com.soliman.noor.action.ADHAN"
     const val ACTION_REMINDER = "com.soliman.noor.action.REMINDER"
+    const val ACTION_FOLLOWUP = "com.soliman.noor.action.FOLLOWUP"
+    const val ACTION_ROLLOVER = "com.soliman.noor.action.RESCHEDULE_PRAYERS"
     const val ACTION_STOP = "com.soliman.noor.action.STOP_ADHAN"
     const val EXTRA_PRAYER = "prayer"
+    const val EXTRA_DAY = "day"
+    private const val EXTRA_AT = "at"
+    private const val EXTRA_STEP = "step"
+    private const val MINUTE = 60_000L
+    private const val MAX_LATENESS = 2 * MINUTE
 
     const val CHANNEL_ADHAN = "noor_adhan"
     const val CHANNEL_REMINDER_VOICE = "noor_reminder_voice"
-    const val CHANNEL_REMINDER_PLAIN = "noor_reminder_plain"
+    const val CHANNEL_FOLLOWUP = "noor_prayer_followup"
 
     const val NOTIF_ADHAN = 4101
     const val NOTIF_REMINDER = 4102
+    const val NOTIF_FOLLOWUP = 4103
 
     /** Ten minutes before the adhan, as he asked. */
     const val REMINDER_MINUTES = 10
@@ -166,6 +173,31 @@ object Adhan {
         schedule(ctx)
     }
 
+    fun volume(ctx: Context): Int = sp(ctx).getInt("volume_percent", 90).coerceIn(0, 100)
+
+    fun setVolume(ctx: Context, value: Int) {
+        sp(ctx).edit().putInt("volume_percent", value.coerceIn(0, 100)).apply()
+    }
+
+    private val warningClips = mapOf(
+        "fajr" to R.raw.warn_fajr, "dhuhr" to R.raw.warn_dhuhr, "asr" to R.raw.warn_asr,
+        "maghrib" to R.raw.warn_maghrib, "isha" to R.raw.warn_isha
+    )
+    private val followUpClips = mapOf(
+        "fajr" to R.raw.remind_fajr, "dhuhr" to R.raw.remind_dhuhr, "asr" to R.raw.remind_asr,
+        "maghrib" to R.raw.remind_maghrib, "isha" to R.raw.remind_isha
+    )
+
+    fun clip(prayer: String, followUp: Boolean): Int? =
+        (if (followUp) followUpClips else warningClips)[prayer]
+
+    fun followUp(ctx: Context): Boolean = sp(ctx).getBoolean("follow_up", true)
+
+    fun setFollowUp(ctx: Context, value: Boolean) {
+        sp(ctx).edit().putBoolean("follow_up", value).apply()
+        schedule(ctx)
+    }
+
     fun canScheduleExact(ctx: Context): Boolean {
         if (Build.VERSION.SDK_INT < 31) return true
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return false
@@ -203,39 +235,98 @@ object Adhan {
                 setSound(null, null)
             }
         )
-        // When there is no Arabic voice on the phone, the notification carries the default sound
-        // instead, so a missing voice never means a silent reminder.
         nm.createNotificationChannel(
-            NotificationChannel(CHANNEL_REMINDER_PLAIN, "تنبيه قبل الأذان (بصوت)", NotificationManager.IMPORTANCE_HIGH)
+            NotificationChannel(CHANNEL_FOLLOWUP, "تذكير بالصلاة غير المسجلة", NotificationManager.IMPORTANCE_HIGH).apply {
+                setSound(null, null)
+            }
         )
     }
 
-    /** Books the adhan and the ten-minute warning for today and tomorrow, and clears the old ones. */
+    internal data class Cue(
+        val action: String, val prayer: String, val day: String, val at: Long, val step: Int = 0
+    )
+
+    /** Use the prayer's date (not the delivery date) even if its reminder crosses midnight. */
+    internal fun followUpCues(prayer: String, day: String, adhanAt: Long): List<Cue> =
+        (1..3).map { step -> Cue(ACTION_FOLLOWUP, prayer, day, adhanAt + step * 10 * MINUTE, step) }
+
+    private fun deliveredKey(cue: Cue) = "followup_${cue.action}_${cue.day}_${cue.prayer}_${cue.step}"
+
+    private fun enabled(ctx: Context, cue: Cue): Boolean = when (cue.action) {
+        ACTION_ADHAN -> on(ctx, cue.prayer)
+        ACTION_REMINDER -> reminder(ctx)
+        ACTION_FOLLOWUP -> followUp(ctx) && Tracker.get(ctx, cue.day, cue.prayer) == 0
+        else -> false
+    }
+
+    @Synchronized
+    internal fun claim(ctx: Context, cue: Cue, now: Long): Boolean {
+        if (cue.prayer !in warningClips || cue.day.isEmpty() || !enabled(ctx, cue)) return false
+        if (cue.at <= 0 || now < cue.at) return false
+        if (cue.action != ACTION_FOLLOWUP) return true
+        if (cue.step !in 1..3 || now - cue.at >= MAX_LATENESS) return false
+        // A synchronous claim precedes playback so an already-fired reminder does not repeat if
+        // the clock rolls back or the phone reboots. No old alerts are replayed in a batch.
+        val prefs = sp(ctx)
+        val key = deliveredKey(cue)
+        return !prefs.contains(key) && prefs.edit().putLong(key, now).commit()
+    }
+
+    internal fun cue(intent: Intent): Cue? {
+        return Cue(
+            intent.action ?: return null,
+            intent.getStringExtra(EXTRA_PRAYER) ?: return null,
+            intent.getStringExtra(EXTRA_DAY) ?: return null,
+            intent.getLongExtra(EXTRA_AT, 0),
+            intent.getIntExtra(EXTRA_STEP, 0)
+        )
+    }
+
+    /** Alarms replace the same fixed slots; only pending dates and future times are installed. */
     fun schedule(ctx: Context) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as? AlarmManager ?: return
-        for (i in 0 until 20) {
-            am.cancel(alarmIntent(ctx, i, true, ""))
-            am.cancel(alarmIntent(ctx, i, false, ""))
-        }
         val loc = PrayerConfig.resolve(ctx, deviceLocation(ctx))
         val method = PrayerConfig.method(ctx)
         val now = System.currentTimeMillis()
-        for (dayOffset in 0..1) {
-            val day = Calendar.getInstance()
-            day.add(Calendar.DAY_OF_MONTH, dayOffset)
+        val prefs = sp(ctx)
+        val stale = prefs.all.filter { (key, value) ->
+            key.startsWith("followup_${ACTION_FOLLOWUP}_") && value is Long && value < now - 7 * 24 * 60 * MINUTE
+        }
+        if (stale.isNotEmpty()) prefs.edit().also { e -> stale.keys.forEach { e.remove(it) } }.apply()
+        val nextDay = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, 1) }
+        val refresh = PendingIntent.getBroadcast(
+            ctx, 300, Intent(ctx, AdhanReceiver::class.java).setAction(ACTION_ROLLOVER),
+            PendingIntent.FLAG_IMMUTABLE
+        )
+        // This bookkeeping wake can be deferred in idle; tomorrow's cues are already booked.
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, atMillis(nextDay, 2), refresh)
+        val actions = listOf(ACTION_ADHAN, ACTION_REMINDER, ACTION_FOLLOWUP)
+        for (dayOffset in -1..1) {
+            val day = Calendar.getInstance().apply { add(Calendar.DAY_OF_MONTH, dayOffset) }
+            val dayKey = Tracker.dayKey(day)
             val times = PrayerCalc.times(day, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes)
-            Tracker.PRAYERS.forEachIndexed { idx, entry ->
-                val key = entry.first
-                val label = entry.second
-                val p = times.firstOrNull { it.name == label } ?: return@forEachIndexed
-                val at = atMillis(day, p.minutes())
-                val slot = dayOffset * 10 + idx
-                if (on(ctx, key) && at > now) {
-                    exact(ctx, am, at, alarmIntent(ctx, slot, true, key))
-                }
-                val warn = at - REMINDER_MINUTES * 60_000L
-                if (reminder(ctx) && warn > now) {
-                    exact(ctx, am, warn, alarmIntent(ctx, slot, false, key))
+            Tracker.PRAYERS.forEachIndexed { idx, (prayer, label) ->
+                val p = times.firstOrNull { it.name == label }
+                val at = p?.let { atMillis(day, it.minutes()) } ?: 0L
+                for (action in actions) {
+                    if (dayOffset == -1 && action != ACTION_FOLLOWUP) continue
+                    val cues = when (action) {
+                        ACTION_ADHAN -> listOf(Cue(action, prayer, dayKey, at))
+                        ACTION_REMINDER -> listOf(Cue(action, prayer, dayKey, at - REMINDER_MINUTES * MINUTE))
+                        else -> followUpCues(prayer, dayKey, at)
+                    }
+                    for (cue in cues) {
+                        val request = when (action) {
+                            ACTION_ADHAN -> dayOffset * 10 + idx
+                            ACTION_REMINDER -> 100 + dayOffset * 10 + idx
+                            else -> 200 + (dayOffset + 1) * 30 + idx * 3 + cue.step - 1
+                        }
+                        if (at > 0 && cue.at > now && enabled(ctx, cue) && !prefs.contains(deliveredKey(cue))) {
+                            exact(ctx, am, cue.at, alarmIntent(ctx, request, cue))
+                        } else {
+                            alarmIntent(ctx, request, cue, create = false)?.let { am.cancel(it) }
+                        }
+                    }
                 }
             }
         }
@@ -251,10 +342,13 @@ object Adhan {
         return c.timeInMillis
     }
 
-    private fun exact(ctx: Context, am: AlarmManager, at: Long, pi: PendingIntent) {
+    private fun exact(ctx: Context, am: AlarmManager, at: Long, pi: PendingIntent?) {
+        if (pi == null) return
         try {
             if (canScheduleExact(ctx)) {
-                am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
+                // User-facing, audible clock alerts. AlarmClock wakes out of idle without the
+                // per-app idle quota that can delay closely spaced setExactAndAllowWhileIdle calls.
+                am.setAlarmClock(AlarmManager.AlarmClockInfo(at, openApp(ctx)), pi)
             } else {
                 am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pi)
             }
@@ -263,25 +357,32 @@ object Adhan {
         }
     }
 
-    private fun alarmIntent(ctx: Context, slot: Int, adhan: Boolean, prayer: String): PendingIntent {
-        val action = if (adhan) ACTION_ADHAN else ACTION_REMINDER
-        val request = if (adhan) slot else 100 + slot
-        val i = Intent(ctx, AdhanReceiver::class.java).setAction(action)
-        if (prayer.isNotEmpty()) i.putExtra(EXTRA_PRAYER, prayer)
+    private fun alarmIntent(ctx: Context, request: Int, cue: Cue, create: Boolean = true): PendingIntent? {
+        val i = Intent(ctx, AdhanReceiver::class.java).setAction(cue.action)
+        if (create) i.putExtra(EXTRA_PRAYER, cue.prayer).putExtra(EXTRA_DAY, cue.day)
+            .putExtra(EXTRA_AT, cue.at).putExtra(EXTRA_STEP, cue.step)
         return PendingIntent.getBroadcast(
             ctx, request, i,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            (if (create) PendingIntent.FLAG_UPDATE_CURRENT else PendingIntent.FLAG_NO_CREATE) or PendingIntent.FLAG_IMMUTABLE
         )
     }
 
-    /** The warning's notification: the words he asked for, on the screen. */
-    fun reminderNotification(ctx: Context, label: String, spoken: Boolean): Notification {
-        ensureChannels(ctx)
-        val channel = if (spoken) CHANNEL_REMINDER_VOICE else CHANNEL_REMINDER_PLAIN
+    fun cueNotification(ctx: Context, action: String, label: String): Notification {
+        val follow = action == ACTION_FOLLOWUP
+        val adhan = action == ACTION_ADHAN
+        val channel = when {
+            follow -> CHANNEL_FOLLOWUP
+            adhan -> CHANNEL_ADHAN
+            else -> CHANNEL_REMINDER_VOICE
+        }
         return NotificationCompat.Builder(ctx, channel)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle(reminderText(label))
-            .setContentText("فاضل ${arabicNum(REMINDER_MINUTES)} دقايق على أذان $label")
+            .setContentTitle(when { follow -> "صلاة $label"; adhan -> "أذان $label"; else -> "اقتربت صلاة $label" })
+            .setContentText(when {
+                follow -> "لو صلّيت، سجّل الصلاة في نور عشان التذكير يقف."
+                adhan -> "حان وقت الصلاة"
+                else -> "فاضل ${arabicNum(REMINDER_MINUTES)} دقايق على أذان $label"
+            })
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
@@ -289,10 +390,15 @@ object Adhan {
             .build()
     }
 
-    /** The warning when the sound service cannot start: the words still go out, with a sound. */
-    fun postReminder(ctx: Context, label: String, spoken: Boolean) {
+    fun postCue(ctx: Context, action: String, label: String) {
+        ensureChannels(ctx)
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
-        nm.notify(NOTIF_REMINDER, reminderNotification(ctx, label, spoken))
+        val id = when (action) {
+            ACTION_FOLLOWUP -> NOTIF_FOLLOWUP
+            ACTION_ADHAN -> NOTIF_ADHAN
+            else -> NOTIF_REMINDER
+        }
+        nm.notify(id, cueNotification(ctx, action, label))
     }
 
     fun openApp(ctx: Context): PendingIntent = PendingIntent.getActivity(
@@ -307,15 +413,12 @@ object Adhan {
     private var preview: MediaPlayer? = null
 
     fun playPreview(ctx: Context, index: Int) {
-        stopPreview()
+        stopPreview(ctx)
         val v = voices(ctx).getOrElse(index) { bundled[0] }
         val player = try {
             val mp = MediaPlayer()
             mp.setAudioAttributes(
-                AudioAttributes.Builder()
-                    .setUsage(AudioAttributes.USAGE_MEDIA)
-                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                    .build()
+                AlarmAudio.attrs()
             )
             if (v.uri != null) {
                 mp.setDataSource(ctx, Uri.parse(v.uri))
@@ -329,12 +432,17 @@ object Adhan {
         } catch (e: Exception) {
             null
         } ?: return
+        if (AdhanService.isPlaying()) { player.release(); return }
         preview = player
-        player.setOnCompletionListener { stopPreview() }
-        player.start()
+        val percent = volume(ctx)
+        AlarmAudio.begin(ctx, percent)
+        player.setVolume(percent / 100f, percent / 100f)
+        player.setOnCompletionListener { stopPreview(ctx) }
+        try { player.start() } catch (_: Exception) { stopPreview(ctx) }
     }
 
-    fun stopPreview() {
+    fun stopPreview(ctx: Context) {
+        if (preview == null) return
         try {
             preview?.stop()
             preview?.release()
@@ -342,10 +450,8 @@ object Adhan {
             // Already stopped: nothing to do.
         }
         preview = null
+        AlarmAudio.end(ctx)
     }
-
-    /** The words the reminder says, kept in one place so the notification and the voice agree. */
-    fun reminderText(label: String): String = String.format(Locale.US, "اقتربت صلاة %s", label)
 }
 
 /**
@@ -353,11 +459,12 @@ object Adhan {
  * level, audio focus, and Do Not Disturb stepped around when he has allowed it.
  *
  * The adhan plays on the alarm stream, which the media volume does not touch and the silent and
- * vibrate modes do not silence. If the alarm stream itself is turned down to nothing it is raised
- * for the length of the adhan and put back exactly where it was afterwards.
+ * vibrate modes do not silence. Non-muted Noor audio uses the stream as a temporary reference
+ * so per-player gain is independent of the phone’s volume slider. The prior level is restored.
  */
 object AlarmAudio {
     private var savedVolume = -1
+    private var temporaryVolume = -1
     private var savedFilter = -1
     private var focusRequest: AudioFocusRequest? = null
     private var focusLegacy = false
@@ -400,16 +507,18 @@ object AlarmAudio {
         am.abandonAudioFocus(AudioManager.OnAudioFocusChangeListener { })
     }
 
-    fun begin(ctx: Context) {
+    fun begin(ctx: Context, percent: Int) {
+        if (percent == 0) return
         val am = ctx.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
         if (am != null) {
             try {
                 val cur = am.getStreamVolume(AudioManager.STREAM_ALARM)
                 val max = am.getStreamMaxVolume(AudioManager.STREAM_ALARM)
-                val want = maxOf(cur, Math.round(max * 0.9f).coerceAtLeast(1))
-                if (want > cur) {
+                // Alarm volume is a temporary reference; per-player gain provides the saved level.
+                if (max > cur) {
+                    am.setStreamVolume(AudioManager.STREAM_ALARM, max, 0)
                     savedVolume = cur
-                    am.setStreamVolume(AudioManager.STREAM_ALARM, want, 0)
+                    temporaryVolume = max
                 }
             } catch (e: Exception) {
                 // A build that refuses the change: the adhan still plays at the level it is on.
@@ -457,11 +566,14 @@ object AlarmAudio {
         if (am != null) {
             if (savedVolume >= 0) {
                 try {
-                    am.setStreamVolume(AudioManager.STREAM_ALARM, savedVolume, 0)
+                    if (am.getStreamVolume(AudioManager.STREAM_ALARM) == temporaryVolume) {
+                        am.setStreamVolume(AudioManager.STREAM_ALARM, savedVolume, 0)
+                    }
                 } catch (e: Exception) {
                     // Left as it is.
                 }
                 savedVolume = -1
+                temporaryVolume = -1
             }
             try {
                 if (Build.VERSION.SDK_INT >= 26) {

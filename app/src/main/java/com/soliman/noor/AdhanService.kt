@@ -3,237 +3,125 @@ package com.soliman.noor
 import android.app.Notification
 import android.app.PendingIntent
 import android.app.Service
-import android.content.Context
 import android.content.Intent
-import android.media.AudioManager
 import android.media.MediaPlayer
-import android.media.Ringtone
-import android.media.RingtoneManager
-import android.media.ToneGenerator
 import android.net.Uri
-import android.os.Handler
 import android.os.IBinder
-import android.os.Looper
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
+import android.os.PowerManager
+import android.util.Log
 import androidx.core.app.NotificationCompat
-import java.util.Locale
-import java.util.concurrent.atomic.AtomicBoolean
 
-/**
- * Plays the adhan when a prayer comes in, and speaks the ten-minute warning before it, with the app
- * closed and the phone locked.
- *
- * It runs as a foreground service so Android keeps the process alive for the length of the
- * recording, and it plays on the alarm stream, which is the stream an adhan belongs on: the media
- * volume does not touch it, and silent or vibrate does not silence it. [AlarmAudio] raises the
- * alarm stream if it is turned down to nothing, takes audio focus, and steps around Do Not Disturb
- * when he has allowed that, then puts everything back the way it was.
- *
- * The warning speaks "اقتربت صلاة الظهر" through the phone's Arabic voice on the same alarm stream.
- * If the phone has no Arabic voice, it plays the phone's own alarm sound instead, so a missing
- * voice never turns into a silent warning; the words are on the notification either way.
- */
+/** All three recordings play on the alarm stream even with the app closed or the phone silent. */
 class AdhanService : Service() {
-
     private var player: MediaPlayer? = null
-    private var tone: ToneGenerator? = null
-    private var ringtone: Ringtone? = null
-    private var tts: TextToSpeech? = null
-    private val spoke = AtomicBoolean(false)
-    private val handler = Handler(Looper.getMainLooper())
-    private var stopping = false
+    private var activeFollowUp: Pair<String, String>? = null
+    private var activeAction: String? = null
+    private var ownsAudio = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
         super.onCreate()
+        running = this
         Adhan.ensureChannels(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        val action = intent?.action
+        val action = intent?.action.orEmpty()
         if (action == Adhan.ACTION_STOP) {
             finish()
             return START_NOT_STICKY
         }
-        val prayer = intent?.getStringExtra(Adhan.EXTRA_PRAYER).orEmpty().ifEmpty { "dhuhr" }
-        val label = Tracker.PRAYERS.firstOrNull { it.first == prayer }?.second ?: "الصلاة"
-
-        // Both sounds go out on the alarm stream, with the stream raised if it is at nothing.
-        AlarmAudio.begin(this)
-
-        if (action == Adhan.ACTION_REMINDER) {
-            startForeground(Adhan.NOTIF_REMINDER, Adhan.reminderNotification(this, label, true))
-            speak(label)
-        } else {
-            startForeground(Adhan.NOTIF_ADHAN, adhanNotification(label))
-            if (!play(Adhan.voiceFor(this, prayer))) {
-                // The chosen file could not be read: the phone's own alarm sound stands in.
-                fallbackSound()
-            }
+        val prayer = intent?.getStringExtra(Adhan.EXTRA_PRAYER).orEmpty()
+        val day = intent?.getStringExtra(Adhan.EXTRA_DAY).orEmpty()
+        val label = Tracker.PRAYERS.firstOrNull { it.first == prayer }?.second
+        val follow = action == Adhan.ACTION_FOLLOWUP
+        val adhan = action == Adhan.ACTION_ADHAN
+        // Do not cut off an actual adhan for a spoken cue if their schedules overlap.
+        if (!adhan && activeAction == Adhan.ACTION_ADHAN) return START_NOT_STICKY
+        clearPlayback()
+        if (label == null || action !in setOf(Adhan.ACTION_ADHAN, Adhan.ACTION_REMINDER, Adhan.ACTION_FOLLOWUP)) {
+            finish()
+            return START_NOT_STICKY
+        }
+        val id = when { adhan -> Adhan.NOTIF_ADHAN; follow -> Adhan.NOTIF_FOLLOWUP; else -> Adhan.NOTIF_REMINDER }
+        startForeground(id, if (adhan) adhanNotification(label) else Adhan.cueNotification(this, action, label))
+        if (follow && (day.isEmpty() || Tracker.get(this, day, prayer) > 0 || !Adhan.followUp(this))) {
+            finish()
+            return START_NOT_STICKY
+        }
+        val percent = Adhan.volume(this)
+        if (percent == 0) {
+            finish()
+            Adhan.postCue(this, action, label)
+            return START_NOT_STICKY
+        }
+        activeAction = action
+        if (follow) activeFollowUp = day to prayer
+        Adhan.stopPreview(this)
+        AlarmAudio.begin(this, percent)
+        ownsAudio = true
+        val voice = if (adhan) Adhan.voices(this).getOrElse(Adhan.voiceFor(this, prayer)) { Adhan.bundled[0] } else null
+        val raw = voice?.raw ?: Adhan.clip(prayer, follow) ?: 0
+        // If a phone-picked file has moved, use the first bundled adhan at the same gain.
+        if (!play(raw, voice?.uri, percent, startId) && !(adhan && voice?.uri != null &&
+                play(Adhan.bundled[0].raw, null, percent, startId))) {
+            finish()
+            Adhan.postCue(this, action, label)
         }
         return START_NOT_STICKY
     }
 
-    // ---- the adhan itself ----
-
-    private fun play(index: Int): Boolean {
-        val voice = Adhan.voices(this).getOrElse(index) { Adhan.bundled[0] }
+    private fun play(raw: Int, uri: String?, percent: Int, startId: Int): Boolean {
+        val mp = MediaPlayer()
         return try {
-            val mp = MediaPlayer()
             mp.setAudioAttributes(AlarmAudio.attrs())
-            if (voice.uri != null) {
-                mp.setDataSource(applicationContext, Uri.parse(voice.uri))
+            mp.setWakeMode(this, PowerManager.PARTIAL_WAKE_LOCK)
+            if (uri != null) {
+                mp.setDataSource(applicationContext, Uri.parse(uri))
             } else {
-                val afd = resources.openRawResourceFd(voice.raw) ?: return false
-                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-                afd.close()
+                resources.openRawResourceFd(raw).use { afd ->
+                    requireNotNull(afd)
+                    mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                }
             }
-            mp.setOnCompletionListener { finish() }
-            mp.setOnErrorListener { _, _, _ ->
-                fallbackSound()
+            mp.setOnCompletionListener { if (player == it) finish(startId) }
+            mp.setOnErrorListener { badPlayer, _, _ ->
+                if (player == badPlayer) finish(startId)
                 true
             }
             mp.prepare()
+            mp.setVolume(percent / 100f, percent / 100f)
             mp.start()
             player = mp
+            Log.i("NoorPrayerAudio", "${activeAction?.substringAfterLast('.')} ${if (uri != null) "phone_file" else resources.getResourceEntryName(raw)} gain=$percent")
             true
         } catch (e: Exception) {
+            mp.release()
+            Log.w("NoorPrayerAudio", "Could not start prayer recording", e)
             false
         }
     }
 
-    // ---- the ten-minute warning, spoken ----
-
-    private fun speak(label: String) {
-        val words = Adhan.reminderText(label)
-        tts = TextToSpeech(applicationContext) { status ->
-            if (!stopping) {
-                if (status != TextToSpeech.SUCCESS) {
-                    fallbackSound()
-                } else {
-                    val engine = tts
-                    if (engine == null) {
-                        fallbackSound()
-                    } else {
-                        speakWith(engine, words)
-                    }
-                }
-            }
-        }
-        // A voice that never comes up must not mean silence.
-        handler.postDelayed({
-            if (!spoke.get() && !stopping) fallbackSound()
-        }, 5_000)
-    }
-
-    private fun speakWith(engine: TextToSpeech, words: String) {
-        val lang = try {
-            engine.setAudioAttributes(AlarmAudio.attrs())
-            engine.setLanguage(Locale("ar"))
-        } catch (e: Exception) {
-            TextToSpeech.LANG_NOT_SUPPORTED
-        }
-        if (lang == TextToSpeech.LANG_MISSING_DATA || lang == TextToSpeech.LANG_NOT_SUPPORTED) {
-            // No Arabic voice installed: a sound still has to come out.
-            fallbackSound()
-            return
-        }
-        engine.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-            override fun onStart(utteranceId: String?) {
-                spoke.set(true)
-            }
-
-            override fun onDone(utteranceId: String?) {
-                handler.postDelayed({ finish() }, 800)
-            }
-
-            @Deprecated("Deprecated in Java")
-            override fun onError(utteranceId: String?) {
-                fallbackSound()
-            }
-
-            override fun onError(utteranceId: String?, errorCode: Int) {
-                fallbackSound()
-            }
-        })
-        if (engine.speak(words, TextToSpeech.QUEUE_FLUSH, null, "noor_reminder") != TextToSpeech.SUCCESS) {
-            fallbackSound()
-        }
-    }
-
-    /** The phone's own alarm sound, or a tone if even that is missing. */
-    private fun fallbackSound() {
-        if (stopping) return
-        val played = try {
-            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
-            val r = RingtoneManager.getRingtone(applicationContext, uri)
-            if (r == null) {
-                false
-            } else {
-                r.audioAttributes = AlarmAudio.attrs()
-                r.play()
-                ringtone = r
-                true
-            }
-        } catch (e: Exception) {
-            false
-        }
-        if (!played) {
-            try {
-                val t = ToneGenerator(AudioManager.STREAM_ALARM, 100)
-                t.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 4_000)
-                tone = t
-            } catch (e: Exception) {
-                // Nothing left to play; the notification is still on the screen.
-            }
-        }
-        handler.postDelayed({ finish() }, 8_000)
-    }
-
-    private fun finish() {
-        if (stopping) return
-        stopping = true
-        try {
-            player?.stop()
-            player?.release()
-        } catch (e: Exception) {
-            // Already stopped.
-        }
+    private fun clearPlayback() {
+        player?.release()
         player = null
-        try {
-            ringtone?.stop()
-        } catch (e: Exception) {
-            // Already stopped.
-        }
-        ringtone = null
-        try {
-            tone?.release()
-        } catch (e: Exception) {
-            // Already released.
-        }
-        tone = null
-        try {
-            tts?.stop()
-            tts?.shutdown()
-        } catch (e: Exception) {
-            // Already shut down.
-        }
-        tts = null
-        AlarmAudio.end(this)
+        activeFollowUp = null
+        activeAction = null
+        if (ownsAudio) AlarmAudio.end(this)
+        ownsAudio = false
+    }
+
+    @Suppress("DEPRECATION")
+    private fun finish(startId: Int? = null) {
+        clearPlayback()
         stopForeground(true)
-        stopSelf()
+        if (startId == null) stopSelf() else stopSelf(startId)
     }
 
     override fun onDestroy() {
-        try {
-            player?.release()
-        } catch (e: Exception) {
-            // Already released.
-        }
-        player = null
-        AlarmAudio.end(this)
+        if (running === this) running = null
+        clearPlayback()
         super.onDestroy()
     }
 
@@ -252,5 +140,17 @@ class AdhanService : Service() {
             .setContentIntent(Adhan.openApp(this))
             .addAction(0, "إيقاف الأذان", stop)
             .build()
+    }
+
+    companion object {
+        private var running: AdhanService? = null
+
+        fun isPlaying(): Boolean = running?.activeAction != null
+
+        /** Tracker and the service both run on the main thread of the app process. */
+        fun prayerLogged(day: String, prayer: String) {
+            val service = running ?: return
+            if (service.activeFollowUp == (day to prayer)) service.finish()
+        }
     }
 }

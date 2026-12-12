@@ -22,6 +22,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import kotlin.math.roundToInt
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -46,6 +49,8 @@ fun AdhanSettings() {
     val voice = remember(version) { Adhan.voice(ctx) }
     val fajrVoice = remember(version) { Adhan.fajrVoice(ctx) }
     val remind = remember(version) { Adhan.reminder(ctx) }
+    val followUp = remember(version) { Adhan.followUp(ctx) }
+    var volume by remember { mutableIntStateOf(Adhan.volume(ctx)) }
     val exact = remember(version) { Adhan.canScheduleExact(ctx) }
     val dnd = remember(version) { AlarmAudio.dndAllowed(ctx) }
 
@@ -82,6 +87,25 @@ fun AdhanSettings() {
                 "بيشتغل في وقته حتى لو الموبايل على الصامت أو صوت الوسائط على صفر",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 fontSize = 12.sp
+            )
+            Spacer(Modifier.height(14.dp))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("مستوى صوت الأذان", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text("${arabicNum(volume)}٪", color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
+            Slider(
+                value = volume.toFloat(),
+                onValueChange = { value ->
+                    volume = value.roundToInt()
+                    Adhan.setVolume(ctx, volume)
+                },
+                valueRange = 0f..100f,
+                modifier = Modifier.fillMaxWidth().semantics { contentDescription = "مستوى صوت الأذان" }
+            )
+            Text(
+                "بيتحكم في صوت الأذان وتذكير الصلاة في نور بس. ٠٪ يكتم الصوت ويخلّي الإشعار يبان.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
             )
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -142,6 +166,16 @@ fun AdhanSettings() {
                 fontSize = 11.sp
             )
             Spacer(Modifier.height(10.dp))
+            AdhanSwitch("تذكير بالصلاة لو ما اتسجلتش", followUp) {
+                Adhan.setFollowUp(ctx, it)
+                version++
+            }
+            Text(
+                "بعد الأذان بـ١٠ و٢٠ و٣٠ دقيقة، وبيقف أول ما تسجّل الصلاة.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontSize = 11.sp
+            )
+            Spacer(Modifier.height(10.dp))
             AdhanRow(
                 "الأذان مع عدم الإزعاج",
                 if (dnd) "مسموح" else "اضغط للسماح"
@@ -159,7 +193,7 @@ fun AdhanSettings() {
                 Spacer(Modifier.height(6.dp))
                 AdhanRow("الأذان في وقته بالظبط", "اضغط للسماح") { Adhan.requestExact(ctx) }
                 Text(
-                    "من غير السماح ده، الأذان ممكن يتأخر دقيقة أو دقيقتين.",
+                    "اسمح بالمنبّهات الدقيقة عشان الأذان والتذكير يوصلوا في وقتهم.",
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     fontSize = 11.sp
                 )
@@ -312,7 +346,7 @@ private fun VoiceDialog(
         },
         confirmButton = {
             TextButton(onClick = {
-                Adhan.stopPreview()
+                Adhan.stopPreview(ctx)
                 onDismiss()
             }) { Text("تم") }
         }

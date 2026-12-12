@@ -9,6 +9,7 @@ import android.os.Build
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Test
+import org.junit.Assert.*
 import org.junit.runner.RunWith
 import java.io.File
 
@@ -34,6 +35,34 @@ class AdhanShotTest {
         out.append("dnd allowed: ").append(AlarmAudio.dndAllowed(ctx)).append('\n')
         out.append("exact alarms: ").append(Adhan.canScheduleExact(ctx)).append('\n')
         out.append("alarm max: ").append(am.getStreamMaxVolume(AudioManager.STREAM_ALARM)).append('\n')
+
+        val gain = 35
+        Adhan.setVolume(ctx, gain)
+        assertEquals(gain, Adhan.volume(ctx))
+        Adhan.setFollowUp(ctx, true)
+        val testDay = "2099-12-29"
+        val due = System.currentTimeMillis()
+        for ((prayer, _) in Tracker.PRAYERS) {
+            val cues = Adhan.followUpCues(prayer, testDay, due)
+            assertEquals(listOf(600000L, 1200000L, 1800000L), cues.map { it.at - due })
+            for ((follow, prefix) in listOf(false to "warn", true to "remind")) {
+                val raw = requireNotNull(Adhan.clip(prayer, follow))
+                assertEquals("${prefix}_$prayer", ctx.resources.getResourceEntryName(raw))
+                val player = requireNotNull(MediaPlayer.create(ctx, raw))
+                try { assertTrue(player.duration in 1000..8000) } finally { player.release() }
+            }
+            out.append("$prayer: two correct clips decoded, +10/+20/+30 planned\n")
+        }
+        val cues = Adhan.followUpCues("dhuhr", testDay, due)
+        assertFalse(Adhan.claim(ctx, cues[0], cues[0].at - 1))
+        assertFalse(Adhan.claim(ctx, cues[0], cues[0].at + 600_000))
+        assertTrue(Adhan.claim(ctx, cues[0], cues[0].at))
+        assertFalse(Adhan.claim(ctx, cues[0], cues[0].at))
+        Tracker.log(ctx, testDay, "dhuhr", Tracker.PRAYED)
+        assertFalse(Adhan.claim(ctx, cues[1], cues[1].at))
+        assertFalse(Adhan.claim(ctx, cues[2], cues[2].at))
+        Tracker.log(ctx, testDay, "dhuhr", 0)
+        out.append("early, stale, duplicate and logged reminders skipped\n")
 
         // ---- every bundled recording has to decode and play out of the APK ----
         Adhan.bundled.forEachIndexed { i, v ->
@@ -63,7 +92,9 @@ class AdhanShotTest {
 
         // ---- the ten-minute warning ----
         start(ctx, Adhan.ACTION_REMINDER, "dhuhr")
-        out.append("reminder notification: ").append(waitFor(nm, "اقتربت", 10_000)).append('\n')
+        val warning = waitFor(nm, "اقتربت", 10_000)
+        assertTrue(warning.contains("الظهر"))
+        out.append("reminder notification: ").append(warning).append('\n')
         waitUntilGone(nm, "اقتربت", 20_000)
 
         // ---- the adhan, with the alarm stream at zero ----
@@ -72,9 +103,11 @@ class AdhanShotTest {
         start(ctx, Adhan.ACTION_ADHAN, "maghrib")
         Thread.sleep(2_500)
         out.append("adhan notification: ").append(active(nm).joinToString("; ")).append('\n')
+        assertEquals(am.getStreamMaxVolume(AudioManager.STREAM_ALARM), am.getStreamVolume(AudioManager.STREAM_ALARM))
         out.append("alarm during the adhan: ").append(am.getStreamVolume(AudioManager.STREAM_ALARM)).append('\n')
         ctx.startService(Intent(ctx, AdhanService::class.java).setAction(Adhan.ACTION_STOP))
         Thread.sleep(2_000)
+        assertEquals(0, am.getStreamVolume(AudioManager.STREAM_ALARM))
         out.append("alarm after the adhan: ").append(am.getStreamVolume(AudioManager.STREAM_ALARM)).append('\n')
         out.append("notifications after stop: ").append(active(nm).joinToString("; ")).append('\n')
 
