@@ -114,38 +114,56 @@ object Tracker {
         }
         return sum
     }
+
+    /** The stored key for a day number since 1970-01-01, so the report can walk any week. */
+    fun dayKey(epoch: Long): String {
+        val (y, m, d) = HijriCal.civil(epoch)
+        return String.format(Locale.US, "%04d-%02d-%02d", y, m, d)
+    }
+
+    private fun parseDay(day: String): Long? {
+        val parts = day.split("-")
+        if (parts.size != 3) return null
+        val y = parts[0].toIntOrNull() ?: return null
+        val m = parts[1].toIntOrNull() ?: return null
+        val d = parts[2].toIntOrNull() ?: return null
+        return HijriCal.epoch(y, m, d)
+    }
+
+    /** Every day where all five prayers were logged, oldest first. */
+    private fun completeDays(ctx: Context): List<Long> {
+        val counts = HashMap<String, Int>()
+        for ((k, v) in sp(ctx).all) {
+            if (!k.startsWith("d_") || k.length < 12 || v !is Int || v == 0) continue
+            val day = k.substring(2, 12)
+            counts[day] = (counts[day] ?: 0) + 1
+        }
+        return counts.entries
+            .filter { it.value >= 5 }
+            .mapNotNull { parseDay(it.key) }
+            .sorted()
+    }
+
+    /** The longest run of days where all five prayers were logged. */
+    fun bestStreak(ctx: Context): Int {
+        var best = 0
+        var run = 0
+        var prev = Long.MIN_VALUE
+        for (e in completeDays(ctx)) {
+            run = if (prev != Long.MIN_VALUE && e == prev + 1) run + 1 else 1
+            if (run > best) best = run
+            prev = e
+        }
+        return best
+    }
 }
 
+/** The Hijri date as the app shows it everywhere, read from the Umm al-Qura calendar in [HijriCal]. */
 object Hijri {
-    private val months = listOf(
-        "محرم", "صفر", "ربيع الأول", "ربيع الآخر", "جمادى الأولى", "جمادى الآخرة",
-        "رجب", "شعبان", "رمضان", "شوال", "ذو القعدة", "ذو الحجة"
-    )
+    fun today(): String = HijriCal.text(HijriCal.today())
 
-    fun today(): String {
-        val c = Calendar.getInstance()
-        return fromGregorian(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))
-    }
-
-    fun fromGregorian(year: Int, month: Int, day: Int): String {
-        var y = year
-        var m = month
-        if (m < 3) { y -= 1; m += 12 }
-        val a = y / 100
-        val b = 2 - a + a / 4
-        var jd = (365.25 * (y + 4716)).toInt() + (30.6001 * (m + 1)).toInt() + day + b - 1524
-        jd += 13
-        var l = jd - 1948440 + 10632
-        val n = (l - 1) / 10631
-        l = l - 10631 * n + 354
-        val j = ((10985 - l) / 5316) * ((50 * l) / 17719) + (l / 5670) * ((43 * l) / 15238)
-        l = l - ((30 - j) / 15) * ((17719 * j) / 50) - (j / 16) * ((15238 * j) / 43) + 29
-        val hm = (24 * l) / 709
-        val hd = l - (709 * hm) / 24
-        val hy = 30 * n + j - 30
-        val monthName = months.getOrElse((hm - 1).coerceIn(0, 11)) { "" }
-        return "$hd $monthName $hy هـ"
-    }
+    fun fromGregorian(year: Int, month: Int, day: Int): String =
+        HijriCal.text(HijriCal.fromEpoch(HijriCal.epoch(year, month, day)))
 }
 
 object ArabicDate {

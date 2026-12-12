@@ -20,6 +20,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
@@ -147,54 +148,57 @@ fun NoorApp() {
             val ok = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
             if (!ok) permLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         }
-        BackHandler(enabled = tab != 0) { tab = 0 }
+        // التقويم والتقارير open over the whole app, from صفحة المزيد or from the header itself.
+        var overlay by remember { mutableStateOf<Overlay?>(null) }
+        BackHandler(enabled = tab != 0 || overlay != null) {
+            if (overlay != null) overlay = null else tab = 0
+        }
 
-        Scaffold(
-            containerColor = MaterialTheme.colorScheme.background,
-            bottomBar = {
-                if (!(tab == 1 && mushafOnly) && !(tab == 4 && libraryOnly)) {
-                Surface(color = MaterialTheme.colorScheme.surface, shadowElevation = 14.dp) {
-                    NavigationBar(containerColor = MaterialTheme.colorScheme.surface, tonalElevation = 0.dp) {
-                        val items = listOf(
-                            Triple("اليوم", Icons.Rounded.Home, 0),
-                            Triple("المصحف", Icons.Rounded.MenuBook, 1),
-                            Triple("القبلة", Icons.Rounded.Explore, 2),
-                            Triple("الأذكار", Icons.Rounded.AutoStories, 3),
-                            Triple("المكتبة", Icons.Rounded.LocalLibrary, 4),
-                            Triple("المزيد", Icons.Rounded.GridView, 5)
+        Scaffold(containerColor = MaterialTheme.colorScheme.background) { pad ->
+            Box(Modifier.padding(pad).fillMaxSize()) {
+                // The bar floats over the page, so every page keeps this much room under it.
+                val barShown = !(tab == 1 && mushafOnly) && !(tab == 4 && libraryOnly)
+                Box(Modifier.fillMaxSize().padding(bottom = if (barShown) NavBarRoom else 0.dp)) {
+                    when (tab) {
+                        0 -> HomeScreen(
+                            coords,
+                            onOpenMushaf = { tab = 1 },
+                            onOpenCalendar = { overlay = Overlay.CalendarPage },
+                            onOpenReports = { overlay = Overlay.ReportsPage }
                         )
-                        items.forEach { (label, icon, idx) ->
-                            NavigationBarItem(
-                                selected = tab == idx,
-                                onClick = { tab = idx },
-                                icon = { Icon(icon, contentDescription = label) },
-                                label = { Text(label, fontSize = 11.sp, fontWeight = FontWeight.SemiBold) },
-                                colors = NavigationBarItemDefaults.colors(
-                                    selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    selectedTextColor = MaterialTheme.colorScheme.onSurface,
-                                    unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                                )
-                            )
-                        }
+                        1 -> MushafScreen(onImmersiveChange = { mushafOnly = it })
+                        2 -> QiblaScreen(coords)
+                        3 -> AdhkarScreen()
+                        4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
+                        else -> MoreScreen(
+                            dark,
+                            onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
+                            onOpenLibrary = { tab = 4 },
+                            onOpenCalendar = { overlay = Overlay.CalendarPage },
+                            onOpenReports = { overlay = Overlay.ReportsPage }
+                        )
                     }
                 }
+                if (barShown) {
+                    Box(
+                        Modifier.align(Alignment.BottomCenter)
+                            .padding(horizontal = 14.dp)
+                            .padding(bottom = 10.dp)
+                    ) {
+                        FloatingNavBar(tab) { tab = it }
+                    }
                 }
-            }
-        ) { pad ->
-            Box(Modifier.padding(pad).fillMaxSize()) {
-                when (tab) {
-                    0 -> HomeScreen(coords, onOpenMushaf = { tab = 1 })
-                    1 -> MushafScreen(onImmersiveChange = { mushafOnly = it })
-                    2 -> QiblaScreen(coords)
-                    3 -> AdhkarScreen()
-                    4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
-                    else -> MoreScreen(
-                        dark,
-                        onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
-                        onOpenLibrary = { tab = 4 }
-                    )
+                val page = overlay
+                if (page != null) {
+                    Surface(
+                        modifier = Modifier.fillMaxSize(),
+                        color = MaterialTheme.colorScheme.background
+                    ) {
+                        when (page) {
+                            Overlay.CalendarPage -> HijriCalendarScreen(onBack = { overlay = null })
+                            Overlay.ReportsPage -> ReportsScreen(onBack = { overlay = null })
+                        }
+                    }
                 }
             }
         }
@@ -280,7 +284,12 @@ private fun HeaderStat(value: String, label: String, modifier: Modifier = Modifi
 }
 
 @Composable
-fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
+fun HomeScreen(
+    coords: Pair<Double, Double>,
+    onOpenMushaf: () -> Unit,
+    onOpenCalendar: () -> Unit = {},
+    onOpenReports: () -> Unit = {}
+) {
     val ctx = LocalContext.current
     val cal = remember { Calendar.getInstance() }
     val cityIdx = Prefs.city(ctx)
@@ -331,7 +340,20 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                                     )
                                 }
                                 Spacer(Modifier.height(2.dp))
-                                Text(Hijri.today(), color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp)
+                                // The Hijri date opens the calendar.
+                                Row(
+                                    modifier = Modifier
+                                        .clip(RoundedCornerShape(50))
+                                        .clickable { onOpenCalendar() },
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Text(Hijri.today(), color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp)
+                                    Spacer(Modifier.width(4.dp))
+                                    Icon(
+                                        Icons.Rounded.CalendarMonth, contentDescription = "التقويم",
+                                        tint = Color.White.copy(alpha = 0.6f), modifier = Modifier.size(13.dp)
+                                    )
+                                }
                                 Spacer(Modifier.height(2.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Rounded.Place, null, tint = Color.White.copy(alpha = 0.75f), modifier = Modifier.size(13.dp))
@@ -342,7 +364,7 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                             // The two header stats read as one pair: same width, same height, one even gap.
                             // No icon: the pair stays compact and each card centres its value over its label.
                             Row(
-                                Modifier.height(IntrinsicSize.Min),
+                                Modifier.height(IntrinsicSize.Min).clickable { onOpenReports() },
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 HeaderStat(
@@ -559,7 +581,13 @@ fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: Str
 }
 
 @Composable
-fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onOpenLibrary: () -> Unit = {}) {
+fun MoreScreen(
+    dark: Boolean,
+    onToggleDark: (Boolean) -> Unit,
+    onOpenLibrary: () -> Unit = {},
+    onOpenCalendar: () -> Unit = {},
+    onOpenReports: () -> Unit = {}
+) {
     val ctx = LocalContext.current
     var pickCity by remember { mutableStateOf(false) }
     var pickMethod by remember { mutableStateOf(false) }
@@ -577,7 +605,7 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onOpenLibrary: ()
     }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
         item {
-            Text("التقارير", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+            Text("إحصائياتك", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
             Spacer(Modifier.height(12.dp))
         }
         item {
@@ -593,6 +621,25 @@ fun MoreScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onOpenLibrary: ()
             Spacer(Modifier.height(16.dp))
             WeekStrip(ctx)
             Spacer(Modifier.height(18.dp))
+        }
+        item {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                QuickEntry(
+                    title = "التقويم الهجري",
+                    subtitle = "الشهور والمناسبات",
+                    icon = Icons.Rounded.CalendarMonth,
+                    onClick = onOpenCalendar,
+                    modifier = Modifier.weight(1f)
+                )
+                QuickEntry(
+                    title = "التقارير",
+                    subtitle = "أداؤك بالأرقام",
+                    icon = Icons.Rounded.Insights,
+                    onClick = onOpenReports,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+            Spacer(Modifier.height(10.dp))
         }
         item {
             LibraryEntry(onOpen = onOpenLibrary)
@@ -2135,6 +2182,106 @@ fun QiblaScreen(coords: Pair<Double, Double>) {
                 fontSize = 14.sp,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)
+            )
+        }
+    }
+}
+
+/** The pages that open over the app from صفحة المزيد or the header. */
+private enum class Overlay { CalendarPage, ReportsPage }
+
+/** How much of a page the floating bar takes: the pill, its shadow and the gap under it. */
+private val NavBarRoom = 84.dp
+
+private data class NavItem(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector)
+
+private val NavItems = listOf(
+    NavItem("اليوم", Icons.Rounded.Home),
+    NavItem("المصحف", Icons.Rounded.MenuBook),
+    NavItem("القبلة", Icons.Rounded.Explore),
+    NavItem("الأذكار", Icons.Rounded.AutoStories),
+    NavItem("المكتبة", Icons.Rounded.LocalLibrary),
+    NavItem("المزيد", Icons.Rounded.GridView)
+)
+
+/**
+ * The bar under every page: a rounded pill floating above the content, the six items spread
+ * evenly across it, the active one filled in his green with its icon and label lit. The page
+ * keeps [NavBarRoom] free underneath, so the bar never sits on top of anything.
+ */
+@Composable
+private fun FloatingNavBar(tab: Int, onSelect: (Int) -> Unit) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(32.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 18.dp,
+        tonalElevation = 0.dp
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = 6.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NavItems.forEachIndexed { idx, item ->
+                val selected = tab == idx
+                val fill by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.primaryContainer else Color.Transparent,
+                    label = "navFill"
+                )
+                val ink by animateColorAsState(
+                    targetValue = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    label = "navInk"
+                )
+                Column(
+                    Modifier
+                        .weight(1f)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(fill)
+                        .clickable { onSelect(idx) }
+                        .padding(vertical = 7.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Icon(item.icon, contentDescription = item.label, tint = ink, modifier = Modifier.size(21.dp))
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        item.label, color = ink, fontSize = 9.5.sp,
+                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+                        maxLines = 1, softWrap = false
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** A half-width card on صفحة المزيد for the pages that open from behind it. */
+@Composable
+private fun QuickEntry(
+    title: String,
+    subtitle: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surface,
+        modifier = modifier.clickable { onClick() }
+    ) {
+        Column(Modifier.padding(14.dp)) {
+            Box(
+                Modifier.size(36.dp).clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(19.dp))
+            }
+            Spacer(Modifier.height(10.dp))
+            Text(title, color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.5.sp,
+                lineHeight = 14.sp, maxLines = 2
             )
         }
     }
