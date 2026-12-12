@@ -61,6 +61,11 @@ jobs:
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
             adb shell am instrument -w -e class com.soliman.noor.WidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "widget render test failed"
             for n in widget_day widget_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night; do adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true; done
+            # Starts the adhan and the ten-minute warning the way the alarms do, and writes down
+            # whether the notification went out and whether the alarm stream was raised and put back.
+            adb shell am instrument -w -e class com.soliman.noor.AdhanShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "adhan check failed"
+            adb exec-out run-as com.soliman.noor cat files/adhan/check.txt > shots/adhan-check.txt || true
+            cat shots/adhan-check.txt || true
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true
             adb shell pm list packages >> shots/tts.txt || true
