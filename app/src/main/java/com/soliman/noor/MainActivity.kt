@@ -238,6 +238,34 @@ fun WeekStrip(ctx: Context) {
     }
 }
 
+/** One width for both stat cards in the اليوم header, so the pair is symmetrical. */
+private val HeaderStatWidth = 64.dp
+
+/** A single header stat. [icon] may be null: the slot is still reserved so two of these stack
+ *  identically and their value and label lines sit at the same height. */
+@Composable
+private fun HeaderStat(value: String, label: String, icon: String?, modifier: Modifier = Modifier) {
+    Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f), modifier = modifier) {
+        Column(
+            Modifier.fillMaxSize().padding(horizontal = 6.dp, vertical = 6.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            Box(Modifier.height(16.dp), contentAlignment = Alignment.Center) {
+                if (icon != null) Text(icon, fontSize = 13.sp, maxLines = 1, softWrap = false)
+            }
+            Text(
+                value, color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold,
+                maxLines = 1, softWrap = false
+            )
+            Text(
+                label, color = Color.White.copy(alpha = 0.7f), fontSize = 9.sp,
+                maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
+            )
+        }
+    }
+}
+
 @Composable
 fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
     val ctx = LocalContext.current
@@ -284,20 +312,23 @@ fun HomeScreen(coords: Pair<Double, Double>, onOpenMushaf: () -> Unit) {
                                     Text(cityName, color = Color.White.copy(alpha = 0.75f), fontSize = 12.sp)
                                 }
                             }
-                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f)) {
-                                    Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text("🔥", fontSize = 14.sp)
-                                        Text(arabicNum(streak), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                        Text("أيام متتالية", color = Color.White.copy(alpha = 0.7f), fontSize = 9.sp)
-                                    }
-                                }
-                                Surface(shape = RoundedCornerShape(18.dp), color = Color.White.copy(alpha = 0.15f)) {
-                                    Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(arabicNum(points), color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                                        Text("نقطة", color = Color.White.copy(alpha = 0.7f), fontSize = 9.sp)
-                                    }
-                                }
+                            // The two header stats read as one pair: same width, same height, one even gap.
+                            // Both reserve the same icon line, so the values and labels line up across them.
+                            Row(
+                                Modifier.height(IntrinsicSize.Min),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                HeaderStat(
+                                    value = arabicNum(streak),
+                                    label = "أيام متتالية",
+                                    icon = "🔥",
+                                    modifier = Modifier.width(HeaderStatWidth).fillMaxHeight()
+                                )
+                                HeaderStat(
+                                    value = arabicNum(points),
+                                    label = "نقطة",
+                                    modifier = Modifier.width(HeaderStatWidth).fillMaxHeight()
+                                )
                             }
                         }
                         Spacer(Modifier.height(18.dp))

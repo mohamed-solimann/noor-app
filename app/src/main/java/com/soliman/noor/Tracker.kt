@@ -8,13 +8,20 @@ data class PrayerLog(val state: Int, val points: Int)
 
 object Tracker {
     val PRAYERS = listOf("fajr" to "الفجر", "dhuhr" to "الظهر", "asr" to "العصر", "maghrib" to "المغرب", "isha" to "العشاء")
+    /** "تم الصلاة": prayed, but not recorded as in time. Its own stored code, so old logs keep
+     *  their meaning: codes 1..3 are untouched and this one is new. */
+    const val PRAYED = 4
+
+    // Stored code to label, in the order the dialog lists them. Codes are never renumbered:
+    // 1..3 already sit in his saved logs from earlier versions.
     val STATES = listOf(
         0 to "لم تُسجل",
+        PRAYED to "تم الصلاة",
         1 to "في الوقت",
         2 to "جماعة",
         3 to "في المسجد"
     )
-    fun pointsFor(state: Int): Int = when (state) { 1 -> 10; 2 -> 20; 3 -> 27; else -> 0 }
+    fun pointsFor(state: Int): Int = when (state) { PRAYED -> 5; 1 -> 10; 2 -> 20; 3 -> 27; else -> 0 }
 
     private fun sp(ctx: Context) = ctx.getSharedPreferences("noor_tracker", Context.MODE_PRIVATE)
 
@@ -34,6 +41,7 @@ object Tracker {
     fun dayPoints(ctx: Context, day: String): Int =
         PRAYERS.sumOf { pointsFor(get(ctx, day, it.first)) }
 
+    /** Prayers logged for the day, whatever the tier, so "تم الصلاة" counts like the others. */
     fun dayDone(ctx: Context, day: String): Int =
         PRAYERS.count { get(ctx, day, it.first) > 0 }
 
