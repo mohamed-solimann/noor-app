@@ -76,6 +76,9 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -91,6 +94,9 @@ class MainActivity : ComponentActivity() {
 }
 
 val QuranFont = FontFamily(Font(R.font.amiri_quran))
+
+/** A mushaf page only counts as read after this long in front of him, without interruption. */
+private const val PAGE_READ_MILLIS = 60_000L
 
 fun arabicNum(n: Int): String {
     val d = "٠١٢٣٤٥٦٧٨٩"
@@ -1018,12 +1024,30 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
         if (inReader) Progress.savePage(ctx, pagerState.currentPage + 1)
     }
 
-    // ...but a page only counts toward the daily wird once it has actually been on screen
-    // for a few seconds. Opening the reader or jumping to a surah no longer counts.
-    LaunchedEffect(pagerState.currentPage, inReader) {
-        if (!inReader) return@LaunchedEffect
+    // ...but a page only counts toward the daily wird and the all-time progress once it has
+    // stayed in front of him for one continuous minute. Turning the page, leaving the reader,
+    // or leaving the app (screen off, another app, a call) cancels the clock, and it starts
+    // again from zero the next time that page is in front of him. A glance or a jump to a
+    // surah never counts a page.
+    val lifecycleOwner = LocalLifecycleOwner.current
+    var appInFront by remember {
+        mutableStateOf(lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED))
+    }
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> appInFront = true
+                Lifecycle.Event.ON_PAUSE -> appInFront = false
+                else -> {}
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+    LaunchedEffect(pagerState.currentPage, inReader, appInFront) {
+        if (!inReader || !appInFront) return@LaunchedEffect
         val page = pagerState.currentPage + 1
-        delay(4000)
+        delay(PAGE_READ_MILLIS)
         Progress.addPageRead(ctx, page)
         todayPages = Progress.todayPages(ctx)
     }
