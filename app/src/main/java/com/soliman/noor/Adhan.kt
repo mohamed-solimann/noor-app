@@ -440,7 +440,7 @@ object AlarmAudio {
         if (!dndAllowed(ctx)) return
         val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
         try {
-            val f = nm.interruptionFilter
+            val f = nm.currentInterruptionFilter
             if (f == NotificationManager.INTERRUPTION_FILTER_NONE ||
                 f == NotificationManager.INTERRUPTION_FILTER_PRIORITY
             ) {
