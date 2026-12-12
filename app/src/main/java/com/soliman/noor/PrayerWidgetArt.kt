@@ -74,27 +74,33 @@ internal object PrayerWidgetArt {
         c.restore(); box(bg,radius,0,edge)
         val left = w*.036f; val right=w-left; val topHero=h*(if (compact) .30f else .27f)
         val bottomHero = h*(if (compact) .965f else .60f)
-        words(f.dayName,left,h*.103f,23f*sp,ink,true,Paint.Align.LEFT)
         val dates=f.dates.split(" · ",limit=2)
-        words(dates[0],left,h*.154f,10.4f*sp,dim,false,Paint.Align.LEFT)
-        if (dates.size>1) words(dates[1],left,h*.197f,10.4f*sp,dim,false,Paint.Align.LEFT)
-        val cityWidth=(f.city.length*5.9f+15)*sp
-        val chip=RectF(left,h*.212f,left+cityWidth,h*(if(compact).277f else .259f))
+        if (compact) {
+            words(f.dayName,left,h*.145f,22f*sp,ink,true,Paint.Align.LEFT,w*.45f)
+            words(dates[0],right,h*.111f,9.7f*sp,dim,max=w*.48f)
+            if (dates.size>1) words(dates[1],right,h*.208f,9.7f*sp,dim,max=w*.48f)
+        } else {
+            words(f.dayName,left,h*.103f,23f*sp,ink,true,Paint.Align.LEFT)
+            words(dates[0],left,h*.155f,10.4f*sp,dim,false,Paint.Align.LEFT)
+            if (dates.size>1) words(dates[1],left,h*.197f,10.4f*sp,dim,false,Paint.Align.LEFT)
+        }
+        val cityWidth=((f.city.length*5.9f+15)*sp).coerceAtMost(w*.46f)
+        val chip=RectF(left,h*(if(compact).175f else .211f),left+cityWidth,h*(if(compact).269f else .259f))
         box(chip,8f*sp,0x244FE0AE)
-        words(f.city,chip.centerX(),chip.centerY()+3.5f*sp,9.5f*sp,mint,true,Paint.Align.CENTER,cityWidth-3f)
+        words(f.city,chip.centerX(),chip.centerY()+2.4f*sp,8.5f*sp,mint,true,Paint.Align.CENTER,cityWidth-3f)
         val hero=RectF(left,topHero,right,bottomHero)
         box(hero,11f*sp,0x345D7480,edge)
         val dx=w*.058f; val hw=hero.height()
         words("الصلاة القادمة",dx,topHero+.20f*hw,9.2f*sp,dim,false,Paint.Align.LEFT,w*.37f)
         words("صلاة ${f.nextName}",dx,topHero+.35f*hw,15f*sp,ink,true,Paint.Align.LEFT,w*.36f)
         words(f.nextTime,dx,topHero+.49f*hw,10.1f*sp,dim,false,Paint.Align.LEFT,w*.34f)
-        words("متبقي على صلاة ${f.nextName}",w-dx,topHero+.46f*hw,8.5f*sp,dim,max=w*.46f)
+        words("متبقي على صلاة ${f.nextName}",w-dx,topHero+.49f*hw,8.5f*sp,dim,max=w*.46f)
         val trackY=topHero+.57f*hw
         val track=RectF(dx,trackY,w-dx,trackY+maxOf(2f,3.3f*sp))
         box(track,3f*sp,0x386D8890)
         val fraction=if(f.span<=0)0f else (f.elapsed.toFloat()/f.span).coerceIn(0f,1f)
         val mark=track.left+fraction*track.width()
-        if(fraction>0){ p.shader=LinearGradient(track.left,0f,track.right,0f,mint,gold,Shader.TileMode.CLAMP)
+        if(fraction>0){ p.shader=LinearGradient(track.left,0f,mark,0f,mint,gold,Shader.TileMode.CLAMP)
             c.drawRoundRect(track.left,track.top,mark,track.bottom,3f*sp,3f*sp,p);p.shader=null }
         box(RectF(mark-.65f,track.top-2f*sp,mark+.65f,track.bottom+2f*sp),sp,ink)
         words(f.percent,w-dx,topHero+.74f*hw,11f*sp,gold,true)
@@ -136,6 +142,6 @@ internal object PrayerWidgetArt {
                 box(RectF(x,footer.centerY()-1.4f*sp,x+13f*sx,footer.centerY()+1.4f*sp),3f*sp,if(i<f.done)mint else 0x536D8790)
             }
         }
-        return Art(bmp,min(w*.11f,hw*.27f))
+        return Art(bmp,min(w*.099f,hw*.245f))
     }
 }

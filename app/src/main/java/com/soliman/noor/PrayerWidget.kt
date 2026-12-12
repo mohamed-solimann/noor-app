@@ -248,7 +248,7 @@ object PrayerWidget {
         rv.setChronometer(R.id.widget_countdown, SystemClock.elapsedRealtime() + f.leftMs, null, true)
         rv.setTextViewTextSize(R.id.widget_countdown, TypedValue.COMPLEX_UNIT_DIP, art.clockSizeDp)
         val d = ctx.resources.displayMetrics.density
-        rv.setViewPadding(R.id.widget_countdown, 0, (height * .035f * d).toInt(), (width * .057f * d).toInt(), 0)
+        rv.setViewPadding(R.id.widget_countdown, 0, (height * .008f * d).toInt(), (width * .057f * d).toInt(), 0)
         if (Build.VERSION.SDK_INT >= 31) {
             val heroH = if (compact) .70f else .34f
             rv.setViewLayoutHeight(R.id.widget_actions, height * heroH * .32f, TypedValue.COMPLEX_UNIT_DIP)
