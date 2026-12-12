@@ -78,6 +78,15 @@ val LibraryBooks = listOf(
         pages = 32,
         asset = "books/nawawi.pdf",
         bytes = 612_529L
+    ),
+    Book(
+        id = "riyad",
+        title = "رياض الصالحين",
+        subtitle = "من كلام سيد المرسلين",
+        author = "الإمام يحيى بن شرف النووي",
+        pages = 679,
+        asset = "books/riyad.pdf",
+        bytes = 13_918_111L
     )
 )
 
@@ -392,7 +401,7 @@ fun LibraryEntry(onOpen: () -> Unit) {
                     fontSize = 16.sp, fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "السيرة النبوية والأربعين النووية",
+                    "السيرة النبوية ورياض الصالحين والأربعين النووية",
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.72f), fontSize = 11.sp
                 )
             }
