@@ -14,9 +14,8 @@
                 <ImageView android:id="@+id/widget_chip_mosque" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             </LinearLayout>
         </FrameLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="27" android:orientation="horizontal">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="27" android:orientation="horizontal" android:layoutDirection="rtl">
             <ImageView android:id="@+id/widget_card_fajr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
-            <ImageView android:id="@+id/widget_card_sunrise" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             <ImageView android:id="@+id/widget_card_dhuhr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             <ImageView android:id="@+id/widget_card_asr" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             <ImageView android:id="@+id/widget_card_maghrib" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />

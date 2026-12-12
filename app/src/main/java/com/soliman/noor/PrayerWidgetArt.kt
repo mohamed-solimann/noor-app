@@ -7,7 +7,6 @@ import android.text.TextDirectionHeuristics
 import android.text.TextPaint
 import android.text.StaticLayout
 import android.text.Layout
-import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -15,8 +14,6 @@ import kotlin.math.roundToInt
 /** Draw Cairo glyphs in Noor, never in the launcher. The only launcher text is the live clock. */
 internal object PrayerWidgetArt {
     data class Art(val bitmap: Bitmap, val clockSizeDp: Float)
-    private val icons = intArrayOf(R.drawable.widget_ic_fajr, R.drawable.widget_ic_sunrise, R.drawable.widget_ic_dhuhr,
-        R.drawable.widget_ic_asr, R.drawable.widget_ic_maghrib, R.drawable.widget_ic_isha)
     private val ink = Color.rgb(245, 254, 252)
     private val dim = Color.rgb(176, 201, 204)
     private val mint = Color.rgb(110, 232, 178)
@@ -117,14 +114,12 @@ internal object PrayerWidgetArt {
         }
         if(!compact){
             f.cards.forEachIndexed { i,card ->
-                val cw=(right-left)/6f
-                val r=RectF(left+i*cw+1.7f*sx,h*.625f,left+(i+1)*cw-1.7f*sx,h*.86f)
+                val cw=(right-left)/5f
+                val r=RectF(right-(i+1)*cw+1.7f*sx,h*.625f,right-i*cw-1.7f*sx,h*.86f)
                 val active=card.isNext; val tick=card.marked && !active
                 box(r,9f*sp,if(active)0x5A245D60 else if(tick)0x47497376 else 0x355D7480,if(active) mint else edge)
                 val iy=r.top+r.height()*.30f; val ir=8f*sp
-                ContextCompat.getDrawable(ctx, icons[i])?.mutate()?.apply {
-                    setTint(if(active || tick)mint else dim); setBounds((r.centerX()-ir).roundToInt(),(iy-ir).roundToInt(),(r.centerX()+ir).roundToInt(),(iy+ir).roundToInt()); draw(c)
-                }
+                prayerIcon(c, r.centerX(), iy, ir, card.key, if(active || tick) mint else dim)
                 if (card.key.isNotEmpty()) {
                     val check=RectF(r.right-9f*sp,r.top+3f*sp,r.right-3f*sp,r.top+9f*sp)
                     box(check,2f*sp,if(tick)mint else 0,if(tick)mint else edge)
@@ -144,4 +139,34 @@ internal object PrayerWidgetArt {
         }
         return Art(bmp,min(w*.099f,hw*.245f))
     }
+    private fun prayerIcon(c: Canvas, x: Float, y: Float, r: Float, key: String, color: Int) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color
+            style = Paint.Style.STROKE
+            strokeWidth = 1.5f
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+        c.save(); c.translate(x, y); c.scale(r / 10f, r / 10f)
+        fun line(a: Float, b: Float, d: Float, e: Float) = c.drawLine(a,b,d,e,p)
+        fun moon() {
+            val crescent = Path().apply {
+                moveTo(2f,-8f); cubicTo(-6f,-10f,-11f,-2f,-8f,4f)
+                cubicTo(-5f,10f,3f,11f,7f,6f); cubicTo(0f,8f,-4f,0f,2f,-8f); close()
+            }
+            c.drawPath(crescent,p)
+        }
+        when (key) {
+            "fajr" -> { c.save(); c.translate(0f,-4f); c.scale(.56f,.56f); moon(); c.restore()
+                c.drawArc(-6f,0f,6f,12f,180f,180f,false,p); line(-9f,6f,9f,6f); line(-5f,9f,5f,9f) }
+            "dhuhr" -> { c.drawCircle(0f,0f,4.1f,p)
+                for(i in 0..7){c.save();c.rotate(i*45f);line(0f,-7f,0f,-9f);c.restore()} }
+            "asr" -> { c.drawCircle(0f,0f,8.8f,p); line(0f,-5f,0f,0f); line(0f,0f,4.8f,2.9f) }
+            "maghrib" -> { c.drawArc(-6f,-7f,6f,5f,180f,180f,false,p); line(-9f,-1f,9f,-1f)
+                line(0f,2f,0f,8f);line(-3f,5f,0f,8f);line(3f,5f,0f,8f) }
+            "isha" -> { moon(); line(6f,-7f,6f,-2f); line(3.5f,-4.5f,8.5f,-4.5f) }
+        }
+        c.restore()
+    }
+
 }

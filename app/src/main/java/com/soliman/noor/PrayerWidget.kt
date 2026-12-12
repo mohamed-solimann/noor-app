@@ -83,7 +83,7 @@ object PrayerWidget {
     /** The six cards, in the order PrayerCalc returns the times: the card, its icon, its name, its
      *  time, its tick box and the word under it. */
     private val CARD_IDS = listOf(
-        R.id.widget_card_fajr, R.id.widget_card_sunrise, R.id.widget_card_dhuhr,
+        R.id.widget_card_fajr, R.id.widget_card_dhuhr,
         R.id.widget_card_asr, R.id.widget_card_maghrib, R.id.widget_card_isha
     )
 
@@ -142,7 +142,7 @@ object PrayerWidget {
 
         // A card is read and written on the day its own time last came in, so a card tapped after
         // midnight still belongs to the prayer it is about.
-        val cards = times.map { p ->
+        val cards = times.filterNot { it.name == "الشروق" }.map { p ->
             val entry = Tracker.PRAYERS.firstOrNull { it.second == p.name }
             if (entry == null) {
                 Card("", p.name, clock(p.minutes()), 0, "", false)
