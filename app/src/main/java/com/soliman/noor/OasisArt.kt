@@ -118,11 +118,11 @@ internal fun oasisPalette(dark: Boolean): OasisPalette = if (dark) OasisPalette(
     skyTop = Color(0xFFE9F4EC),
     skyBottom = Color(0xFFFCF8EC),
     haze = Color(0x66FFFFFF),
-    duneFar = Color(0xFFD9E6D8),
-    duneNear = Color(0xFFE6EEDC),
-    sand = Color(0xFFEDE3C9),
-    sandDark = Color(0xFFDBCEAF),
-    sandLight = Color(0xFFF7F0DA),
+    duneFar = Color(0xFFD2E1D3),
+    duneNear = Color(0xFFE1EAD6),
+    sand = Color(0xFFEAE0C6),
+    sandDark = Color(0xFFD6C8A8),
+    sandLight = Color(0xFFF5EED8),
     grass = Color(0xFF8CC89A),
     grassDark = Color(0xFF6FAF80),
     stone = Color(0xFFCFC5AC),
@@ -210,10 +210,10 @@ internal fun DrawScope.drawOasis(
         drawPath(
             stream,
             p.water.copy(alpha = 0.55f * arc),
-            style = Stroke(width = (3.2f * arc).dp.toPx().coerceAtLeast(0.8f), cap = StrokeCap.Round)
+            style = Stroke(width = (4.4f * arc).dp.toPx().coerceAtLeast(1f), cap = StrokeCap.Round)
         )
-        for (k in 0 until 6) {
-            val u = ((pour * 1.6f) + k / 6f) % 1f
+        for (k in 0 until 9) {
+            val u = ((pour * 1.6f) + k / 9f) % 1f
             val pt = qbez(sx, sy, (sx + tx) * 0.5f, minOf(sy, ty) - h * 0.10f, tx, ty, u)
             drawCircle(p.waterLight.copy(alpha = 0.85f * arc), radius = w * 0.006f, center = pt)
         }
@@ -378,6 +378,22 @@ internal fun DrawScope.drawGround(p: OasisPalette, w: Float, h: Float, horizon: 
             size = Size(w * 0.014f, w * 0.008f)
         )
     }
+    // tufts of grass standing in the sand, so the ground is not a bare sheet
+    for (i in 0 until 6) {
+        val tx = w * (0.10f + ((i * 0.317f) % 0.80f))
+        val ty = top + h * (0.09f + ((i * 0.263f) % 0.54f))
+        val th = h * (0.010f + 0.004f * (i % 3))
+        val blade = if (green > 0.4f) p.grassDark else p.leafB
+        for (k in 0 until 3) {
+            val bx = tx + (k - 1) * w * 0.006f
+            val lean = (k - 1) * w * 0.009f
+            drawLine(
+                blade.copy(alpha = 0.42f),
+                Offset(bx, ty), Offset(bx + lean, ty - th),
+                strokeWidth = 1.2f.dp.toPx(), cap = StrokeCap.Round
+            )
+        }
+    }
 }
 
 /** Ten seconds of rain: two heavy clouds and the streaks falling out of them. */
@@ -486,13 +502,13 @@ internal fun DrawScope.drawWell(
     )
 
     // moss and two stones where the wall meets the sand
-    for (i in 0 until 5) {
-        val mx = cx + wellW * (-0.42f + 0.21f * i)
-        val my = baseY + rimH * (0.16f + 0.05f * (i % 2))
+    for (i in 0 until 3) {
+        val mx = cx + wellW * (-0.34f + 0.34f * i)
+        val my = baseY + rimH * (0.17f + 0.04f * (i % 2))
         drawOval(
-            p.moss.copy(alpha = 0.42f),
-            topLeft = Offset(mx - wellW * 0.05f, my - rimH * 0.05f),
-            size = Size(wellW * 0.11f, rimH * 0.10f)
+            p.moss.copy(alpha = 0.32f),
+            topLeft = Offset(mx - wellW * 0.055f, my - rimH * 0.045f),
+            size = Size(wellW * 0.11f, rimH * 0.09f)
         )
     }
     drawOval(p.stone.copy(alpha = 0.9f), topLeft = Offset(cx + wellW * 0.44f, baseY - rimH * 0.06f), size = Size(wellW * 0.12f, rimH * 0.14f))
@@ -597,8 +613,8 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
     val w = size.width
     val h = size.height
     val dir = if (flip) -1f else 1f
-    val trunkH = h * 0.132f * s
-    val topX = x + dir * w * 0.017f * s
+    val trunkH = h * 0.140f * s
+    val topX = x + dir * w * 0.018f * s
     val topY = baseY - trunkH
     val bw = (3.6f * s).dp.toPx().coerceAtLeast(1.4f)
 
@@ -627,30 +643,20 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
         )
     }
 
-    // the crown: fronds fanning out, each one arcing up and then drooping at its tip
-    val frond = h * 0.105f * s
-    for (k in 0 until 7) {
-        val a = (-PI * 0.94 + k * PI * 0.157).toFloat()
-        val ca = cos(a)
-        val sa = sin(a)
-        val ex = topX + ca * frond
-        val ey = topY + sa * frond * 0.5f + frond * 0.30f
-        val c1x = topX + ca * frond * 0.55f
-        val c1y = topY + sa * frond * 0.28f - frond * 0.24f
-        val c2x = topX + ca * frond * 0.50f - sa * frond * 0.20f
-        val c2y = topY + sa * frond * 0.26f - frond * 0.03f
+    // the crown: nine fronds fanning out and drooping at their tips, over five shorter darker
+    // ones, so the crown has depth instead of reading as a flat fan
+    val frond = h * 0.112f * s
+    for (k in 0 until 5) {
+        frondLeaf(topX, topY, (-PI * 0.78 + k * PI * 0.155).toFloat(), frond * 0.60f, frond * 0.12f, p.leafA, alpha)
+    }
+    for (k in 0 until 9) {
+        val a = (-PI * 0.93 + k * PI * 0.107).toFloat()
         val leaf = when (k % 3) {
             0 -> p.leafC
             1 -> p.leafB
             else -> p.leafA
         }
-        val path = Path().apply {
-            moveTo(topX, topY)
-            quadraticBezierTo(c1x, c1y, ex, ey)
-            quadraticBezierTo(c2x, c2y, topX, topY)
-            close()
-        }
-        drawPath(path, leaf, alpha = alpha)
+        frondLeaf(topX, topY, a, frond * (0.84f + 0.16f * ((k * 37) % 7) / 6f), frond * 0.17f, leaf, alpha)
     }
     // dates hanging under the crown
     for (k in 0 until 3) {
@@ -661,6 +667,33 @@ private fun DrawScope.drawPalm(x: Float, baseY: Float, s: Float, flip: Boolean, 
         )
     }
     drawCircle(p.leafA.copy(alpha = alpha), radius = (2.2f * s).dp.toPx().coerceAtLeast(1f), center = Offset(topX, topY))
+}
+
+/** One palm frond: a lens-shaped leaf from the crown out to a drooping tip. */
+private fun DrawScope.frondLeaf(
+    cx: Float,
+    cy: Float,
+    a: Float,
+    len: Float,
+    halfW: Float,
+    color: Color,
+    alpha: Float
+) {
+    val ca = cos(a)
+    val sa = sin(a)
+    val ex = cx + ca * len
+    val ey = cy + sa * len * 0.52f + len * 0.30f
+    val m1x = cx + ca * len * 0.52f - sa * halfW
+    val m1y = cy + sa * len * 0.30f - len * 0.20f + ca * halfW * 0.30f
+    val m2x = cx + ca * len * 0.52f + sa * halfW
+    val m2y = cy + sa * len * 0.30f - len * 0.08f - ca * halfW * 0.30f
+    val path = Path().apply {
+        moveTo(cx, cy)
+        quadraticBezierTo(m1x, m1y, ex, ey)
+        quadraticBezierTo(m2x, m2y, cx, cy)
+        close()
+    }
+    drawPath(path, color, alpha = alpha)
 }
 
 /** An olive or a broad leafy tree: a short trunk and a crown of overlapping blobs, lit from one side. */
