@@ -87,6 +87,15 @@ val LibraryBooks = listOf(
         pages = 679,
         asset = "books/riyad.pdf",
         bytes = 13_918_111L
+    ),
+    Book(
+        id = "addaa",
+        title = "الداء والدواء",
+        subtitle = "الجواب الكافي لمن سأل عن الدواء الشافي",
+        author = "ابن قيم الجوزية",
+        pages = 678,
+        asset = "books/addaa.pdf",
+        bytes = 8_738_053L
     )
 )
 
@@ -401,7 +410,7 @@ fun LibraryEntry(onOpen: () -> Unit) {
                     fontSize = 16.sp, fontWeight = FontWeight.Bold
                 )
                 Text(
-                    "السيرة النبوية ورياض الصالحين والأربعين النووية",
+                    "السيرة النبوية ورياض الصالحين والداء والدواء والأربعين النووية",
                     color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.72f), fontSize = 11.sp
                 )
             }
