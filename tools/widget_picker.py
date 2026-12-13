@@ -4,8 +4,8 @@
 Used by CI to check the three things he could see on his own phone, on a real launcher rather than
 in a rendered bitmap: what the picker offers for the widget, that it lands on the home screen at
 the size it is offered at, and that the remaining time keeps counting down by itself. Every step
-prints what it found, and a screenshot is saved whether or not the step worked, so a run that
-cannot find a control still leaves the evidence behind.
+writes what it saw to shots/widget-picker-log.txt and saves a screenshot whether or not the step
+worked, so a run that cannot find a control still leaves the evidence behind.
 """
 import os
 import re
@@ -17,6 +17,14 @@ import xml.etree.ElementTree as ET
 OUT = sys.argv[1] if len(sys.argv) > 1 else "shots"
 LABEL = "مسيرة"
 WIDGET = "الصلاة القادمة"
+SMALL_DESC = "بطاقة صغيرة"      # only the small card's description carries these words
+LOG = []
+
+
+def log(*parts):
+    line = " ".join(str(p) for p in parts)
+    print(line)
+    LOG.append(line)
 
 
 def adb(*args, binary=False):
@@ -43,17 +51,27 @@ def nodes():
         out.append({
             "text": n.get("text") or "",
             "desc": n.get("content-desc") or "",
-            "cls": n.get("class") or "",
+            "cls": (n.get("class") or "").split(".")[-1],
             "cx": (x1 + x2) // 2,
             "cy": (y1 + y2) // 2,
+            "top": y1,
             "w": x2 - x1,
             "h": y2 - y1,
         })
     return out
 
 
-def find(exact=None, part=None, anyof=None):
-    for n in nodes():
+def dump(label):
+    ns = [n for n in nodes() if n["text"] or n["desc"]]
+    log(f"[{label}] {len(ns)} nodes")
+    for n in ns[:40]:
+        log(f"   {n['cls']:<12} {n['cx']:>4},{n['cy']:>4} {n['w']}x{n['h']} "
+            f"text={n['text'][:40]!r} desc={n['desc'][:40]!r}")
+    return ns
+
+
+def find(exact=None, part=None, anyof=None, ns=None):
+    for n in (ns if ns is not None else nodes()):
         hay = (n["text"] + " " + n["desc"]).strip()
         if exact and hay == exact:
             return n
@@ -69,22 +87,20 @@ def tap(n, wait=1.8):
     time.sleep(wait)
 
 
+def screen_size():
+    m = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
+    return (int(m.group(1)), int(m.group(2))) if m else (1080, 2340)
+
+
 def shot(name):
     path = os.path.join(OUT, name + ".png")
     with open(path, "wb") as fh:
         fh.write(adb("exec-out", "screencap", "-p", binary=True))
-    print("  shot:", name)
-
-
-def screen():
-    return " | ".join(
-        ((n["text"] or n["desc"])[:60] + " @" + n["cls"].split(".")[-1])
-        for n in nodes() if (n["text"] or n["desc"])
-    )[:1200]
+    log("  shot:", name)
 
 
 def widget_reads():
-    """What the home screen says about the small card: its words and any countdown it shows."""
+    """What the home screen says about the small card: its words and its countdown."""
     words = ""
     clock = ""
     for n in nodes():
@@ -97,9 +113,7 @@ def widget_reads():
 
 
 def open_picker():
-    size = adb("shell", "wm", "size")
-    m = re.search(r"(\d+)x(\d+)", size)
-    w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 2340)
+    w, h = screen_size()
     adb("shell", "input", "keyevent", "KEYCODE_WAKEUP")
     adb("shell", "wm", "dismiss-keyguard")
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
@@ -109,68 +123,78 @@ def open_picker():
     time.sleep(2)
     n = find(anyof=["Widgets", "الويدجت", "Widget", "عناصر واجهة"])
     if n:
-        print("  launcher menu found, tapping Widgets")
+        log("launcher menu found, tapping Widgets")
         tap(n, 2.5)
         return True
-    print("  miss: no Widgets entry on the launcher menu; trying the picker intent")
+    log("miss: no Widgets entry on the launcher menu; trying the picker intent")
     adb("shell", "am", "start", "-a", "android.appwidget.action.APPWIDGET_PICK", "--ei", "appWidgetId", "1")
     time.sleep(3)
     return False
 
 
-def open_app_widgets():
+def open_app_row():
     """Scrolls the picker until the app's row is on screen, then opens it."""
+    w, h = screen_size()
     for i in range(16):
         n = find(part=LABEL)
         if n:
-            print(f"  found the app row at scroll {i}")
+            log(f"found the app row at scroll {i}")
             tap(n, 2.5)
             return True
-        m = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
-        w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 2340)
         adb("shell", "input", "swipe", str(w // 2), str(int(h * .75)), str(w // 2), str(int(h * .35)), "300")
         time.sleep(1.2)
-    print("  miss: the app never appeared in the picker")
+    log("miss: the app never appeared in the picker")
     return False
 
 
-def add_widget():
-    """Adds the small card: the picker's own Add button when there is one, otherwise a drag."""
-    n = find(anyof=["Add", "إضافة", "Add widget", "أضف"]) or find(part=WIDGET)
-    if not n:
-        print("  miss: no add control and no widget entry")
+def find_small_card():
+    """Inside the app's own widget list, scrolls until the small card is the one on show."""
+    w, h = screen_size()
+    for i in range(6):
+        ns = dump(f"app widgets, page {i}")
+        n = find(part=SMALL_DESC, ns=ns)
+        if n:
+            log("the small card's own description is on screen")
+            return n, ns
+        adb("shell", "input", "swipe", str(w // 2), str(int(h * .7)), str(w // 2), str(int(h * .35)), "400")
+        time.sleep(1.5)
+    return None, []
+
+
+def add_small_card(desc, ns):
+    """Drags the card's own preview onto the home screen."""
+    w, h = screen_size()
+    # The preview sits above its description; take the biggest node above it as the thumbnail.
+    above = [n for n in ns if n["cy"] < desc["cy"] and n["h"] > 200 and n["w"] > w // 2]
+    src = max(above, key=lambda n: n["h"]) if above else None
+    if src is None:
+        log("miss: no preview thumbnail above the description")
         return False
+    log(f"thumbnail at {src['cx']},{src['cy']} ({src['w']}x{src['h']})")
     shot("widget_picker_preview")
-    print("  preview entry:", (n["text"] or n["desc"])[:80])
-    tap(n, 1.5)
-    add = find(anyof=["Add", "إضافة", "Add widget", "أضف"])
-    if add:
-        print("  tapping Add")
-        tap(add, 3.0)
-        return True
-    # No button: drag the card from the sheet up onto the home screen.
-    print("  no Add button, dragging the card to the home screen")
-    m = re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size"))
-    w, h = (int(m.group(1)), int(m.group(2))) if m else (1080, 2340)
-    adb("shell", "input", "swipe", str(n["cx"]), str(n["cy"]), str(w // 2), str(int(h * .3)), "1600")
-    time.sleep(3)
+    # A long press that turns into a drag: hold on the thumbnail, then move up to the home screen.
+    adb("shell", "input", "swipe", str(src["cx"]), str(src["cy"]), str(src["cx"]), str(int(h * .22)), "2200")
+    time.sleep(4)
     return True
 
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    print("picker: opening")
+    log("picker: opening")
     open_picker()
+    dump("after opening the picker")
     shot("widget_picker_list")
-    print("  screen:", screen())
-    if not open_app_widgets():
+    if not open_app_row():
+        dump("app row not found")
         shot("widget_picker_miss")
-        return 0
-    shot("widget_picker_app")
-    print("  screen:", screen())
-    if not add_widget():
-        shot("widget_picker_noadd")
-        return 0
+    else:
+        dump("app row opened")
+        shot("widget_picker_app")
+        desc, ns = find_small_card()
+        if desc is None:
+            shot("widget_picker_nocard")
+        else:
+            add_small_card(desc, ns)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(3)
     reads = []
@@ -180,15 +204,17 @@ def main():
         shot(f"widget_next_home_{i}")
         words, clock = widget_reads()
         reads.append((i, words, clock))
-        print(f"  t{i}: clock={clock!r} words={words[:90]!r}")
+        log(f"t{i}: clock={clock!r} words={words[:100]!r}")
     clocks = [r[2] for r in reads if r[2]]
     if len(clocks) >= 2 and len(set(clocks)) > 1:
-        print("  countdown moved by itself:", " -> ".join(clocks))
+        log("countdown moved by itself:", " -> ".join(clocks))
     else:
-        print("  countdown did not move or was not readable:", clocks)
+        log("countdown did not move or was not readable:", clocks)
     with open(os.path.join(OUT, "widget-picker-check.txt"), "w") as fh:
         for i, words, clock in reads:
             fh.write(f"t{i}\tclock={clock}\twords={words}\n")
+    with open(os.path.join(OUT, "widget-picker-log.txt"), "w") as fh:
+        fh.write("\n".join(LOG) + "\n")
     return 0
 
 
