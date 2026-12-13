@@ -56,7 +56,7 @@ object Adhan {
     internal const val EXTRA_AT = "at"
     internal const val EXTRA_STEP = "step"
     private const val MINUTE = 60_000L
-    private const val MAX_LATENESS = 2 * MINUTE
+    internal const val MAX_LATENESS = 2 * MINUTE
 
     const val CHANNEL_ADHAN = "noor_adhan"
     const val CHANNEL_REMINDER_VOICE = "noor_reminder_voice"

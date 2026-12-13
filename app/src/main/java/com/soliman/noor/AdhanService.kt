@@ -8,6 +8,7 @@ import android.media.MediaPlayer
 import android.net.Uri
 import android.os.IBinder
 import android.os.PowerManager
+import android.os.SystemClock
 import android.util.Log
 import androidx.core.app.NotificationCompat
 
@@ -17,6 +18,11 @@ class AdhanService : Service() {
     private var activeFollowUp: Pair<String, String>? = null
     private var activeAction: String? = null
     private var ownsAudio = false
+    // Which cue is being told right now, and which one finished last: the same cue arriving a
+    // second time must not speak over the first telling.
+    private var activeCue: String? = null
+    private var lastCue: String? = null
+    private var lastCueAt = 0L
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -27,7 +33,6 @@ class AdhanService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        starts++
         val action = intent?.action.orEmpty()
         if (action == Adhan.ACTION_STOP) {
             finish()
@@ -38,23 +43,35 @@ class AdhanService : Service() {
         val label = Tracker.PRAYERS.firstOrNull { it.first == prayer }?.second
         val follow = action == Adhan.ACTION_FOLLOWUP
         val adhan = action == Adhan.ACTION_ADHAN
+        val cue = "$day|$prayer|${intent?.getIntExtra(Adhan.EXTRA_STEP, 0)}"
+        // One cue, one telling. A repeat alarm, or the system starting us again for the cue that is
+        // already playing, used to release the player and start the same words over, which is what
+        // he heard as the reminder twice in a row at the same moment.
+        if (follow && (cue == activeCue ||
+                    (cue == lastCue && SystemClock.elapsedRealtime() - lastCueAt < Adhan.MAX_LATENESS))) {
+            return START_NOT_STICKY
+        }
         // Do not cut off an actual adhan for a spoken cue if their schedules overlap.
         if (!adhan && activeAction == Adhan.ACTION_ADHAN) return START_NOT_STICKY
+        starts++
         clearPlayback()
         if (label == null || action !in setOf(Adhan.ACTION_ADHAN, Adhan.ACTION_REMINDER, Adhan.ACTION_FOLLOWUP)) {
             finish()
             return START_NOT_STICKY
         }
         val id = when { adhan -> Adhan.NOTIF_ADHAN; follow -> Adhan.NOTIF_FOLLOWUP; else -> Adhan.NOTIF_REMINDER }
+        activeCue = cue
         startForeground(id, if (adhan) adhanNotification(label) else Adhan.cueNotification(this, action, label))
+        posts++
         if (follow && (day.isEmpty() || Tracker.get(this, day, prayer) > 0 || !Adhan.followUp(this))) {
             finish()
             return START_NOT_STICKY
         }
         val percent = Adhan.volume(this)
         if (percent == 0) {
-            finish()
-            Adhan.postCue(this, action, label)
+            // The cue is already in the tray from startForeground; posting it again would alert a
+            // second time for the same moment. Keep the one we have and let it be tapped.
+            keepNotification(startId)
             return START_NOT_STICKY
         }
         activeAction = action
@@ -67,8 +84,7 @@ class AdhanService : Service() {
         // If a phone-picked file has moved, use the first bundled adhan at the same gain.
         if (!play(raw, voice?.uri, percent, startId) && !(adhan && voice?.uri != null &&
                 play(Adhan.bundled[0].raw, null, percent, startId))) {
-            finish()
-            Adhan.postCue(this, action, label)
+            keepNotification(startId)
         }
         return START_NOT_STICKY
     }
@@ -110,12 +126,27 @@ class AdhanService : Service() {
         player = null
         activeFollowUp = null
         activeAction = null
+        activeCue = null
         if (ownsAudio) AlarmAudio.end(this)
         ownsAudio = false
     }
 
+    /** Remember the cue that just ended so a late repeat of it stays quiet. */
+    private fun rememberCue() {
+        activeCue?.let { lastCue = it; lastCueAt = SystemClock.elapsedRealtime() }
+    }
+
+    /** Stop the service but leave the cue in the tray, without a second alert for the same moment. */
+    private fun keepNotification(startId: Int) {
+        rememberCue()
+        clearPlayback()
+        stopForeground(false)
+        stopSelf(startId)
+    }
+
     @Suppress("DEPRECATION")
     private fun finish(startId: Int? = null) {
+        rememberCue()
         clearPlayback()
         stopForeground(true)
         if (startId == null) stopSelf() else stopSelf(startId)
@@ -150,6 +181,8 @@ class AdhanService : Service() {
         /** Test hooks: how many times the service and the recording were started. */
         @Volatile var starts = 0
         @Volatile var playStarts = 0
+        /** How many times a cue notification was put up; one cue must put up exactly one. */
+        @Volatile var posts = 0
 
         fun isPlaying(): Boolean = running?.activeAction != null
 
