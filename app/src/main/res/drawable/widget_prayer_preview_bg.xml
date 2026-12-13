@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The big card's background for the widget picker's preview: the same dark gradient and hairline
+     edge the drawn card uses. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="18dp" />
+    <gradient
+        android:angle="315"
+        android:startColor="#FF183A43"
+        android:centerColor="#FF202B39"
+        android:endColor="#FF182636"
+        android:type="linear" />
+    <stroke
+        android:width="0.5dp"
+        android:color="#47C4DEDC" />
+</shape>

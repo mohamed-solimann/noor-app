@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the widget picker shows for the big card. The card itself is one Cairo bitmap, so the
+     picker had nothing to draw and fell back to its own placeholder: an empty gradient with a
+     stray 00:00. This is the same card with sample values, so the picker shows what he will get. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@drawable/widget_prayer_preview_bg"
+    android:padding="10dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layoutDirection="rtl"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/prayer_preview_dates"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:fontFamily="@font/cairo_bold"
+            android:includeFontPadding="false"
+            android:text="@string/widget_prayer_preview_dates"
+            android:textColor="#F5FEFC"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/prayer_preview_city"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:fontFamily="@font/cairo_regular"
+            android:includeFontPadding="false"
+            android:text="@string/widget_prayer_preview_city"
+            android:textColor="#B0C9CC"
+            android:textSize="9sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp"
+            android:layoutDirection="rtl"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/prayer_preview_countdown"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/cairo_bold"
+                android:includeFontPadding="false"
+                android:text="@string/widget_prayer_preview_countdown"
+                android:textColor="#F5FEFC"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:layoutDirection="rtl"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:fontFamily="@font/cairo_regular"
+                    android:includeFontPadding="false"
+                    android:text="@string/widget_prayer_preview_next_label"
+                    android:textColor="#B0C9CC"
+                    android:textSize="8sp" />
+
+                <TextView
+                    android:id="@+id/prayer_preview_next"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:fontFamily="@font/cairo_bold"
+                    android:includeFontPadding="false"
+                    android:text="@string/widget_prayer_preview_next"
+                    android:textColor="#F5FEFC"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layoutDirection="rtl"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView style="@style/WidgetPrayerPreviewName" android:text="@string/widget_prayer_preview_fajr" />
+                <TextView style="@style/WidgetPrayerPreviewTime" android:text="@string/widget_prayer_preview_fajr_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView style="@style/WidgetPrayerPreviewName" android:text="@string/widget_prayer_preview_dhuhr" />
+                <TextView style="@style/WidgetPrayerPreviewTime" android:text="@string/widget_prayer_preview_dhuhr_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView style="@style/WidgetPrayerPreviewName" android:text="@string/widget_prayer_preview_asr" />
+                <TextView style="@style/WidgetPrayerPreviewTime" android:text="@string/widget_prayer_preview_asr_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView style="@style/WidgetPrayerPreviewName" android:text="@string/widget_prayer_preview_maghrib" />
+                <TextView style="@style/WidgetPrayerPreviewTime" android:text="@string/widget_prayer_preview_maghrib_time" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+                <TextView style="@style/WidgetPrayerPreviewName" android:text="@string/widget_prayer_preview_isha" />
+                <TextView style="@style/WidgetPrayerPreviewTime" android:text="@string/widget_prayer_preview_isha_time" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

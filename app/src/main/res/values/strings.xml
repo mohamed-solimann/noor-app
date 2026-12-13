@@ -6,4 +6,20 @@
     <string name="widget_next_preview_name">العشاء</string>
     <string name="widget_next_preview_countdown">1:18:30</string>
     <string name="widget_description">اسم اليوم والتاريخ الميلادي والهجري، والصلاة الجاية مع عدّاد بينزل كل ثانية لوحده، وشريط بيتحرك بالوقت اللي فات، وصلوات اليوم كل واحدة بمربع علامة، وتسجيل الصلاة من غير ما تفتح التطبيق</string>
+    <!-- The big card's picker preview: sample values, never a live frame. -->
+    <string name="widget_prayer_preview_dates">الأحد ١٣ ديسمبر ٢٠٢٦ · ٤ رجب ١٤٤٨ هـ</string>
+    <string name="widget_prayer_preview_city">القاهرة</string>
+    <string name="widget_prayer_preview_countdown">1:18:30</string>
+    <string name="widget_prayer_preview_next_label">الصلاة القادمة</string>
+    <string name="widget_prayer_preview_next">العشاء ٤:١٨ م</string>
+    <string name="widget_prayer_preview_fajr">الفجر</string>
+    <string name="widget_prayer_preview_fajr_time">٣:٠٩ ص</string>
+    <string name="widget_prayer_preview_dhuhr">الظهر</string>
+    <string name="widget_prayer_preview_dhuhr_time">١١:٤٨ ص</string>
+    <string name="widget_prayer_preview_asr">العصر</string>
+    <string name="widget_prayer_preview_asr_time">٢:٥٦ م</string>
+    <string name="widget_prayer_preview_maghrib">المغرب</string>
+    <string name="widget_prayer_preview_maghrib_time">٤:١٨ م</string>
+    <string name="widget_prayer_preview_isha">العشاء</string>
+    <string name="widget_prayer_preview_isha_time">٥:٤٥ م</string>
 </resources>

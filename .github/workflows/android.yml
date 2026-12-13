@@ -68,7 +68,7 @@ jobs:
             # where the card lands, and whether the remaining time counts down with nothing of ours
             # running. It never fails the build: it leaves its screenshots and a log behind.
             python3 tools/widget_picker.py shots || echo "picker check did not finish"
-            for n in widget_day widget_night widget_4x4_day widget_4x4_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night widget_early_day widget_late_day widget_next_day widget_next_night widget_next_wide widget_next_strip widget_next_strip_night widget_next_strip_mid widget_next_strip_wide widget_next_preview widget-system-font; do adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true; done
+            for n in widget_day widget_night widget_4x4_day widget_4x4_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night widget_early_day widget_late_day widget_next_day widget_next_night widget_next_wide widget_next_strip widget_next_strip_night widget_next_strip_mid widget_next_strip_wide widget_next_preview widget_prayer_preview widget-system-font; do adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true; done
             adb exec-out run-as com.soliman.noor cat files/widget/check.txt > shots/widget-check.txt || true
             cat shots/widget-check.txt || true
             # Starts the adhan and the ten-minute warning the way the alarms do, and writes down

@@ -148,33 +148,43 @@ def open_app_row():
 
 
 def find_small_card():
-    """Inside the app's own widget list, scrolls until the small card is the one on show."""
+    """Brings the small card's own row and preview into view inside the app's widget list.
+
+    The sheet keeps the whole list in its accessibility tree, including rows scrolled off screen,
+    so a match alone proves nothing: the row's own position has to be on the glass before a
+    screenshot or a drag means anything.
+    """
     w, h = screen_size()
-    for i in range(6):
+    for i in range(8):
         ns = dump(f"app widgets, page {i}")
-        n = find(part=SMALL_DESC, ns=ns)
-        if n:
-            log("the small card's own description is on screen")
-            return n, ns
-        adb("shell", "input", "swipe", str(w // 2), str(int(h * .7)), str(w // 2), str(int(h * .35)), "400")
-        time.sleep(1.5)
-    return None, []
+        title = find(part="مسيرة · الصلاة القادمة", ns=ns)
+        hosts = [n for n in ns if "AppWidgetHostView" in n["cls"]]
+        if title is not None and 150 < title["cy"] < int(h * .6):
+            below = [n for n in hosts if n["cy"] > title["cy"] and n["cy"] < h]
+            if below:
+                host = min(below, key=lambda n: n["cy"])
+                log(f"small card on screen: title at {title['cy']}, preview {host['w']}x{host['h']} at {host['cy']}")
+                return title, host, ns
+        # Scroll the list back towards the top: the small card is above the big one.
+        adb("shell", "input", "swipe", str(w // 2), str(int(h * .35)), str(w // 2), str(int(h * .70)), "450")
+        time.sleep(1.3)
+    log("miss: the small card's row never came on screen")
+    return None, None, nodes()
 
 
-def add_small_card(desc, ns):
+def add_small_card(title, host):
     """Drags the card's own preview onto the home screen."""
     w, h = screen_size()
-    # The preview sits above its description; take the biggest node above it as the thumbnail.
-    above = [n for n in ns if n["cy"] < desc["cy"] and n["h"] > 200 and n["w"] > w // 2]
-    src = max(above, key=lambda n: n["h"]) if above else None
-    if src is None:
-        log("miss: no preview thumbnail above the description")
-        return False
-    log(f"thumbnail at {src['cx']},{src['cy']} ({src['w']}x{src['h']})")
+    log(f"dragging from {host['cx']},{host['cy']} to the top of the home screen")
     shot("widget_picker_preview")
-    # A long press that turns into a drag: hold on the thumbnail, then move up to the home screen.
-    adb("shell", "input", "swipe", str(src["cx"]), str(src["cy"]), str(src["cx"]), str(int(h * .22)), "2200")
+    # A long press that turns into a drag: hold on the preview, then move up to the home screen.
+    adb("shell", "input", "swipe", str(host["cx"]), str(host["cy"]), str(host["cx"]), str(int(h * .18)), "2400")
     time.sleep(4)
+    words, clock = widget_reads()
+    if not words:
+        # Some launchers add on tap instead of on drag.
+        log("no widget after the drag; trying a tap on the preview")
+        tap(host, 3)
     return True
 
 
@@ -190,11 +200,11 @@ def main():
     else:
         dump("app row opened")
         shot("widget_picker_app")
-        desc, ns = find_small_card()
-        if desc is None:
+        title, host, ns = find_small_card()
+        if host is None:
             shot("widget_picker_nocard")
         else:
-            add_small_card(desc, ns)
+            add_small_card(title, host)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(3)
     reads = []

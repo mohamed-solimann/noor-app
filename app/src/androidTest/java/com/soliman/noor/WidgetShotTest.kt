@@ -141,6 +141,21 @@ class WidgetShotTest {
         FileOutputStream(File(out, "widget_next_preview.png")).use {
             previewBitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
+        // The big card's picker preview too: it had the same empty placeholder.
+        val bigPreview = android.view.LayoutInflater.from(t)
+            .inflate(R.layout.widget_prayer_preview, FrameLayout(t), false)
+        bigPreview.measure(
+            View.MeasureSpec.makeMeasureSpec((250 * dm.density).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((250 * dm.density).toInt(), View.MeasureSpec.EXACTLY)
+        )
+        bigPreview.layout(0, 0, bigPreview.measuredWidth, bigPreview.measuredHeight)
+        val bigBitmap = Bitmap.createBitmap(
+            bigPreview.measuredWidth, bigPreview.measuredHeight, Bitmap.Config.ARGB_8888
+        )
+        bigPreview.draw(Canvas(bigBitmap))
+        FileOutputStream(File(out, "widget_prayer_preview.png")).use {
+            bigBitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
     }
 
     @Test
