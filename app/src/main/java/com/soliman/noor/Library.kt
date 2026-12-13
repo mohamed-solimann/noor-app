@@ -63,39 +63,39 @@ data class Book(
 val LibraryBooks = listOf(
     Book(
         id = "sirah",
-        title = "الأساس في السنة وفقهها",
-        subtitle = "السيرة النبوية",
-        author = "سعيد حوى",
-        pages = 2204,
+        title = "السيرة النبوية",
+        subtitle = "من كتاب البداية والنهاية",
+        author = "الحافظ ابن كثير",
+        pages = 1468,
         asset = "books/sirah.pdf",
-        bytes = 40_549_769L
+        bytes = 11976638L
     ),
     Book(
         id = "nawawi",
         title = "الأربعون النووية",
         subtitle = "الأربعون حديثًا",
         author = "الإمام يحيى بن شرف النووي",
-        pages = 32,
+        pages = 71,
         asset = "books/nawawi.pdf",
-        bytes = 612_529L
+        bytes = 752180L
     ),
     Book(
         id = "riyad",
         title = "رياض الصالحين",
         subtitle = "من كلام سيد المرسلين",
         author = "الإمام يحيى بن شرف النووي",
-        pages = 679,
+        pages = 650,
         asset = "books/riyad.pdf",
-        bytes = 13_918_111L
+        bytes = 5668717L
     ),
     Book(
         id = "addaa",
         title = "الداء والدواء",
         subtitle = "الجواب الكافي لمن سأل عن الدواء الشافي",
         author = "ابن قيم الجوزية",
-        pages = 678,
+        pages = 450,
         asset = "books/addaa.pdf",
-        bytes = 8_738_053L
+        bytes = 3511573L
     )
 )
 

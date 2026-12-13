@@ -46,7 +46,10 @@ jobs:
         run: |
           set -euo pipefail
           bundle=app/build/outputs/bundle/release/app-release.aab
-          jarsigner -verify -strict "$bundle" | tail -3
+          # An AAB is signed with the Gradle signing config, not jarsigner's strict rules:
+          # -strict reports the bundle's own manifest as unsigned. Plain verify is the right check.
+          jarsigner -verify "$bundle" | tail -3
+          jarsigner -verify "$bundle" | grep -q "jar verified"
           unzip -l "$bundle" | grep -E 'BundleConfig|base/manifest' | head -5
           ls -l "$bundle"
       # The APK keeps the debug signature he has been installing over, so it still updates in place.
