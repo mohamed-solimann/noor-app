@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The pill that carries the remaining time, the way the reference draws it: a soft translucent
+     lozenge with a thin gold edge. The card draws its own copy in the bitmap; this one is for the
+     picker preview, which has no bitmap. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <corners android:radius="9dp" />
+    <solid android:color="#1FF5FEFC" />
+    <stroke
+        android:width="0.8dp"
+        android:color="#40F8D785" />
+</shape>

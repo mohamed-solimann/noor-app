@@ -89,6 +89,12 @@ jobs:
             grep -F 'OK (1 test)' shots/app-identity.txt
             adb shell am instrument -w -e class com.soliman.noor.AboutTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/about-test.txt
             grep -F 'OK (1 test)' shots/about-test.txt
+            # The «صلِّ على محمد» reminder: where it fires next from any minute of the day, that it
+            # never fires outside the window he set, and that a window past midnight is read right.
+            adb shell am instrument -w -e class com.soliman.noor.SalatScheduleTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-schedule.txt
+            grep -F 'OK (1 test)' shots/salat-schedule.txt
+            adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-check.txt || true
+            cat shots/salat-check.txt || true
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true
             adb shell pm list packages >> shots/tts.txt || true

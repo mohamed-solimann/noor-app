@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the widget picker shows for the small card: the same card, with sample values in place of
-     a live frame, laid out the way the card lays itself out (the prayer icon at the start, its name,
-     then the countdown at the end). The launcher inflates this before the widget exists, so nothing
-     here is computed. Without it the picker falls back to its own empty placeholder, which is what
-     he saw: a blank gradient and a stray 00:00. -->
+     a live frame, laid out the way the card lays itself out (the ringed crescent at the start, the
+     prayer and its time, then the pill with the countdown at the end). The launcher inflates this
+     before the widget exists, so nothing here is computed. Without it the picker falls back to its
+     own empty placeholder, which is what he saw: a blank gradient and a stray 00:00. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -16,38 +16,75 @@
 
     <ImageView
         android:id="@+id/preview_icon"
-        android:layout_width="15dp"
-        android:layout_height="15dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:contentDescription="@null"
         android:src="@drawable/widget_next_preview_icon" />
 
-    <TextView
-        android:id="@+id/preview_name"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="5dp"
-        android:ellipsize="end"
-        android:fontFamily="@font/cairo_bold"
-        android:includeFontPadding="false"
-        android:maxLines="1"
-        android:text="@string/widget_next_preview_name"
-        android:textColor="#F5FEFC"
-        android:textSize="11sp"
-        android:textStyle="bold" />
+        android:layout_marginStart="6dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/preview_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/cairo_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/widget_next_preview_name"
+            android:textColor="#F5FEFC"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/preview_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/cairo_bold"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/widget_next_preview_time"
+            android:textColor="#6EE8B2"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <Space
         android:layout_width="0dp"
         android:layout_height="1dp"
         android:layout_weight="1" />
 
-    <TextView
-        android:id="@+id/preview_countdown"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/cairo_bold"
-        android:includeFontPadding="false"
-        android:text="@string/widget_next_preview_countdown"
-        android:textColor="#F8D785"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+        android:background="@drawable/widget_next_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="5dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="2dp">
+
+        <ImageView
+            android:layout_width="7dp"
+            android:layout_height="9dp"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_hourglass" />
+
+        <TextView
+            android:id="@+id/preview_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="2dp"
+            android:fontFamily="@font/cairo_bold"
+            android:includeFontPadding="false"
+            android:text="@string/widget_next_preview_countdown"
+            android:textColor="#F8D785"
+            android:textSize="8sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 </LinearLayout>

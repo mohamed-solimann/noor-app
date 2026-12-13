@@ -157,6 +157,10 @@ fun NoorApp() {
             // app opens and re-booked on every fire, reboot and time change after that.
             Adhan.ensureChannels(ctx)
             Adhan.schedule(ctx)
+            // The «صلِّ على محمد» reminder keeps one alarm of its own; opening the app re-arms it
+            // from now, so a phone that was off for a while comes back to one reminder, not a pile.
+            SalatReminder.ensureChannel(ctx)
+            if (SalatReminder.enabled(ctx)) SalatReminder.schedule(ctx)
         }
         // التقويم والتقارير open over the whole app, from صفحة المزيد or from the header itself.
         var overlay by remember { mutableStateOf<Overlay?>(null) }

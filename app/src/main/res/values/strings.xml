@@ -5,6 +5,7 @@
     <!-- What the widget picker shows in the small card's preview: sample values, never a live frame. -->
     <string name="widget_next_preview_name">العشاء</string>
     <string name="widget_next_preview_countdown">1:18:30</string>
+    <string name="widget_next_preview_time">٤:٠٥ ص</string>
     <string name="widget_description">اسم اليوم والتاريخ الميلادي والهجري، والصلاة الجاية مع عدّاد بينزل كل ثانية لوحده، وشريط بيتحرك بالوقت اللي فات، وصلوات اليوم كل واحدة بمربع علامة، وتسجيل الصلاة من غير ما تفتح التطبيق</string>
     <!-- The big card's picker preview: sample values, never a live frame. -->
     <string name="widget_prayer_preview_dates">الأحد ١٣ ديسمبر ٢٠٢٦ · ٤ رجب ١٤٤٨ هـ</string>

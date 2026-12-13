@@ -222,14 +222,18 @@ internal object PrayerWidgetArt {
     /** The card's bitmap plus the size and inset of the countdown the launcher draws over it. */
     data class NextArt(val bitmap: Bitmap, val clockSizeDp: Float, val clockPadDp: Float)
 
-    /** [countdown] .... [icon] [prayer] [time], read right to left. Pieces drop out as the card
-     *  narrows, in the order time, icon, so a two-cell strip still reads at a glance. */
+    /** The card the reference asks for, at the size the launcher gives it: the ringed crescent on
+     *  the start side, the prayer's name as large as the width allows with its time under it in
+     *  mint, and the pill holding the hourglass and the live countdown. The «الصلاة القادمة» label
+     *  and its dot need a second line, so they come back only when the card is tall enough to
+     *  carry one; the words form of the remaining time stays with the big card. */
     private fun strip(ctx: Context, f: PrayerWidget.Frame, w: Float, h: Float): NextArt {
         val density = min(ctx.resources.displayMetrics.density, 740f / maxOf(w, h))
         val bmp = Bitmap.createBitmap((w * density).roundToInt(), (h * density).roundToInt(), Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp).apply { scale(bmp.width / w, bmp.height / h) }
         val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
         val bold = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_bold))
+        val normal = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_regular))
 
         val radius = (h * .26f).coerceIn(7f, 26f)
         val bg = RectF(.5f, .5f, w - .5f, h - .5f)
@@ -248,8 +252,13 @@ internal object PrayerWidgetArt {
         c.drawRoundRect(bg, radius, radius, p)
         p.style = Paint.Style.FILL
 
-        fun words(text: String, x: Float, y: Float, size: Float, color: Int, max: Float) {
-            p.shader = null; p.style = Paint.Style.FILL; p.typeface = bold
+        fun measure(text: String, size: Float, tf: Typeface): Float {
+            p.shader = null; p.typeface = tf; p.textSize = size
+            return p.measureText(text)
+        }
+
+        fun words(text: String, x: Float, y: Float, size: Float, color: Int, tf: Typeface, max: Float) {
+            p.shader = null; p.style = Paint.Style.FILL; p.typeface = tf
             p.color = color; p.textSize = size; p.textAlign = Paint.Align.LEFT
             val layout = StaticLayout.Builder.obtain(text, 0, text.length, TextPaint(p), max.roundToInt().coerceAtLeast(1))
                 .setIncludePad(false).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
@@ -258,42 +267,97 @@ internal object PrayerWidgetArt {
             c.save(); c.translate(x - layout.getLineRight(0), y - layout.getLineBaseline(0)); layout.draw(c); c.restore()
         }
 
-        val pad = (h * .17f).coerceAtLeast(4f)
-        val clockSize = (h * .30f).coerceIn(9f, 26f)
-        val nameSize = (h * .29f).coerceIn(9f, 24f)
-        val timeSize = (h * .23f).coerceIn(7f, 20f)
-        val gap = (h * .10f).coerceAtLeast(2f)
-
-        fun width(text: String, size: Float): Float {
-            p.typeface = bold; p.textSize = size
-            return p.measureText(text)
-        }
-
-        val name = f.nextName
-        val nameW = width(name, nameSize)
-        val timeW = width(f.nextTime, timeSize)
-        // The countdown is the launcher's own view over this bitmap, so the bitmap leaves room for
-        // exactly what it is counting down right now: the digits only ever get shorter from here.
-        val secs = (f.leftMs / 1000L).toInt()
-        val clockText = if (secs >= 3600) "${secs / 3600}:${(secs % 3600) / 60}:${secs % 60}"
-            else "${secs / 60}:${secs % 60}"
-        val clockW = width(clockText, clockSize)
-        val iconR = (h * .15f).coerceAtLeast(3.5f)
-        val iconW = iconR * 2f + gap
-        val left = pad + clockW + gap * 1.5f
-        var right = w - pad
-
-        val showIcon = right - left >= iconW + nameW + gap
-        if (showIcon) right -= iconW
-        val showTime = right - left >= nameW + timeW + gap * 1.5f
-        if (showTime) right -= timeW + gap
-
+        val pad = (h * .11f).coerceIn(3.5f, 8f)
+        val clockSize = (h * .19f).coerceIn(7f, 13f)
+        val pillH = (h * .42f).coerceIn(13f, 26f)
+        val hourglass = (pillH * .50f).coerceIn(4.5f, 10f)
+        val inset = pad * .35f
+        val hourGap = (h * .04f).coerceIn(1.2f, 3f)
+        // Room for the widest the launcher's clock can get (an hour count in double figures), so the
+        // ticking digits never run past the pill they sit in.
+        val digits = measure("10:59:59", clockSize, bold)
+        val pillW = inset + hourglass + hourGap + digits + pad * .55f
         val mid = h / 2f
-        if (showIcon) prayerIcon(c, w - pad - iconR, mid, iconR,
-            f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
-        if (showTime) words(f.nextTime, right + timeW, mid + timeSize * .36f, timeSize, mint, timeW + 2f)
-        words(name, right, mid + nameSize * .36f, nameSize, ink, (right - left).coerceAtLeast(1f))
-        return NextArt(bmp, clockSize, pad)
+
+        // The pill: a soft translucent lozenge with the hourglass at its start, the digits over it.
+        val pill = RectF(pad, mid - pillH / 2f, pad + pillW, mid + pillH / 2f)
+        p.shader = null; p.style = Paint.Style.FILL; p.color = 0x1FF5FEFC
+        c.drawRoundRect(pill, pillH / 2f, pillH / 2f, p)
+        p.style = Paint.Style.STROKE; p.strokeWidth = .8f; p.color = 0x40F8D785
+        c.drawRoundRect(pill, pillH / 2f, pillH / 2f, p)
+        p.style = Paint.Style.FILL
+        hourglassIcon(c, pill.left + inset + hourglass / 2f, mid, hourglass / 2f, gold)
+
+        // The ringed crescent on the start side: an open ring with the prayer's own icon inside it.
+        val ringR = (h * .24f).coerceIn(7f, 15f)
+        val ringCx = w - pad - ringR
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = (h * .035f).coerceIn(.9f, 2.2f)
+        p.strokeCap = Paint.Cap.ROUND
+        p.color = mint
+        c.drawArc(RectF(ringCx - ringR, mid - ringR, ringCx + ringR, mid + ringR), 320f, 300f, false, p)
+        p.style = Paint.Style.FILL; p.strokeCap = Paint.Cap.BUTT
+        prayerIcon(c, ringCx, mid, ringR * .60f, f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
+
+        // What sits between the two: the prayer, then its time. Each drops out rather than crowd.
+        val gap = (h * .07f).coerceIn(2f, 6f)
+        val left = pad + pillW + gap
+        val right = ringCx - ringR - gap
+        val avail = (right - left).coerceAtLeast(1f)
+        val key = f.cards.firstOrNull { it.isNext }?.key ?: ""
+        val label = "الصلاة القادمة"
+        val labelSize = (h * .17f).coerceIn(6f, 11f)
+        val wantLabel = h >= 52f && avail >= measure(label, labelSize, normal) + h * .12f
+
+        val nameSize = (h * .30f).coerceIn(8f, 20f)
+        var shown = f.nextName
+        var size = nameSize
+        while (size > h * .20f && measure("صلاة $shown", size, bold) > avail) size -= .5f
+        if (measure("صلاة $shown", size, bold) <= avail) shown = "صلاة $shown"
+        val timeSize = (h * .20f).coerceIn(6.5f, 12f)
+        val showTime = avail >= measure(f.nextTime, timeSize, bold)
+
+        val nameBaseline = if (wantLabel) h * .53f else if (showTime) h * .47f else mid + size * .36f
+        val timeBaseline = nameBaseline + timeSize * 1.35f
+
+        if (wantLabel) {
+            val line = nameBaseline - size * .95f
+            p.style = Paint.Style.FILL; p.color = mint
+            c.drawCircle(right - labelSize * .34f, line - labelSize * .22f, labelSize * .22f, p)
+            words(label, right - labelSize * 1.1f, line, labelSize, dim, normal, avail - labelSize * 1.1f)
+        }
+        words(shown, right, nameBaseline, size, ink, bold, avail)
+        if (showTime) words(f.nextTime, right, timeBaseline, timeSize, mint, bold, avail)
+
+        // The countdown starts right after the hourglass; its size is what the launcher paints.
+        return NextArt(bmp, clockSize, pad + inset + hourglass + hourGap)
+    }
+
+    /** The hourglass from the reference's pill: two triangles meeting at the waist, in gold. */
+    private fun hourglassIcon(c: Canvas, x: Float, y: Float, r: Float, color: Int) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            this.color = color
+            style = Paint.Style.STROKE
+            strokeWidth = (r * .26f).coerceIn(.7f, 1.6f)
+            strokeCap = Paint.Cap.ROUND
+            strokeJoin = Paint.Join.ROUND
+        }
+        val w = r * .78f
+        val top = y - r
+        val bottom = y + r
+        c.drawLine(x - w, top, x + w, top, p)
+        c.drawLine(x - w, bottom, x + w, bottom, p)
+        val path = Path().apply {
+            moveTo(x - w * .82f, top)
+            lineTo(x + w * .82f, top)
+            lineTo(x, y)
+            close()
+            moveTo(x - w * .82f, bottom)
+            lineTo(x + w * .82f, bottom)
+            lineTo(x, y)
+            close()
+        }
+        c.drawPath(path, p)
     }
 
     /** The stacked card: label, icon, prayer, its time, the words for how long is left and the bar
@@ -348,15 +412,26 @@ internal object PrayerWidgetArt {
         val pad = w * .085f
         words("الصلاة القادمة", w - pad, h * .205f, 9.4f * s, dim, false, Paint.Align.RIGHT, w - 2 * pad)
         // The icon gets its own corner on the header line, so the prayer name below it can use the
-        // full width of the card instead of being squeezed against the drawing.
-        prayerIcon(c, pad + 9.5f * s, h * .225f, 9.5f * s,
+        // full width of the card instead of being squeezed against the drawing. It wears the same
+        // open ring the small card gives it, so the two cards read as one family.
+        val iconR = 11.5f * s
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = (.95f * s).coerceAtLeast(.6f)
+        p.strokeCap = Paint.Cap.ROUND
+        p.color = mint
+        c.drawArc(RectF(pad + iconR - iconR, h * .225f - iconR, pad + iconR + iconR, h * .225f + iconR), 320f, 300f, false, p)
+        p.style = Paint.Style.FILL; p.strokeCap = Paint.Cap.BUTT
+        prayerIcon(c, pad + iconR, h * .225f, 6.8f * s,
             f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
         words("صلاة ${f.nextName}", w - pad, h * .47f, 17f * s, ink, true, Paint.Align.RIGHT, w - 2 * pad)
         words(f.nextTime, w - pad, h * .645f, 11.5f * s, mint, true, Paint.Align.RIGHT, w - 2 * pad)
 
         val pill = RectF(pad, h * .72f, w - pad, h * .895f)
         box(pill, pill.height() / 2f, 0x2E6EE8B2)
-        words(f.remaining, pill.centerX(), pill.centerY() + 3.1f * s, 10.2f * s, gold, true,
+        p.typeface = bold; p.textSize = 10.2f * s
+        val remainingW = p.measureText(f.remaining)
+        hourglassIcon(c, pill.centerX() - remainingW / 2f - 7.5f * s, pill.centerY(), 4.4f * s, gold)
+        words(f.remaining, pill.centerX() + 4.5f * s, pill.centerY() + 3.1f * s, 10.2f * s, gold, true,
             Paint.Align.CENTER, pill.width() - 6f * s)
 
         val track = RectF(pad, h - 4.5f * s, w - pad, h - 2.2f * s)

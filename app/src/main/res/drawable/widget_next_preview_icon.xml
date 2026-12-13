@@ -1,18 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The prayer icon as the picker preview draws it: the same isha mark the card draws in code, an
-     outlined crescent with two stars, in the same mint and with the same stroke, so the preview and
-     the card carry the same icon rather than two different ones. -->
+<!-- The prayer icon as the picker preview draws it: the same mark the card draws in code, an
+     outlined crescent with two stars inside the open ring the card puts round it, in the same mint
+     and with the same stroke, so the preview and the card carry the same icon rather than two
+     different ones. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19.05,6.09 A9.2,9.2 0 1 1 10.4,2.94"
+        android:strokeColor="#6EE8B2"
+        android:strokeLineCap="round"
+        android:strokeWidth="1.35" />
+
     <group
         android:translateX="12"
         android:translateY="12"
-        android:scaleX="0.94"
-        android:scaleY="0.94">
+        android:scaleX="0.66"
+        android:scaleY="0.66">
 
         <group
             android:translateX="-1.2"
@@ -24,7 +32,7 @@
                 android:strokeColor="#6EE8B2"
                 android:strokeLineCap="round"
                 android:strokeLineJoin="round"
-                android:strokeWidth="1.45" />
+                android:strokeWidth="1.7" />
 
             <path
                 android:fillColor="#6EE8B2"

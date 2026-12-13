@@ -112,6 +112,7 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
                 }
             }
             item { AdhanSettings() }
+            item { SalatSettings() }
             item {
                 SettingRow(
                     icon = Icons.Rounded.Info,
