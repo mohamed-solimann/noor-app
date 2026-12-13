@@ -128,6 +128,7 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
                     onClick = onOpenLicenses
                 )
             }
+            item { DataTransferCard() }
             item {
                 Surface(shape = RoundedCornerShape(24.dp), color = colors.surface, modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
