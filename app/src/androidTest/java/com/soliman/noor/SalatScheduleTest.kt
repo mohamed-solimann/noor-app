@@ -85,7 +85,9 @@ class SalatScheduleTest {
         // A window that runs past midnight is read as running past midnight.
         SalatReminder.setWindow(ctx, 22 * 60, 2 * 60)
         expect(30, at(23, 10), "23:30", note = "overnight window")
-        expect(30, at(1, 40), "22:00", at(1, 40, 1).get(Calendar.DAY_OF_MONTH), "after the overnight window shut")
+        // 01:40 is inside the window that opened at 22:00, but its closing minute (02:00) is not a
+        // slot, so the next reminder is tonight at 22:00 rather than one at the shut of the window.
+        expect(30, at(1, 40), "22:00", note = "inside the overnight window, last slot passed")
         expect(30, at(12, 0), "22:00", note = "the afternoon is outside it")
 
         // Back to the usual window for the rest of the checks.
