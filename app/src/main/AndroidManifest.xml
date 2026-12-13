@@ -76,10 +76,30 @@
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
                 <action android:name="android.intent.action.USER_PRESENT"/>
+                <action android:name="android.intent.action.DATE_CHANGED"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_prayer_info"/>
+        </receiver>
+        <!-- The small card: only the prayer coming up and how long is left. -->
+        <receiver
+            android:name=".NextPrayerWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_next_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.soliman.noor.widget.TICK"/>
+                <action android:name="com.soliman.noor.widget.ROLL"/>
+                <action android:name="android.intent.action.DATE_CHANGED"/>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_next_info"/>
         </receiver>
     </application>
 </manifest>

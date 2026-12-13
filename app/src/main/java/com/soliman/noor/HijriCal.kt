@@ -127,6 +127,10 @@ object HijriCal {
     /** 0 = الأحد … 6 = السبت. */
     fun weekday(epoch: Long): Int = (((epoch + 4) % 7 + 7) % 7).toInt()
 
+    /** The day a widget frame is drawn for, so the dates and the prayer times can never disagree. */
+    fun epochOf(cal: Calendar): Long =
+        epoch(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH))
+
     fun todayEpoch(): Long {
         val c = Calendar.getInstance()
         return epoch(c.get(Calendar.YEAR), c.get(Calendar.MONTH) + 1, c.get(Calendar.DAY_OF_MONTH))

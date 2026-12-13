@@ -72,6 +72,25 @@ class WidgetShotTest {
         return view
     }
 
+    private fun drawNext(name: String, w: Int, h: Int, night: Boolean, now: Calendar) {
+        val t = themed(night)
+        val parent = FrameLayout(t)
+        val view = NextPrayerWidget.views(t, w, h, now).apply(t, parent)
+        val dm = t.resources.displayMetrics
+        val pw = (w * dm.density).toInt()
+        val ph = (h * dm.density).toInt()
+        view.measure(
+            View.MeasureSpec.makeMeasureSpec(pw, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(ph, View.MeasureSpec.EXACTLY)
+        )
+        view.layout(0, 0, pw, ph)
+        val bitmap = Bitmap.createBitmap(pw, ph, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
+        FileOutputStream(File(out, name + ".png")).use {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
+
     @Test
     fun drawWidget() {
         // One prayer logged, so a ticked card, the lit segment and the footer total are all visible.
@@ -95,6 +114,11 @@ class WidgetShotTest {
         // percentage and the words must all have moved on.
         draw("widget_early_day", 320, 300, false, at(12, 20))
         draw("widget_late_day", 320, 300, false, at(15, 20))
+        // The new small card: the prayer coming up and how long is left, at two sizes.
+        for (night in listOf(false, true)) {
+            drawNext("widget_next" + if (night) "_night" else "_day", 160, 160, night, now)
+        }
+        drawNext("widget_next_wide", 220, 140, false, now)
     }
 
     @Test
@@ -114,6 +138,32 @@ class WidgetShotTest {
                 .append(" words=").append(f.remaining)
                 .append('\n')
         }
+
+        // 2. The card is always the day it was drawn for, including the minute after midnight.
+        //    Yesterday at 23:55, just after midnight, and the afternoon: the date printed on the
+        //    card must be that same day every time, and just after midnight the next prayer is
+        //    that day's fajr rather than anything left over from last night.
+        val yesterday = (Calendar.getInstance() as Calendar).apply { add(Calendar.DAY_OF_MONTH, -1) }
+        val cases = listOf(
+            "yesterday 23:55" to (yesterday.clone() as Calendar).apply { set(Calendar.HOUR_OF_DAY, 23); set(Calendar.MINUTE, 55) },
+            "today 00:05" to at(0, 5),
+            "today 15:05" to at(15, 5)
+        )
+        for ((name, cal) in cases) {
+            val fr = PrayerWidget.frame(ctx, cal)
+            val expected = HijriCal.gregorianShort(HijriCal.epochOf(cal))
+            org.junit.Assert.assertTrue(
+                "card date must be the day it is drawn for: $name showed " + fr.dates,
+                fr.dates.startsWith(expected)
+            )
+            log.append("rollover ").append(name)
+                .append(" dates=").append(fr.dates)
+                .append(" next=").append(fr.nextName).append(" ").append(fr.nextTime)
+                .append(" cards=").append(fr.cards.joinToString("/") { it.time })
+                .append('\n')
+        }
+        val justAfterMidnight = PrayerWidget.frame(ctx, at(0, 5))
+        org.junit.Assert.assertEquals("just after midnight the next prayer is fajr", "الفجر", justAfterMidnight.nextName)
 
         // Compare actual shaped image pixels, not typeface attributes or glyph widths from a TextView.
         val f = PrayerWidget.frame(ctx, at(15, 5))

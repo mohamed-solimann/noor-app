@@ -139,34 +139,148 @@ internal object PrayerWidgetArt {
         }
         return Art(bmp,min(w*.099f,hw*.245f))
     }
+    /** The five prayers, drawn here in the app: no borrowed artwork, nothing to attribute. Each is
+     *  a 20x20 stroke figure so the five read as one family at card size. */
     private fun prayerIcon(c: Canvas, x: Float, y: Float, r: Float, key: String, color: Int) {
         val p = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             this.color = color
             style = Paint.Style.STROKE
-            strokeWidth = 1.5f
+            strokeWidth = 1.45f
             strokeCap = Paint.Cap.ROUND
             strokeJoin = Paint.Join.ROUND
         }
         c.save(); c.translate(x, y); c.scale(r / 10f, r / 10f)
-        fun line(a: Float, b: Float, d: Float, e: Float) = c.drawLine(a,b,d,e,p)
-        fun moon() {
-            val crescent = Path().apply {
-                moveTo(2f,-8f); cubicTo(-6f,-10f,-11f,-2f,-8f,4f)
-                cubicTo(-5f,10f,3f,11f,7f,6f); cubicTo(0f,8f,-4f,0f,2f,-8f); close()
+        fun line(a: Float, b: Float, d: Float, e: Float) = c.drawLine(a, b, d, e, p)
+        fun dot(cx: Float, cy: Float, rr: Float) {
+            val fill = Paint(p).apply { style = Paint.Style.FILL }; c.drawCircle(cx, cy, rr, fill)
+        }
+        fun crescent(dx: Float, dy: Float, s: Float) {
+            c.save(); c.translate(dx, dy); c.scale(s, s)
+            val path = Path().apply {
+                moveTo(1.6f, -7.4f)
+                cubicTo(-5.2f, -8.6f, -9.4f, -1.4f, -6.6f, 4.2f)
+                cubicTo(-4.0f, 9.4f, 3.2f, 9.2f, 6.2f, 4.0f)
+                cubicTo(0.4f, 6.4f, -3.0f, -1.0f, 1.6f, -7.4f)
+                close()
             }
-            c.drawPath(crescent,p)
+            c.drawPath(path, p); c.restore()
+        }
+        fun rays(from: Float, to: Float, inner: Float, outer: Float, count: Int) {
+            for (i in 0 until count) {
+                val a = Math.toRadians((from + (to - from) * i / (count - 1).toFloat()).toDouble())
+                line((inner * Math.cos(a)).toFloat(), (inner * Math.sin(a)).toFloat(),
+                     (outer * Math.cos(a)).toFloat(), (outer * Math.sin(a)).toFloat())
+            }
         }
         when (key) {
-            "fajr" -> { c.save(); c.translate(0f,-4f); c.scale(.56f,.56f); moon(); c.restore()
-                c.drawArc(-6f,0f,6f,12f,180f,180f,false,p); line(-9f,6f,9f,6f); line(-5f,9f,5f,9f) }
-            "dhuhr" -> { c.drawCircle(0f,0f,4.1f,p)
-                for(i in 0..7){c.save();c.rotate(i*45f);line(0f,-7f,0f,-9f);c.restore()} }
-            "asr" -> { c.drawCircle(0f,0f,8.8f,p); line(0f,-5f,0f,0f); line(0f,0f,4.8f,2.9f) }
-            "maghrib" -> { c.drawArc(-6f,-7f,6f,5f,180f,180f,false,p); line(-9f,-1f,9f,-1f)
-                line(0f,2f,0f,8f);line(-3f,5f,0f,8f);line(3f,5f,0f,8f) }
-            "isha" -> { moon(); line(6f,-7f,6f,-2f); line(3.5f,-4.5f,8.5f,-4.5f) }
+            // Before sunrise: the crescent low over the horizon with the dawn star.
+            "fajr" -> {
+                crescent(-0.6f, -3.4f, 0.82f)
+                dot(6.6f, -5.6f, 1.15f)
+                line(-8.4f, 5.6f, 8.4f, 5.6f)
+                line(-5.0f, 8.4f, 5.0f, 8.4f)
+            }
+            // Noon: the sun at its height, rays all round.
+            "dhuhr" -> {
+                c.drawCircle(0f, 0f, 3.9f, p)
+                rays(-90f, 270f, 6.0f, 8.4f, 8)
+            }
+            // Afternoon: the sun already low, its rays longer on one side.
+            "asr" -> {
+                c.drawCircle(0f, -1.2f, 3.5f, p)
+                rays(-180f, 0f, 5.4f, 7.6f, 5)
+                rays(10f, 80f, 5.4f, 7.2f, 2)
+                line(-8.4f, 6.2f, 8.4f, 6.2f)
+            }
+            // Sunset: the sun going under the horizon, a ray still up.
+            "maghrib" -> {
+                c.save(); c.clipRect(-10f, -10f, 10f, 2.2f)
+                c.drawCircle(0f, 2.2f, 4.0f, p); c.restore()
+                rays(-160f, -20f, 5.6f, 8.2f, 4)
+                line(-8.4f, 2.2f, 8.4f, 2.2f)
+                line(0f, 4.6f, 0f, 8.6f); line(-2.4f, 6.4f, 0f, 8.8f); line(2.4f, 6.4f, 0f, 8.8f)
+            }
+            // Night: the crescent with two stars.
+            "isha" -> {
+                crescent(-1.2f, 0.6f, 0.94f)
+                dot(6.2f, -6.0f, 1.05f); dot(7.4f, 2.6f, 0.75f)
+            }
         }
         c.restore()
+    }
+
+    /** The small card: the prayer coming up, its time, and how long is left, all in Cairo. */
+    fun drawNext(ctx: Context, f: PrayerWidget.Frame, widthDp: Int, heightDp: Int): Bitmap {
+        val w = widthDp.coerceIn(90, 600).toFloat()
+        val h = heightDp.coerceIn(90, 600).toFloat()
+        val density = min(ctx.resources.displayMetrics.density, 740f / maxOf(w, h))
+        val bmp = Bitmap.createBitmap((w * density).roundToInt(), (h * density).roundToInt(), Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp).apply { scale(bmp.width / w, bmp.height / h) }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
+        val bold = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_bold))
+        val normal = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_regular))
+        fun box(r: RectF, radius: Float, fill: Int, border: Int = 0) {
+            p.shader = null; p.style = Paint.Style.FILL; p.color = fill; c.drawRoundRect(r, radius, radius, p)
+            if (border != 0) { p.style = Paint.Style.STROKE; p.strokeWidth = .7f; p.color = border
+                c.drawRoundRect(r, radius, radius, p); p.style = Paint.Style.FILL }
+        }
+        fun words(text: String, x: Float, y: Float, size: Float, color: Int, weight: Boolean = false,
+                  align: Paint.Align = Paint.Align.RIGHT, max: Float = w * .9f) {
+            p.shader = null; p.style = Paint.Style.FILL; p.typeface = if (weight) bold else normal
+            p.color = color; p.textSize = size; p.textAlign = Paint.Align.LEFT
+            val textPaint = TextPaint(p)
+            val layout = StaticLayout.Builder.obtain(text, 0, text.length, textPaint, max.roundToInt().coerceAtLeast(1))
+                .setIncludePad(false).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+                .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_RTL)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
+            val move = when (align) {
+                Paint.Align.LEFT -> layout.getLineLeft(0)
+                Paint.Align.CENTER -> (layout.getLineLeft(0) + layout.getLineRight(0)) / 2f
+                else -> layout.getLineRight(0)
+            }
+            c.save(); c.translate(x - move, y - layout.getLineBaseline(0)); layout.draw(c); c.restore()
+        }
+        val s = min(w, h) / 150f
+        val radius = 16f * min(1.4f, w / 130f)
+        val bg = RectF(.5f, .5f, w - .5f, h - .5f)
+        p.shader = LinearGradient(0f, 0f, w, h,
+            intArrayOf(0xFF17333C.toInt(), 0xFF1E2A38.toInt(), 0xFF16233A.toInt()), null, Shader.TileMode.CLAMP)
+        c.drawRoundRect(bg, radius, radius, p); p.shader = null
+        val outline = Path().apply { addRoundRect(bg, radius, radius, Path.Direction.CW) }
+        c.save(); c.clipPath(outline)
+        p.shader = RadialGradient(w * .82f, h * .12f, w * .9f,
+            intArrayOf(0x4A5C502D, 0x005C502D), null, Shader.TileMode.CLAMP)
+        c.drawRect(bg, p); p.shader = null
+        p.color = 0x16DFDFC7; p.style = Paint.Style.STROKE; p.strokeWidth = .5f * s
+        for (k in 0..2) {
+            val x = w * (.62f + .17f * k); val y = h * .17f; val q = 9f * s
+            c.save(); c.rotate(45f, x, y); c.drawRect(x - q, y - q, x + q, y + q, p); c.restore()
+        }
+        c.restore()
+        box(bg, radius, 0, edge)
+
+        val pad = w * .085f
+        words("الصلاة القادمة", w - pad, h * .205f, 9.4f * s, dim, false, Paint.Align.RIGHT, w - 2 * pad)
+        val iconCx = pad + 11f * s
+        val iconCy = h * .50f
+        prayerIcon(c, iconCx, iconCy, 11f * s, f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
+        words("صلاة ${f.nextName}", w - pad, h * .43f, 19f * s, ink, true, Paint.Align.RIGHT, w - 2 * pad)
+        words(f.nextTime, w - pad, h * .615f, 11.5f * s, mint, true, Paint.Align.RIGHT, w - 2 * pad)
+
+        val pill = RectF(pad, h * .72f, w - pad, h * .895f)
+        box(pill, pill.height() / 2f, 0x2E6EE8B2)
+        words(f.remaining, pill.centerX(), pill.centerY() + 3.1f * s, 10.2f * s, gold, true,
+            Paint.Align.CENTER, pill.width() - 6f * s)
+
+        val track = RectF(pad, h - 4.5f * s, w - pad, h - 2.2f * s)
+        box(track, 2f * s, 0x386D8890)
+        val fraction = if (f.span <= 0) 0f else (f.elapsed.toFloat() / f.span).coerceIn(0f, 1f)
+        if (fraction > 0) {
+            p.shader = LinearGradient(track.left, 0f, track.left + fraction * track.width(), 0f, mint, gold, Shader.TileMode.CLAMP)
+            c.drawRoundRect(track.left, track.top, track.left + fraction * track.width(), track.bottom, 2f * s, 2f * s, p)
+            p.shader = null
+        }
+        return bmp
     }
 
 }

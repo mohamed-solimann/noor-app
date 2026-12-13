@@ -31,6 +31,7 @@ import java.util.Calendar
 object PrayerWidget {
     const val ACTION_TICK = "com.soliman.noor.widget.TICK"
     const val ACTION_FLIP = "com.soliman.noor.widget.FLIP"
+    const val ACTION_ROLL = "com.soliman.noor.widget.ROLL"
     const val ACTION_LOG = "com.soliman.noor.widget.LOG"
     const val EXTRA_STATE = "state"
     const val EXTRA_PRAYER = "prayer"
@@ -159,7 +160,9 @@ object PrayerWidget {
             }
         }
 
-        val todayEpoch = HijriCal.todayEpoch()
+        // The dates come from the same instant as the times, so a frame drawn across midnight
+        // cannot carry today's times beside yesterday's date (or the other way round).
+        val todayEpoch = HijriCal.epochOf(now)
         val city = PrayerConfig.cities.getOrNull(Prefs.city(ctx))?.name ?: "موقعي الحالي"
 
         return Frame(
@@ -292,6 +295,7 @@ object PrayerWidget {
      *  one exact alarm that starts the countdown over on the next prayer. */
     fun refresh(ctx: Context) {
         updateAll(ctx)
+        NextPrayerWidget.updateAll(ctx)
         schedule(ctx)
         scheduleFlip(ctx)
     }
@@ -305,6 +309,20 @@ object PrayerWidget {
 
     private fun schedule(ctx: Context) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        // The minute tick below is inexact and the phone may be asleep for hours, so the day itself
+        // gets one wake just after midnight: that is what keeps the card on today's date and times
+        // instead of last night's until he happens to unlock it.
+        val roll = rollIntent(ctx)
+        am.cancel(roll)
+        val midnight = (Calendar.getInstance() as Calendar).apply {
+            add(Calendar.DAY_OF_MONTH, 1)
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 1); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+        }
+        try {
+            am.setExact(AlarmManager.RTC_WAKEUP, midnight.timeInMillis, roll)
+        } catch (e: Exception) {
+            am.set(AlarmManager.RTC_WAKEUP, midnight.timeInMillis, roll)
+        }
         val pi = tickIntent(ctx)
         am.cancel(pi)
         // Inexact on purpose: the system is free to batch this with other work, and the minute is
@@ -335,7 +353,14 @@ object PrayerWidget {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         am.cancel(tickIntent(ctx))
         am.cancel(flipIntent(ctx))
+        am.cancel(rollIntent(ctx))
     }
+
+    private fun rollIntent(ctx: Context): PendingIntent = PendingIntent.getBroadcast(
+        ctx, 4,
+        Intent(ctx, PrayerWidgetProvider::class.java).setAction(ACTION_ROLL),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
 
     private fun tickIntent(ctx: Context): PendingIntent = PendingIntent.getBroadcast(
         ctx, 1,
@@ -410,11 +435,75 @@ class PrayerWidgetProvider : AppWidgetProvider() {
             }
             PrayerWidget.ACTION_TICK,
             PrayerWidget.ACTION_FLIP,
+            PrayerWidget.ACTION_ROLL,
+            Intent.ACTION_DATE_CHANGED,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_USER_PRESENT -> PrayerWidget.refresh(ctx)
+            else -> super.onReceive(ctx, intent)
+        }
+    }
+}
+
+/**
+ * The small card he asked for: the prayer coming up, its time, and how long is left, in Cairo and
+ * nothing else. It reads the same frame the big card draws, so the two can never disagree.
+ */
+object NextPrayerWidget {
+    fun updateAll(ctx: Context) {
+        val mgr = AppWidgetManager.getInstance(ctx)
+        val ids = mgr.getAppWidgetIds(ComponentName(ctx, NextPrayerWidgetProvider::class.java))
+        for (id in ids) mgr.updateAppWidget(id, viewsFor(ctx, id))
+    }
+
+    fun viewsFor(ctx: Context, widgetId: Int): RemoteViews {
+        val opts = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(widgetId)
+        val w = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 150).takeIf { it > 0 } ?: 150
+        val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).takeIf { it > 0 } ?: 150
+        return views(ctx, w, h)
+    }
+
+    fun views(ctx: Context, width: Int, height: Int, now: Calendar = Calendar.getInstance()): RemoteViews {
+        val f = PrayerWidget.frame(ctx, now)
+        val rv = RemoteViews(ctx.packageName, R.layout.widget_next)
+        rv.setImageViewBitmap(R.id.widget_next_art, PrayerWidgetArt.drawNext(ctx, f, width, height))
+        rv.setContentDescription(R.id.widget_next_root, "الصلاة القادمة ${f.nextName} ${f.nextTime}، ${f.remaining}")
+        rv.setOnClickPendingIntent(R.id.widget_next_root, PendingIntent.getActivity(
+            ctx, 5,
+            Intent(ctx, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        ))
+        return rv
+    }
+}
+
+/** The small card's own receiver: the system events that can move the next prayer redraw it. */
+class NextPrayerWidgetProvider : AppWidgetProvider() {
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        for (id in ids) mgr.updateAppWidget(id, NextPrayerWidget.viewsFor(ctx, id))
+        PrayerWidget.refresh(ctx)
+    }
+
+    override fun onAppWidgetOptionsChanged(
+        ctx: Context, mgr: AppWidgetManager, id: Int, newOptions: android.os.Bundle
+    ) {
+        mgr.updateAppWidget(id, NextPrayerWidget.viewsFor(ctx, id))
+    }
+
+    override fun onEnabled(ctx: Context) {
+        PrayerWidget.refresh(ctx)
+    }
+
+    override fun onReceive(ctx: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_DATE_CHANGED,
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED -> PrayerWidget.refresh(ctx)
             else -> super.onReceive(ctx, intent)
         }
     }
