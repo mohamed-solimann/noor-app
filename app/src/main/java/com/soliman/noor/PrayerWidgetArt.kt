@@ -261,11 +261,12 @@ internal object PrayerWidgetArt {
 
         val pad = w * .085f
         words("الصلاة القادمة", w - pad, h * .205f, 9.4f * s, dim, false, Paint.Align.RIGHT, w - 2 * pad)
-        val iconCx = pad + 11f * s
-        val iconCy = h * .50f
-        prayerIcon(c, iconCx, iconCy, 11f * s, f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
-        words("صلاة ${f.nextName}", w - pad, h * .43f, 19f * s, ink, true, Paint.Align.RIGHT, w - 2 * pad)
-        words(f.nextTime, w - pad, h * .615f, 11.5f * s, mint, true, Paint.Align.RIGHT, w - 2 * pad)
+        // The icon gets its own corner on the header line, so the prayer name below it can use the
+        // full width of the card instead of being squeezed against the drawing.
+        prayerIcon(c, pad + 9.5f * s, h * .225f, 9.5f * s,
+            f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
+        words("صلاة ${f.nextName}", w - pad, h * .47f, 17f * s, ink, true, Paint.Align.RIGHT, w - 2 * pad)
+        words(f.nextTime, w - pad, h * .645f, 11.5f * s, mint, true, Paint.Align.RIGHT, w - 2 * pad)
 
         val pill = RectF(pad, h * .72f, w - pad, h * .895f)
         box(pill, pill.height() / 2f, 0x2E6EE8B2)
