@@ -253,8 +253,7 @@ class WidgetShotTest {
         log.append("provider cells=").append(cellW).append("x").append(cellH)
             .append(" minHeight=").append(minH)
             .append(" preview=").append(if (previewId == 0) "none" else "set")
-            .append('
-')
+            .append('\n')
         org.junit.Assert.assertEquals("the small card is offered two cells wide", 2, cellW)
         org.junit.Assert.assertEquals("the small card is offered one cell tall", 1, cellH)
         org.junit.Assert.assertTrue(
@@ -314,8 +313,7 @@ class WidgetShotTest {
                 log.append("strip chronometer t0=").append(first)
                     .append(" t+3.2s=").append(second)
                     .append(" seconds=").append(seconds(first)).append("->").append(seconds(second))
-                    .append('
-')
+                    .append('\n')
             }
         } catch (e: Throwable) {
             throw AssertionError("strip countdown check failed", e)
