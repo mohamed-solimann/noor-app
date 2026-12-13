@@ -188,6 +188,37 @@ def add_small_card(title, host):
     return True
 
 
+def pin_route():
+    """Asks the app to pin the widget, which is the one way to place it without a drag.
+
+    One attempt only: the launcher draws its own confirmation, we tap Add, and if nothing lands we
+    say so and stop.
+    """
+    log("the picker's own drag did not place the widget; asking the app to pin it")
+    proc = subprocess.Popen(
+        ["adb", "shell", "am", "instrument", "-w", "-e", "class", "com.soliman.noor.PinWidgetTest",
+         "com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner"],
+        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    tapped = False
+    for _ in range(16):
+        time.sleep(1.5)
+        n = find(anyof=["Add", "إضافة", "Add to Home screen", "أضف", "Add widget"])
+        if n:
+            log(f"pin dialog found, tapping {(n['text'] or n['desc'])[:40]!r}")
+            tap(n, 3.5)
+            tapped = True
+            break
+    try:
+        out = proc.communicate(timeout=45)[0] or ""
+        log("pin test:", " ".join(out.split())[-200:])
+    except subprocess.TimeoutExpired:
+        proc.kill()
+        log("pin test did not finish in time")
+    if not tapped:
+        log("miss: the pin confirmation never appeared")
+    return tapped
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     log("picker: opening")
@@ -207,6 +238,13 @@ def main():
             add_small_card(title, host)
     adb("shell", "input", "keyevent", "KEYCODE_HOME")
     time.sleep(3)
+    words, clock = widget_reads()
+    if not words:
+        dump("home screen before the pin route")
+        shot("widget_pin_before")
+        pin_route()
+        adb("shell", "input", "keyevent", "KEYCODE_HOME")
+        time.sleep(3)
     reads = []
     for i, wait in enumerate([0, 65, 65]):
         if wait:

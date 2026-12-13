@@ -1,23 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The prayer icon as the picker preview draws it: the same crescent with two stars the card draws
-     in code for isha, in the same mint, so the preview and the card carry the same mark. A crescent
-     is one circle with an offset circle cut out of it (evenOdd), and the two dots are the stars. -->
+<!-- The prayer icon as the picker preview draws it: the same isha mark the card draws in code, an
+     outlined crescent with two stars, in the same mint and with the same stroke, so the preview and
+     the card carry the same icon rather than two different ones. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
 
-    <path
-        android:fillColor="#6EE8B2"
-        android:fillType="evenOdd"
-        android:pathData="M11.6,3.2 a8.8,8.8 0 1,0 0,17.6 a8.8,8.8 0 1,0 0,-17.6 Z M15.2,1.8 a8.8,8.8 0 1,0 0,17.6 a8.8,8.8 0 1,0 0,-17.6 Z" />
+    <group
+        android:translateX="12"
+        android:translateY="12"
+        android:scaleX="0.94"
+        android:scaleY="0.94">
 
-    <path
-        android:fillColor="#6EE8B2"
-        android:pathData="M18.4,4.6 m-1.15,0 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0" />
+        <group
+            android:translateX="-1.2"
+            android:translateY="0.6">
 
-    <path
-        android:fillColor="#6EE8B2"
-        android:pathData="M20.7,8.9 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0" />
+            <path
+                android:fillColor="#00000000"
+                android:pathData="M1.6,-7.4 C-5.2,-8.6 -9.4,-1.4 -6.6,4.2 C-4.0,9.4 3.2,9.2 6.2,4.0 C0.4,6.4 -3.0,-1.0 1.6,-7.4 Z"
+                android:strokeColor="#6EE8B2"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="1.45" />
+
+            <path
+                android:fillColor="#6EE8B2"
+                android:pathData="M6.2,-6.0 m-1.05,0 a1.05,1.05 0 1,0 2.1,0 a1.05,1.05 0 1,0 -2.1,0" />
+
+            <path
+                android:fillColor="#6EE8B2"
+                android:pathData="M7.4,2.6 m-0.75,0 a0.75,0.75 0 1,0 1.5,0 a0.75,0.75 0 1,0 -1.5,0" />
+        </group>
+    </group>
 </vector>
