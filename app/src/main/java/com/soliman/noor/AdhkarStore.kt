@@ -23,32 +23,34 @@ object AdhkarStore {
         )
     }
 
-    private fun key(day: String, gi: Int, di: Int) = "a_${day}_${gi}_$di"
+    // Keyed by the section's title, not by where it sits in the list: «أذكاري» comes first on the
+    // screen, and a section's counts must not move because another section was added above it.
+    private fun key(day: String, group: String, di: Int) = "a_${day}_${group}_$di"
 
-    fun count(ctx: Context, gi: Int, di: Int): Int = sp(ctx).getInt(key(today(), gi, di), 0)
+    fun count(ctx: Context, group: String, di: Int): Int = sp(ctx).getInt(key(today(), group, di), 0)
 
     /** One tap: never goes past the dhikr's own count, so the tick stays honest. */
-    fun bump(ctx: Context, gi: Int, di: Int, target: Int): Int {
-        val now = count(ctx, gi, di)
+    fun bump(ctx: Context, group: String, di: Int, target: Int): Int {
+        val now = count(ctx, group, di)
         if (now >= target) return now
         val next = now + 1
-        sp(ctx).edit().putInt(key(today(), gi, di), next).apply()
+        sp(ctx).edit().putInt(key(today(), group, di), next).apply()
         return next
     }
 
-    fun reset(ctx: Context, gi: Int, di: Int) {
-        sp(ctx).edit().remove(key(today(), gi, di)).apply()
+    fun reset(ctx: Context, group: String, di: Int) {
+        sp(ctx).edit().remove(key(today(), group, di)).apply()
     }
 
-    fun resetGroup(ctx: Context, gi: Int, size: Int) {
+    fun resetGroup(ctx: Context, group: String, size: Int) {
         val ed = sp(ctx).edit()
-        for (di in 0 until size) ed.remove(key(today(), gi, di))
+        for (di in 0 until size) ed.remove(key(today(), group, di))
         ed.apply()
     }
 
     /** How many dhikr of this group reached their own count today. */
-    fun groupDone(ctx: Context, gi: Int, items: List<Dhikr>): Int =
-        items.indices.count { count(ctx, gi, it) >= dhikrTarget(items[it].count) }
+    fun groupDone(ctx: Context, group: String, items: List<Dhikr>): Int =
+        items.indices.count { count(ctx, group, it) >= dhikrTarget(items[it].count) }
 
     fun prune(ctx: Context) {
         val day = today()

@@ -1,5 +1,6 @@
 package com.soliman.noor
 
+import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -14,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoStories
 import androidx.compose.material.icons.rounded.Bedtime
+import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.DirectionsWalk
@@ -50,7 +52,12 @@ private val AdhkarIcons = listOf<ImageVector>(
     Icons.Rounded.Spa
 )
 
-private fun adhkarIcon(gi: Int): ImageVector = AdhkarIcons.getOrElse(gi) { Icons.Rounded.AutoStories }
+private fun adhkarIcon(gi: Int): ImageVector =
+    if (gi == 0) Icons.Rounded.Bookmark else AdhkarIcons.getOrElse(gi - 1) { Icons.Rounded.AutoStories }
+
+/** «أذكاري» sits first, right under the day's card; the bundled sections follow it. */
+private fun adhkarGroups(ctx: Context): List<DhikrGroup> =
+    listOf(MyAdhkar.group(ctx)) + AdhkarData.groups
 
 /**
  * الأذكار: the sections as cards with how much of each is done today, and every dhikr in a
@@ -79,9 +86,11 @@ fun AdhkarScreen() {
 @Composable
 private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
     val ctx = LocalContext.current
-    val groups = AdhkarData.groups
-    val done = remember(tick) { IntArray(groups.size) { gi -> AdhkarStore.groupDone(ctx, gi, groups[gi].items) } }
-    val totalItems = remember { groups.sumOf { it.items.size } }
+    val groups = remember(tick) { adhkarGroups(ctx) }
+    val done = remember(tick) {
+        IntArray(groups.size) { gi -> AdhkarStore.groupDone(ctx, groups[gi].title, groups[gi].items) }
+    }
+    val totalItems = remember(tick) { groups.sumOf { it.items.size } }
     val doneItems = done.sum()
     val pct = if (totalItems == 0) 0 else doneItems * 100 / totalItems
 
@@ -108,7 +117,7 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
                 for (c in 0 until 2) {
                     val gi = row * 2 + c
                     if (gi < groups.size) {
-                        AdhkarCategoryCard(gi, done[gi], Modifier.weight(1f).fillMaxHeight()) { onOpen(gi) }
+                        AdhkarCategoryCard(gi, groups[gi], done[gi], Modifier.weight(1f).fillMaxHeight()) { onOpen(gi) }
                     } else {
                         Spacer(Modifier.weight(1f))
                     }
@@ -165,8 +174,7 @@ private fun TodayAdhkarCard(done: Int, total: Int, pct: Int) {
 }
 
 @Composable
-private fun AdhkarCategoryCard(gi: Int, done: Int, modifier: Modifier, onOpen: () -> Unit) {
-    val g = AdhkarData.groups[gi]
+private fun AdhkarCategoryCard(gi: Int, g: DhikrGroup, done: Int, modifier: Modifier, onOpen: () -> Unit) {
     val total = g.items.size
     val complete = total > 0 && done >= total
     Surface(
@@ -236,10 +244,10 @@ private fun AdhkarGroupView(
     onBack: () -> Unit
 ) {
     val ctx = LocalContext.current
-    val groups = AdhkarData.groups
+    val groups = remember(tick) { adhkarGroups(ctx) }
     val g = groups[gi]
     var askReset by remember { mutableStateOf(false) }
-    val done = remember(tick, gi) { AdhkarStore.groupDone(ctx, gi, g.items) }
+    val done = remember(tick, gi) { AdhkarStore.groupDone(ctx, g.title, g.items) }
     BackHandler { onBack() }
 
     Column(Modifier.fillMaxSize()) {
@@ -299,15 +307,39 @@ private fun AdhkarGroupView(
             Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
         ) {
-            items(g.items.size) { di ->
-                DhikrCard(gi = gi, di = di, tick = tick, onCount = onCount)
+            if (g.items.isEmpty()) {
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(24.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(Modifier.padding(18.dp)) {
+                            Text(
+                                "لسه مفيش أذكار هنا",
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp, fontWeight = FontWeight.Bold
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Text(
+                                "الأذكار اللي هتبعتها هتتحط هنا، كل ذكر وتحته شرحه أو فضله.",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                            )
+                        }
+                    }
+                }
             }
-            item {
-                Text(
-                    "دوس على الذكر نفسه عشان تعدّه، وعلامة السهم عشان تصفّره.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
-                    modifier = Modifier.padding(vertical = 12.dp)
-                )
+            items(g.items.size) { di ->
+                DhikrCard(group = g.title, di = di, d = g.items[di], tick = tick, onCount = onCount)
+            }
+            if (g.items.isNotEmpty()) {
+                item {
+                    Text(
+                        "دوس على الذكر نفسه عشان تعدّه، وعلامة السهم عشان تصفّره.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
+                        modifier = Modifier.padding(vertical = 12.dp)
+                    )
+                }
             }
         }
     }
@@ -319,7 +351,7 @@ private fun AdhkarGroupView(
             text = { Text("عدّاد كل ذكر في القسم ده هيرجع لصفر. متأكد؟") },
             confirmButton = {
                 TextButton(onClick = {
-                    AdhkarStore.resetGroup(ctx, gi, g.items.size)
+                    AdhkarStore.resetGroup(ctx, g.title, g.items.size)
                     askReset = false
                     onCount()
                 }) { Text("صفّر") }
@@ -332,11 +364,10 @@ private fun AdhkarGroupView(
 }
 
 @Composable
-private fun DhikrCard(gi: Int, di: Int, tick: Int, onCount: () -> Unit) {
+private fun DhikrCard(group: String, di: Int, d: Dhikr, tick: Int, onCount: () -> Unit) {
     val ctx = LocalContext.current
-    val d = AdhkarData.groups[gi].items[di]
-    val target = remember(gi, di) { dhikrTarget(d.count) }
-    val count = remember(tick, gi, di) { AdhkarStore.count(ctx, gi, di) }
+    val target = remember(group, di) { dhikrTarget(d.count) }
+    val count = remember(tick, group, di) { AdhkarStore.count(ctx, group, di) }
     val done = count >= target
     val frac by animateFloatAsState(
         targetValue = if (target <= 1) {
@@ -349,7 +380,7 @@ private fun DhikrCard(gi: Int, di: Int, tick: Int, onCount: () -> Unit) {
     )
 
     fun countOnce() {
-        val next = AdhkarStore.bump(ctx, gi, di, target)
+        val next = AdhkarStore.bump(ctx, group, di, target)
         buzz(ctx, if (next >= target) 22L else 10L)
         onCount()
     }
@@ -381,6 +412,13 @@ private fun DhikrCard(gi: Int, di: Int, tick: Int, onCount: () -> Unit) {
                 d.text, color = MaterialTheme.colorScheme.onSurface,
                 fontSize = 19.sp, lineHeight = 34.sp
             )
+            if (d.note.isNotEmpty()) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    d.note, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontSize = 13.sp, lineHeight = 22.sp
+                )
+            }
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
@@ -408,7 +446,7 @@ private fun DhikrCard(gi: Int, di: Int, tick: Int, onCount: () -> Unit) {
                 if (count > 0) {
                     IconButton(
                         onClick = {
-                            AdhkarStore.reset(ctx, gi, di)
+                            AdhkarStore.reset(ctx, group, di)
                             onCount()
                         },
                         modifier = Modifier.size(34.dp)

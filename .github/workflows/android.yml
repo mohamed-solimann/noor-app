@@ -93,6 +93,11 @@ jobs:
             # never fires outside the window he set, and that a window past midnight is read right.
             adb shell am instrument -w -e class com.soliman.noor.SalatScheduleTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-schedule.txt
             grep -F 'OK (1 test)' shots/salat-schedule.txt
+            # «أذكاري» reads its entries from an asset he will fill: the file is there and parses.
+            adb shell am instrument -w -e class com.soliman.noor.MyAdhkarTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/my-adhkar.txt
+            grep -F 'OK (1 test)' shots/my-adhkar.txt
+            adb exec-out run-as com.soliman.noor cat files/myadhkar/check.txt > shots/my-adhkar-check.txt || true
+            cat shots/my-adhkar-check.txt || true
             adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-check.txt || true
             cat shots/salat-check.txt || true
             adb shell dumpsys notification --noredact > shots/notifications.txt || true

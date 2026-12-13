@@ -1,6 +1,11 @@
 package com.soliman.noor
 
-data class Dhikr(val text: String, val count: String = "")
+import android.content.Context
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** [note] is the شرح or the فضل of the dhikr, shown under it; the bundled sections have none. */
+data class Dhikr(val text: String, val count: String = "", val note: String = "")
 data class DhikrGroup(val title: String, val items: List<Dhikr>)
 
 object AdhkarData {
@@ -72,4 +77,38 @@ fun dhikrTarget(count: String): Int {
     }
     if (cur >= 0) sum += cur
     return if (sum <= 0) 1 else sum
+}
+
+/**
+ * «أذكاري»: the adhkar he sends himself, each with its شرح or فضل written under it.
+ *
+ * The entries live in assets/my_adhkar.json and not in code, so adding one is a line of data:
+ * its text, the count if he says it a set number of times, and the note that shows beneath it.
+ * An entry without text is skipped rather than drawn empty, and a missing or broken file leaves the
+ * section empty instead of taking the screen down with it.
+ */
+object MyAdhkar {
+    const val TITLE = "أذكاري"
+    private const val FILE = "my_adhkar.json"
+
+    fun items(ctx: Context): List<Dhikr> {
+        val raw = try {
+            ctx.assets.open(FILE).bufferedReader().use { it.readText() }
+        } catch (e: Exception) {
+            return emptyList()
+        }
+        return try {
+            val entries = JSONObject(raw).optJSONArray("entries") ?: JSONArray()
+            (0 until entries.length()).mapNotNull { i ->
+                val o = entries.optJSONObject(i) ?: return@mapNotNull null
+                val text = o.optString("text").trim()
+                if (text.isEmpty()) return@mapNotNull null
+                Dhikr(text, o.optString("count").trim(), o.optString("note").trim())
+            }
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun group(ctx: Context): DhikrGroup = DhikrGroup(TITLE, items(ctx))
 }

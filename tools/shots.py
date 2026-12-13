@@ -303,6 +303,10 @@ def main():
     if tap("أذكار الصباح"):
         shot("09-adhkar-section")
         back()
+    # «أذكاري» is the first card, right under the day's: shoot the card and what it opens to.
+    if tap("أذكاري"):
+        shot("09b-adhkar-mine")
+        back()
 
     tap("المصحف", "bottom")
     shot("10-mushaf-index")
