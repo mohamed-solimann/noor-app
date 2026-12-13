@@ -44,7 +44,7 @@ fun SalatSettings() {
                 Column(Modifier.weight(1f)) {
                     Text("الصلاة على النبي", color = colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                     Text(
-                        "بيقول «صلِّ على محمد» بصوت الموبايل، في الوقت اللي تختاره بس",
+                        "بيقول «صلِّ على محمد» بصوته المسجّل في التطبيق، في الوقت اللي تختاره بس",
                         color = colors.onSurfaceVariant,
                         fontSize = 12.sp
                     )

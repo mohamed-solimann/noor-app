@@ -14,13 +14,6 @@
     <!-- Lets him allow the adhan to step around Do Not Disturb; without it he is asked, and refused. -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
     <uses-feature android:name="android.hardware.sensor.compass" android:required="false"/>
-    <!-- The «صلِّ على محمد» reminder is spoken by the phone's own Arabic voice, so the app has to be
-         able to see which voice engine is installed. -->
-    <queries>
-        <intent>
-            <action android:name="android.intent.action.TTS_SERVICE"/>
-        </intent>
-    </queries>
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

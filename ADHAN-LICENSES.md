@@ -21,6 +21,17 @@ Notes:
 - 3.0 shipped four Wikimedia Commons recordings (CC0 and CC BY-SA 4.0). They were replaced in 3.1 by
   his own recordings and removed from the app, so no attribution obligation carries into this build.
 
+## The «صلِّ على محمد» clip
+
+`app/src/main/res/raw/salat_mohamed.wav` is the line the «صلِّ على محمد» reminder says: 2.8 s, 24 kHz,
+mono, one voice in Modern Standard Arabic, made for the app (a generated voice, not a recording of a
+person) and bundled as it is. It belongs to the app, carries no third-party licence, and needs no
+attribution.
+
+| File in the app | What it says | Where it came from | Size (bytes) | sha256 |
+|---|---|---|---|---|
+| `salat_mohamed.wav` | «صلِّ على محمد» (2.8 s) | Made for the app, 13 Dec 2026 | 142,160 | `9ad94195bb4258164dc7b29de24868ccadb86d9cb9e1f45bfc8bd79833cf9d16` |
+
 ## Replacing a bundled recording
 
 The six slots are fixed: `adhan_1.mp3` (أذان ١) through `adhan_6.mp3` (أذان ٦).

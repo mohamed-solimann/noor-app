@@ -8,12 +8,10 @@ import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import android.media.AudioManager
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Build
-import android.os.Bundle
-import android.speech.tts.TextToSpeech
 import java.util.Calendar
-import java.util.Locale
 
 /**
  * «صلِّ على محمد»: a short reminder the app says on its own, every quarter, half or whole hour,
@@ -201,37 +199,29 @@ object SalatReminder {
         }
     }
 
-    private var speaker: TextToSpeech? = null
+    private var player: MediaPlayer? = null
 
-    /** The words on the alarm stream, so a phone on silent still says them. */
+    /** The words, from the clip the app carries, on the alarm stream, so a phone on silent still
+     *  says them. It is two and a half seconds long and it does not loop. */
     private fun speak(ctx: Context) {
-        val app = ctx.applicationContext
-        val ready = speaker
-        if (ready != null) {
-            val stream = Bundle().apply {
-                putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_ALARM)
-            }
-            ready.speak(WORDS, TextToSpeech.QUEUE_FLUSH, stream, "salat")
-            return
+        try {
+            player?.release()
+        } catch (e: Exception) {
+            // Already gone; the new one is what matters.
         }
-        speaker = TextToSpeech(app) { status ->
-            val tts = speaker ?: return@TextToSpeech
-            if (status != TextToSpeech.SUCCESS) {
-                speaker = null
-                return@TextToSpeech
-            }
-            val arabic = tts.setLanguage(Locale("ar"))
-            if (arabic == TextToSpeech.LANG_MISSING_DATA || arabic == TextToSpeech.LANG_NOT_SUPPORTED) {
-                tts.shutdown()
-                speaker = null
-                return@TextToSpeech
-            }
-            tts.setSpeechRate(0.92f)
-            val stream = Bundle().apply {
-                putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_ALARM)
-            }
-            tts.speak(WORDS, TextToSpeech.QUEUE_FLUSH, stream, "salat")
+        val p = MediaPlayer.create(ctx.applicationContext, R.raw.salat_mohamed) ?: return
+        p.setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ALARM)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                .build()
+        )
+        p.setOnCompletionListener {
+            it.release()
+            if (player === it) player = null
         }
+        player = p
+        p.start()
     }
 }
 

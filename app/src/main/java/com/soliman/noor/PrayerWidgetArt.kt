@@ -310,10 +310,12 @@ internal object PrayerWidgetArt {
         val wantLabel = h >= 52f && avail >= measure(label, labelSize, normal) + h * .12f
 
         val nameSize = (h * .30f).coerceIn(8f, 20f)
-        var shown = f.nextName
+        // The name is sized to the width it has; the word «صلاة» joins it only when it still fits
+        // at that size, so a long name never shrinks to make room for a word it did not need.
         var size = nameSize
-        while (size > h * .20f && measure("صلاة $shown", size, bold) > avail) size -= .5f
-        if (measure("صلاة $shown", size, bold) <= avail) shown = "صلاة $shown"
+        while (size > h * .20f && measure(f.nextName, size, bold) > avail) size -= .5f
+        val withWord = "صلاة ${f.nextName}"
+        val shown = if (measure(withWord, size, bold) <= avail) withWord else f.nextName
         val timeSize = (h * .20f).coerceIn(6.5f, 12f)
         val showTime = avail >= measure(f.nextTime, timeSize, bold)
 
@@ -419,7 +421,7 @@ internal object PrayerWidgetArt {
         p.strokeWidth = (.95f * s).coerceAtLeast(.6f)
         p.strokeCap = Paint.Cap.ROUND
         p.color = mint
-        c.drawArc(RectF(pad + iconR - iconR, h * .225f - iconR, pad + iconR + iconR, h * .225f + iconR), 320f, 300f, false, p)
+        c.drawArc(RectF(pad, h * .225f - iconR, pad + iconR * 2f, h * .225f + iconR), 320f, 300f, false, p)
         p.style = Paint.Style.FILL; p.strokeCap = Paint.Cap.BUTT
         prayerIcon(c, pad + iconR, h * .225f, 6.8f * s,
             f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
