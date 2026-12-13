@@ -1,33 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- What the widget picker shows for the small card: the same card, with sample values in place of
-     a live frame. The launcher inflates this before the widget exists, so nothing here is computed
-     and the countdown is a plain number. Without it the picker falls back to its own empty
-     placeholder, which is what he saw: a blank gradient and a stray 00:00. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     a live frame, laid out the way the card lays itself out (the prayer icon at the start, its name,
+     then the countdown at the end). The launcher inflates this before the widget exists, so nothing
+     here is computed. Without it the picker falls back to its own empty placeholder, which is what
+     he saw: a blank gradient and a stray 00:00. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layoutDirection="rtl"
     android:background="@drawable/widget_next_bg"
-    android:paddingStart="8dp"
-    android:paddingEnd="8dp">
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="9dp"
+    android:paddingEnd="9dp">
 
-    <TextView
-        android:id="@+id/preview_countdown"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end|center_vertical"
-        android:fontFamily="@font/cairo_bold"
-        android:includeFontPadding="false"
-        android:text="@string/widget_next_preview_countdown"
-        android:textColor="#F8D785"
-        android:textSize="12sp"
-        android:textStyle="bold" />
+    <ImageView
+        android:id="@+id/preview_icon"
+        android:layout_width="15dp"
+        android:layout_height="15dp"
+        android:contentDescription="@null"
+        android:src="@drawable/widget_next_preview_icon" />
 
     <TextView
         android:id="@+id/preview_name"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="start|center_vertical"
+        android:layout_marginStart="5dp"
         android:ellipsize="end"
         android:fontFamily="@font/cairo_bold"
         android:includeFontPadding="false"
@@ -36,4 +34,20 @@
         android:textColor="#F5FEFC"
         android:textSize="11sp"
         android:textStyle="bold" />
-</FrameLayout>
+
+    <Space
+        android:layout_width="0dp"
+        android:layout_height="1dp"
+        android:layout_weight="1" />
+
+    <TextView
+        android:id="@+id/preview_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/cairo_bold"
+        android:includeFontPadding="false"
+        android:text="@string/widget_next_preview_countdown"
+        android:textColor="#F8D785"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+</LinearLayout>

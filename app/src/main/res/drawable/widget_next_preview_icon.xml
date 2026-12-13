@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The prayer icon as the picker preview draws it: the same crescent with two stars the card draws
+     in code for isha, in the same mint, so the preview and the card carry the same mark. A crescent
+     is one circle with an offset circle cut out of it (evenOdd), and the two dots are the stars. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path
+        android:fillColor="#6EE8B2"
+        android:fillType="evenOdd"
+        android:pathData="M11.6,3.2 a8.8,8.8 0 1,0 0,17.6 a8.8,8.8 0 1,0 0,-17.6 Z M15.2,1.8 a8.8,8.8 0 1,0 0,17.6 a8.8,8.8 0 1,0 0,-17.6 Z" />
+
+    <path
+        android:fillColor="#6EE8B2"
+        android:pathData="M18.4,4.6 m-1.15,0 a1.15,1.15 0 1,0 2.3,0 a1.15,1.15 0 1,0 -2.3,0" />
+
+    <path
+        android:fillColor="#6EE8B2"
+        android:pathData="M20.7,8.9 m-0.8,0 a0.8,0.8 0 1,0 1.6,0 a0.8,0.8 0 1,0 -1.6,0" />
+</vector>
