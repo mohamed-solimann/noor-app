@@ -43,7 +43,7 @@ fun SettingsEntry(onClick: () -> Unit) {
 }
 
 @Composable
-fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: () -> Unit, onOpenAbout: () -> Unit = {}) {
+fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: () -> Unit, onOpenAbout: () -> Unit = {}, onOpenLicenses: () -> Unit = {}) {
     val ctx = LocalContext.current
     var pickCity by remember { mutableStateOf(false) }
     var pickMethod by remember { mutableStateOf(false) }
@@ -118,6 +118,14 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
                     title = "عن التطبيق",
                     value = "",
                     onClick = onOpenAbout
+                )
+            }
+            item {
+                SettingRow(
+                    icon = Icons.Rounded.Description,
+                    title = "التراخيص والمصادر",
+                    value = "",
+                    onClick = onOpenLicenses
                 )
             }
             item {

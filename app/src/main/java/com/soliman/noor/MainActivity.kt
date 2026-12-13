@@ -212,9 +212,11 @@ fun NoorApp() {
                                 dark = dark,
                                 onToggleDark = { dark = it; Prefs.setDark(ctx, it) },
                                 onBack = { overlay = null },
-                                onOpenAbout = { overlay = Overlay.AboutPage }
+                                onOpenAbout = { overlay = Overlay.AboutPage },
+                                onOpenLicenses = { overlay = Overlay.LicensesPage }
                             )
                             Overlay.AboutPage -> AboutScreen(onBack = { overlay = Overlay.SettingsPage })
+                            Overlay.LicensesPage -> LicensesScreen(onBack = { overlay = Overlay.SettingsPage })
                         }
                     }
                 }
@@ -2095,7 +2097,7 @@ fun QiblaScreen(coords: Pair<Double, Double>) {
 }
 
 /** The pages that open over the app from صفحة المزيد or the header. */
-private enum class Overlay { CalendarPage, ReportsPage, SettingsPage, ProphetsPage, AboutPage }
+private enum class Overlay { CalendarPage, ReportsPage, SettingsPage, ProphetsPage, AboutPage, LicensesPage }
 
 /** How much of a page the floating bar takes: the pill, its shadow and the gap under it. */
 private val NavBarRoom = 84.dp

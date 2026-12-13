@@ -234,6 +234,22 @@ def main():
     adb("shell", "input", "keyevent", "4")
     time.sleep(1.6)
     back()
+    # Licences and sources: the app has to name where every text, sound and font came from.
+    for _ in range(4):
+        if find("التراخيص والمصادر"):
+            break
+        adb("shell", "input", "swipe", "540", "700", "540", "1800", "280")
+        time.sleep(0.7)
+    if not tap("التراخيص والمصادر"):
+        raise RuntimeError("Licences entry is missing from Settings")
+    if not find("المكتبات مفتوحة المصدر") and not find("قصص الأنبياء"):
+        raise RuntimeError("Licences screen is missing its sources")
+    shot("02g-licenses")
+    for _ in range(3):
+        adb("shell", "input", "swipe", "540", "1700", "540", "800", "300")
+        time.sleep(0.7)
+    shot("02g2-licenses-bottom")
+    back()
     for _ in range(3):
         adb("shell", "input", "swipe", "540", "600", "540", "1900", "260")
         time.sleep(0.8)

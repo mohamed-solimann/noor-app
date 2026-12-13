@@ -4,13 +4,13 @@ plugins {
 }
 android {
     namespace = "com.soliman.noor"
-    compileSdk = 34
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.soliman.noor"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 29
-        versionName = "3.8"
+        targetSdk = 36
+        versionCode = 30
+        versionName = "3.9"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -21,6 +21,19 @@ android {
             keyPassword = "noordebug"
         }
     }
+    // The Play upload key never lives in the repository: CI decodes it from repository secrets into
+    // a file and points MASIRA_KEYSTORE at it. Without that file the release build stays unsigned,
+    // which is what keeps a stray local bundle from being mistaken for an uploadable one.
+    val uploadStore = file(System.getenv("MASIRA_KEYSTORE") ?: "masira-upload.jks")
+    val hasUploadKey = uploadStore.exists()
+    if (hasUploadKey) {
+        signingConfigs.create("upload") {
+            storeFile = uploadStore
+            storePassword = System.getenv("MASIRA_STORE_PASSWORD")
+            keyAlias = System.getenv("MASIRA_KEY_ALIAS") ?: "masira"
+            keyPassword = System.getenv("MASIRA_KEY_PASSWORD")
+        }
+    }
     buildTypes {
         debug {
             signingConfig = signingConfigs.getByName("stableDebug")
@@ -28,6 +41,7 @@ android {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasUploadKey) signingConfig = signingConfigs.getByName("upload")
         }
     }
     compileOptions {
