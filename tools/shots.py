@@ -225,11 +225,17 @@ def main():
         time.sleep(0.7)
     shot("02g2-licenses-bottom")
     back()
-    for _ in range(4):
-        if find("عن التطبيق"):
-            break
-        adb("shell", "input", "swipe", "540", "700", "540", "1800", "280")
-        time.sleep(0.7)
+    # Back out of the licences screen can land on the app rather than Settings; go in again if so.
+    if not find("طريقة حساب المواقيت"):
+        back()
+        tap("المزيد", "bottom")
+        for _ in range(5):
+            if find("إعدادات التطبيق"):
+                break
+            adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
+            time.sleep(0.8)
+        if not tap("إعدادات التطبيق"):
+            raise RuntimeError("Could not get back into Settings after the licences screen")
     # About: the version, the credits, and the way to write to him.
     for _ in range(4):
         if find("عن التطبيق"):
