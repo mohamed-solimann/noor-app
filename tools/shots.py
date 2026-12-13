@@ -173,6 +173,23 @@ def splash_check():
     time.sleep(3.0)
 
 
+def find_row(label, tries=5):
+    """Find a settings row wherever the list happens to be: down first, then back up."""
+    if find(label):
+        return True
+    for _ in range(tries):
+        adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
+        time.sleep(0.7)
+        if find(label):
+            return True
+    for _ in range(tries + 2):
+        adb("shell", "input", "swipe", "540", "640", "540", "1870", "320")
+        time.sleep(0.7)
+        if find(label):
+            return True
+    return False
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     adb("shell", "wm", "density")
@@ -210,11 +227,8 @@ def main():
         raise RuntimeError("Reading reset is missing from Settings")
     shot("02d-reading-reset")
     # Licences and sources: the app has to name where every text, sound and font came from.
-    for _ in range(4):
-        if find("التراخيص والمصادر"):
-            break
-        adb("shell", "input", "swipe", "540", "700", "540", "1800", "280")
-        time.sleep(0.7)
+    if not find_row("التراخيص والمصادر"):
+        raise RuntimeError("Licences entry is missing from Settings")
     if not tap("التراخيص والمصادر"):
         raise RuntimeError("Licences entry is missing from Settings")
     if not find("المكتبات مفتوحة المصدر") and not find("كتب المكتبة"):
@@ -239,11 +253,8 @@ def main():
         raise RuntimeError("Could not get back into Settings after the licences screen")
     time.sleep(0.8)
     # About: the version, the credits, and the way to write to him.
-    for _ in range(4):
-        if find("عن التطبيق"):
-            break
-        adb("shell", "input", "swipe", "540", "700", "540", "1800", "280")
-        time.sleep(0.7)
+    if not find_row("عن التطبيق"):
+        raise RuntimeError("About entry is missing from Settings")
     if not tap("عن التطبيق"):
         raise RuntimeError("About entry is missing from Settings")
     if not find("محمد سليمان الفقي") or not find("مجاني ولا يهدف للربح"):
