@@ -53,8 +53,8 @@ object Adhan {
     const val ACTION_STOP = "com.soliman.noor.action.STOP_ADHAN"
     const val EXTRA_PRAYER = "prayer"
     const val EXTRA_DAY = "day"
-    private const val EXTRA_AT = "at"
-    private const val EXTRA_STEP = "step"
+    internal const val EXTRA_AT = "at"
+    internal const val EXTRA_STEP = "step"
     private const val MINUTE = 60_000L
     private const val MAX_LATENESS = 2 * MINUTE
 

@@ -27,6 +27,7 @@ class AdhanService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        starts++
         val action = intent?.action.orEmpty()
         if (action == Adhan.ACTION_STOP) {
             finish()
@@ -94,6 +95,7 @@ class AdhanService : Service() {
             mp.setVolume(percent / 100f, percent / 100f)
             mp.start()
             player = mp
+            playStarts++
             Log.i("NoorPrayerAudio", "${activeAction?.substringAfterLast('.')} ${if (uri != null) "phone_file" else resources.getResourceEntryName(raw)} gain=$percent")
             true
         } catch (e: Exception) {
@@ -144,6 +146,10 @@ class AdhanService : Service() {
 
     companion object {
         private var running: AdhanService? = null
+
+        /** Test hooks: how many times the service and the recording were started. */
+        @Volatile var starts = 0
+        @Volatile var playStarts = 0
 
         fun isPlaying(): Boolean = running?.activeAction != null
 

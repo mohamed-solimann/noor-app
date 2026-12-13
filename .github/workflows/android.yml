@@ -70,6 +70,10 @@ jobs:
             adb shell am instrument -w -e class com.soliman.noor.AdhanShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "adhan check failed"
             adb exec-out run-as com.soliman.noor cat files/adhan/check.txt > shots/adhan-check.txt || true
             cat shots/adhan-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.FollowUpTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/followup-test.txt || true
+            adb exec-out run-as com.soliman.noor cat files/followup/check.txt > shots/followup-check.txt || true
+            cat shots/followup-check.txt || true
+            adb shell dumpsys alarm > shots/alarms.txt || true
             adb shell am instrument -w -e class com.soliman.noor.ReadResetTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/reset-check.txt
             grep -F 'OK (1 test)' shots/reset-check.txt
             adb shell am instrument -w -e class com.soliman.noor.SurahSearchTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/surah-search.txt
