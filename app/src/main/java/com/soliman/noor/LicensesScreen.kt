@@ -132,6 +132,16 @@ fun LicensesScreen(onBack: () -> Unit) {
                     ctx = ctx
                 )
             }
+            item { SectionTitle("الرسومات والأيقونات") }
+            item {
+                LicenseCard(
+                    title = "أيقونات أوقات الصلاة وويدجت الصلاة القادمة",
+                    body = "أيقونات الفجر والظهر والعصر والمغرب والعشاء، وويدجت «الصلاة القادمة»، مرسومة داخل " +
+                        "التطبيق نفسه بالكود، مش مأخوذة من أي مكتبة أيقونات ولا محتاجة نسب لأي حد.",
+                    links = emptyList(),
+                    ctx = ctx
+                )
+            }
             item { SectionTitle("الخطوط") }
             item {
                 LicenseCard(
