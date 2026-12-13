@@ -23,14 +23,15 @@ Notes:
 
 ## The «صلِّ على محمد» clip
 
-`app/src/main/res/raw/salat_mohamed.wav` is the line the «صلِّ على محمد» reminder says: 2.8 s, 24 kHz,
+`app/src/main/res/raw/salat_mohamed.wav` is the line the «صلِّ على محمد» reminder says: 2.0 s, 24 kHz,
 mono, one voice in Modern Standard Arabic, made for the app (a generated voice, not a recording of a
 person) and bundled as it is. It belongs to the app, carries no third-party licence, and needs no
-attribution.
+attribution. The tone and pace are the ones he picked: his second take, calmer and a little quicker
+than the first.
 
 | File in the app | What it says | Where it came from | Size (bytes) | sha256 |
 |---|---|---|---|---|
-| `salat_mohamed.wav` | «صلِّ على محمد» (2.8 s) | Made for the app, 13 Dec 2026 | 142,160 | `9ad94195bb4258164dc7b29de24868ccadb86d9cb9e1f45bfc8bd79833cf9d16` |
+| `salat_mohamed.wav` | «صلِّ على محمد» (2.0 s) | Made for the app, 13 Dec 2026 | 101,840 | `2eabfaa8c239445f94bb8308103bca0d9c727258be57ea28287d234073fec906` |
 
 ## Replacing a bundled recording
 

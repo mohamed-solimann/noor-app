@@ -202,7 +202,7 @@ object SalatReminder {
     private var player: MediaPlayer? = null
 
     /** The words, from the clip the app carries, on the alarm stream, so a phone on silent still
-     *  says them. It is two and a half seconds long and it does not loop. */
+     *  says them. It is two seconds long and it does not loop. */
     private fun speak(ctx: Context) {
         try {
             player?.release()
