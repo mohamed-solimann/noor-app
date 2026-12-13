@@ -6,6 +6,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -185,6 +187,7 @@ private fun SectionTitle(text: String) {
     )
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LicenseCard(title: String, body: String, links: List<Pair<String, String>>, ctx: Context) {
     val colors = MaterialTheme.colorScheme
@@ -193,9 +196,13 @@ private fun LicenseCard(title: String, body: String, links: List<Pair<String, St
             Text(title, color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             Text(body, color = colors.onSurfaceVariant, fontSize = 12.sp, lineHeight = 21.sp)
             if (links.isNotEmpty()) {
-                Row {
+                // Whole labels only: a plain Row splits a long Arabic label mid-word across lines,
+                // which reads as a typo. FlowRow moves a label to the next line instead.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     links.forEach { (label, url) ->
-                        TextButton(onClick = { openExternal(ctx, url) }) { Text(label, fontSize = 12.sp) }
+                        TextButton(onClick = { openExternal(ctx, url) }) {
+                            Text(label, fontSize = 12.sp, maxLines = 1, softWrap = false)
+                        }
                     }
                 }
             }
