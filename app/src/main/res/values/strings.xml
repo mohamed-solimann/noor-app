@@ -2,5 +2,8 @@
     <string name="app_name">مسيرة</string>
     <string name="widget_next_label">مسيرة · الصلاة القادمة</string>
     <string name="widget_next_description">الصلاة القادمة ووقتها والوقت الباقي عليها، في بطاقة صغيرة بخط القاهرة</string>
+    <!-- What the widget picker shows in the small card's preview: sample values, never a live frame. -->
+    <string name="widget_next_preview_name">العشاء</string>
+    <string name="widget_next_preview_countdown">1:18:30</string>
     <string name="widget_description">اسم اليوم والتاريخ الميلادي والهجري، والصلاة الجاية مع عدّاد بينزل كل ثانية لوحده، وشريط بيتحرك بالوقت اللي فات، وصلوات اليوم كل واحدة بمربع علامة، وتسجيل الصلاة من غير ما تفتح التطبيق</string>
 </resources>

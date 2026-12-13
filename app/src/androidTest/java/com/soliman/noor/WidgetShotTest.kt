@@ -119,6 +119,28 @@ class WidgetShotTest {
             drawNext("widget_next" + if (night) "_night" else "_day", 160, 160, night, now)
         }
         drawNext("widget_next_wide", 220, 140, false, now)
+        // The strip he asked for: two cells by one, then the same card wide and a little taller.
+        drawNext("widget_next_strip", 110, 40, false, now)
+        drawNext("widget_next_strip_night", 110, 40, true, now)
+        drawNext("widget_next_strip_mid", 160, 56, false, now)
+        drawNext("widget_next_strip_wide", 250, 40, false, now)
+        // What the widget picker shows: the same card with sample values instead of a live frame.
+        val t = themed(false)
+        val preview = android.view.LayoutInflater.from(t)
+            .inflate(R.layout.widget_next_preview, FrameLayout(t), false)
+        val dm = t.resources.displayMetrics
+        preview.measure(
+            View.MeasureSpec.makeMeasureSpec((220 * dm.density).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((44 * dm.density).toInt(), View.MeasureSpec.EXACTLY)
+        )
+        preview.layout(0, 0, preview.measuredWidth, preview.measuredHeight)
+        val previewBitmap = Bitmap.createBitmap(
+            preview.measuredWidth, preview.measuredHeight, Bitmap.Config.ARGB_8888
+        )
+        preview.draw(Canvas(previewBitmap))
+        FileOutputStream(File(out, "widget_next_preview.png")).use {
+            previewBitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
     }
 
     @Test
@@ -206,6 +228,97 @@ class WidgetShotTest {
             }
         } catch (e: Throwable) {
             throw AssertionError("chronometer check failed", e)
+        }
+
+        // 4. The picker's own copy of the card: the provider declares a two-by-one strip and a
+        //    real preview layout, so the picker draws the card instead of its empty placeholder.
+        val ns = "http://schemas.android.com/apk/res/android"
+        val xp = ctx.resources.getXml(R.xml.widget_next_info)
+        var cellW = -1
+        var cellH = -1
+        var previewId = 0
+        var initialId = 0
+        var minH = -1
+        var ev = xp.next()
+        while (ev != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
+            if (ev == org.xmlpull.v1.XmlPullParser.START_TAG && xp.name == "appwidget-provider") {
+                cellW = xp.getAttributeIntValue(ns, "targetCellWidth", -1)
+                cellH = xp.getAttributeIntValue(ns, "targetCellHeight", -1)
+                previewId = xp.getAttributeResourceValue(ns, "previewLayout", 0)
+                initialId = xp.getAttributeResourceValue(ns, "initialLayout", 0)
+                minH = xp.getAttributeIntValue(ns, "minHeight", -1)
+            }
+            ev = xp.next()
+        }
+        log.append("provider cells=").append(cellW).append("x").append(cellH)
+            .append(" minHeight=").append(minH)
+            .append(" preview=").append(if (previewId == 0) "none" else "set")
+            .append('
+')
+        org.junit.Assert.assertEquals("the small card is offered two cells wide", 2, cellW)
+        org.junit.Assert.assertEquals("the small card is offered one cell tall", 1, cellH)
+        org.junit.Assert.assertTrue(
+            "the picker must be given a preview layout of its own, not the live card",
+            previewId != 0 && previewId != initialId
+        )
+
+        // The preview really carries the card: sample prayer, sample time, no placeholder clock.
+        val tp = themed(false)
+        val pv = android.view.LayoutInflater.from(tp)
+            .inflate(previewId, FrameLayout(tp), false)
+        val seen = StringBuilder()
+        fun walk(v: View) {
+            if (v is TextView) seen.append(v.text).append('|')
+            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
+        }
+        walk(pv)
+        log.append("preview text=").append(seen).append('\n')
+        org.junit.Assert.assertTrue("the preview must name a prayer", seen.contains("العشاء"))
+        org.junit.Assert.assertTrue("the preview must show a countdown", seen.contains(":"))
+        org.junit.Assert.assertFalse("the preview must not show the launcher's placeholder clock",
+            seen.contains("00:00"))
+
+        // 5. The strip's remaining time is the launcher's own Chronometer: put the card in a real
+        //    window and read it twice, three seconds apart, without touching it in between.
+        try {
+            ActivityScenario.launch(MainActivity::class.java).use { scenario ->
+                val strip = arrayOfNulls<Chronometer>(1)
+                val stackedClock = arrayOfNulls<Chronometer>(1)
+                scenario.onActivity { act ->
+                    val parent = FrameLayout(act)
+                    val applied = NextPrayerWidget.views(act, 220, 44).apply(act, parent)
+                    act.addContentView(
+                        applied,
+                        ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 260)
+                    )
+                    strip[0] = applied.findViewById(R.id.widget_next_countdown)
+                    val squarer = NextPrayerWidget.views(act, 160, 160).apply(act, FrameLayout(act))
+                    stackedClock[0] = squarer.findViewById(R.id.widget_next_countdown)
+                }
+                Thread.sleep(1500)
+                var first = ""
+                scenario.onActivity { first = strip[0]?.text?.toString().orEmpty() }
+                Thread.sleep(3200)
+                var second = ""
+                scenario.onActivity { second = strip[0]?.text?.toString().orEmpty() }
+                var stackedVisibility = -1
+                scenario.onActivity { stackedVisibility = stackedClock[0]?.visibility ?: -1 }
+                org.junit.Assert.assertTrue(
+                    "the strip's countdown must tick by itself: $first then $second",
+                    seconds(first) - seconds(second) in 2..5
+                )
+                org.junit.Assert.assertEquals(
+                    "the stacked card draws its own words, so its Chronometer stays hidden",
+                    View.GONE, stackedVisibility
+                )
+                log.append("strip chronometer t0=").append(first)
+                    .append(" t+3.2s=").append(second)
+                    .append(" seconds=").append(seconds(first)).append("->").append(seconds(second))
+                    .append('
+')
+            }
+        } catch (e: Throwable) {
+            throw AssertionError("strip countdown check failed", e)
         }
 
         File(out, "check.txt").writeText(log.toString())

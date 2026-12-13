@@ -10,6 +10,7 @@ import android.content.Intent
 import android.os.Build
 import android.os.SystemClock
 import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import java.util.Calendar
 
@@ -331,8 +332,10 @@ object PrayerWidget {
     }
 
     /** One alarm at the next prayer's own minute, so the countdown lands on the next prayer instead
-     *  of running past zero until the next minute tick. It is RTC, not RTC_WAKEUP: a sleeping phone
-     *  redraws the card when he unlocks it, which is the moment he would look at it anyway. */
+     *  of running past zero until something else redraws the card. It wakes the phone on purpose:
+     *  the live countdown is the launcher's Chronometer, and a phone asleep across a prayer time
+     *  would otherwise wake up counting down past zero until he happened to unlock it. Five of
+     *  these a day, one per prayer. */
     private fun scheduleFlip(ctx: Context) {
         val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pi = flipIntent(ctx)
@@ -340,12 +343,12 @@ object PrayerWidget {
         val at = System.currentTimeMillis() + frame(ctx).leftMs + 1_000L
         try {
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || am.canScheduleExactAlarms()) {
-                am.setExact(AlarmManager.RTC, at, pi)
+                am.setExact(AlarmManager.RTC_WAKEUP, at, pi)
             } else {
-                am.set(AlarmManager.RTC, at, pi)
+                am.set(AlarmManager.RTC_WAKEUP, at, pi)
             }
         } catch (e: SecurityException) {
-            am.set(AlarmManager.RTC, at, pi)
+            am.set(AlarmManager.RTC_WAKEUP, at, pi)
         }
     }
 
@@ -460,15 +463,16 @@ object NextPrayerWidget {
 
     fun viewsFor(ctx: Context, widgetId: Int): RemoteViews {
         val opts = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(widgetId)
-        val w = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 150).takeIf { it > 0 } ?: 150
-        val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 150).takeIf { it > 0 } ?: 150
+        val w = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 220).takeIf { it > 0 } ?: 220
+        val h = opts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 44).takeIf { it > 0 } ?: 44
         return views(ctx, w, h)
     }
 
     fun views(ctx: Context, width: Int, height: Int, now: Calendar = Calendar.getInstance()): RemoteViews {
         val f = PrayerWidget.frame(ctx, now)
+        val art = PrayerWidgetArt.drawNext(ctx, f, width, height)
         val rv = RemoteViews(ctx.packageName, R.layout.widget_next)
-        rv.setImageViewBitmap(R.id.widget_next_art, PrayerWidgetArt.drawNext(ctx, f, width, height))
+        rv.setImageViewBitmap(R.id.widget_next_art, art.bitmap)
         rv.setContentDescription(R.id.widget_next_root, "الصلاة القادمة ${f.nextName} ${f.nextTime}، ${f.remaining}")
         rv.setOnClickPendingIntent(R.id.widget_next_root, PendingIntent.getActivity(
             ctx, 5,
@@ -476,6 +480,19 @@ object NextPrayerWidget {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         ))
+        // The remaining time is the launcher's own Chronometer counting down to the instant of the
+        // next prayer, so it repaints every second with nothing of ours running: no alarm, no
+        // service, no wakeup. The stacked card has no room for it and draws the words itself.
+        if (art.clockSizeDp > 0f) {
+            val d = ctx.resources.displayMetrics.density
+            rv.setViewVisibility(R.id.widget_next_countdown, View.VISIBLE)
+            rv.setChronometerCountDown(R.id.widget_next_countdown, true)
+            rv.setChronometer(R.id.widget_next_countdown, SystemClock.elapsedRealtime() + f.leftMs, null, true)
+            rv.setTextViewTextSize(R.id.widget_next_countdown, TypedValue.COMPLEX_UNIT_DIP, art.clockSizeDp)
+            rv.setViewPadding(R.id.widget_next_countdown, (art.clockPadDp * d).toInt(), 0, 0, 0)
+        } else {
+            rv.setViewVisibility(R.id.widget_next_countdown, View.GONE)
+        }
         return rv
     }
 }
@@ -503,7 +520,8 @@ class NextPrayerWidgetProvider : AppWidgetProvider() {
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_TIME_CHANGED,
             Intent.ACTION_TIMEZONE_CHANGED,
-            Intent.ACTION_MY_PACKAGE_REPLACED -> PrayerWidget.refresh(ctx)
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_USER_PRESENT -> PrayerWidget.refresh(ctx)
             else -> super.onReceive(ctx, intent)
         }
     }

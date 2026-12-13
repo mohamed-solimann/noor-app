@@ -209,10 +209,96 @@ internal object PrayerWidgetArt {
         c.restore()
     }
 
-    /** The small card: the prayer coming up, its time, and how long is left, all in Cairo. */
-    fun drawNext(ctx: Context, f: PrayerWidget.Frame, widthDp: Int, heightDp: Int): Bitmap {
-        val w = widthDp.coerceIn(90, 600).toFloat()
-        val h = heightDp.coerceIn(90, 600).toFloat()
+    /** The small card: the prayer coming up, its time, and a countdown the launcher keeps ticking
+     *  itself. A short, wide card is a strip: the countdown at one end and the prayer at the other.
+     *  A squarer one keeps the stacked card he approved. clockSizeDp is the countdown's text size in
+     *  dp, and 0 when the card draws its own words instead of a live Chronometer. */
+    fun drawNext(ctx: Context, f: PrayerWidget.Frame, widthDp: Int, heightDp: Int): NextArt {
+        val w = widthDp.coerceIn(90, 1200).toFloat()
+        val h = heightDp.coerceIn(36, 1200).toFloat()
+        return if (w >= h * 1.7f) strip(ctx, f, w, h) else stacked(ctx, f, w, h)
+    }
+
+    /** The card's bitmap plus the size and inset of the countdown the launcher draws over it. */
+    data class NextArt(val bitmap: Bitmap, val clockSizeDp: Float, val clockPadDp: Float)
+
+    /** [countdown] .... [icon] [prayer] [time], read right to left. Pieces drop out as the card
+     *  narrows, in the order time, icon, so a two-cell strip still reads at a glance. */
+    private fun strip(ctx: Context, f: PrayerWidget.Frame, w: Float, h: Float): NextArt {
+        val density = min(ctx.resources.displayMetrics.density, 740f / maxOf(w, h))
+        val bmp = Bitmap.createBitmap((w * density).roundToInt(), (h * density).roundToInt(), Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp).apply { scale(bmp.width / w, bmp.height / h) }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
+        val bold = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_bold))
+
+        val radius = (h * .26f).coerceIn(7f, 26f)
+        val bg = RectF(.5f, .5f, w - .5f, h - .5f)
+        p.shader = LinearGradient(0f, 0f, w, h,
+            intArrayOf(0xFF17333C.toInt(), 0xFF1E2A38.toInt(), 0xFF16233A.toInt()), null, Shader.TileMode.CLAMP)
+        c.drawRoundRect(bg, radius, radius, p)
+        p.shader = null
+        c.save()
+        c.clipPath(Path().apply { addRoundRect(bg, radius, radius, Path.Direction.CW) })
+        p.shader = RadialGradient(w * .16f, h * .10f, w * .55f,
+            intArrayOf(0x2E5C502D, 0x005C502D), null, Shader.TileMode.CLAMP)
+        c.drawRect(bg, p)
+        p.shader = null
+        c.restore()
+        p.style = Paint.Style.STROKE; p.strokeWidth = .7f; p.color = edge
+        c.drawRoundRect(bg, radius, radius, p)
+        p.style = Paint.Style.FILL
+
+        fun words(text: String, x: Float, y: Float, size: Float, color: Int, max: Float) {
+            p.shader = null; p.style = Paint.Style.FILL; p.typeface = bold
+            p.color = color; p.textSize = size; p.textAlign = Paint.Align.LEFT
+            val layout = StaticLayout.Builder.obtain(text, 0, text.length, TextPaint(p), max.roundToInt().coerceAtLeast(1))
+                .setIncludePad(false).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+                .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_RTL)
+                .setAlignment(Layout.Alignment.ALIGN_NORMAL).build()
+            c.save(); c.translate(x - layout.getLineRight(0), y - layout.getLineBaseline(0)); layout.draw(c); c.restore()
+        }
+
+        val pad = (h * .17f).coerceAtLeast(4f)
+        val clockSize = (h * .30f).coerceIn(9f, 26f)
+        val nameSize = (h * .29f).coerceIn(9f, 24f)
+        val timeSize = (h * .23f).coerceIn(7f, 20f)
+        val gap = (h * .10f).coerceAtLeast(2f)
+
+        fun width(text: String, size: Float): Float {
+            p.typeface = bold; p.textSize = size
+            return p.measureText(text)
+        }
+
+        val name = f.nextName
+        val nameW = width(name, nameSize)
+        val timeW = width(f.nextTime, timeSize)
+        // The countdown is the launcher's own view over this bitmap, so the bitmap leaves room for
+        // exactly what it is counting down right now: the digits only ever get shorter from here.
+        val secs = (f.leftMs / 1000L).toInt()
+        val clockText = if (secs >= 3600) "${secs / 3600}:${(secs % 3600) / 60}:${secs % 60}"
+            else "${secs / 60}:${secs % 60}"
+        val clockW = width(clockText, clockSize)
+        val iconR = (h * .15f).coerceAtLeast(3.5f)
+        val iconW = iconR * 2f + gap
+        val left = pad + clockW + gap * 1.5f
+        var right = w - pad
+
+        val showIcon = right - left >= iconW + nameW + gap
+        if (showIcon) right -= iconW
+        val showTime = right - left >= nameW + timeW + gap * 1.5f
+        if (showTime) right -= timeW + gap
+
+        val mid = h / 2f
+        if (showIcon) prayerIcon(c, w - pad - iconR, mid, iconR,
+            f.cards.firstOrNull { it.isNext }?.key ?: "", mint)
+        if (showTime) words(f.nextTime, right + timeW, mid + timeSize * .36f, timeSize, mint, timeW + 2f)
+        words(name, right, mid + nameSize * .36f, nameSize, ink, (right - left).coerceAtLeast(1f))
+        return NextArt(bmp, clockSize, pad)
+    }
+
+    /** The stacked card: label, icon, prayer, its time, the words for how long is left and the bar
+     *  of the stretch. No Chronometer: this one draws its own countdown words. */
+    private fun stacked(ctx: Context, f: PrayerWidget.Frame, w: Float, h: Float): NextArt {
         val density = min(ctx.resources.displayMetrics.density, 740f / maxOf(w, h))
         val bmp = Bitmap.createBitmap((w * density).roundToInt(), (h * density).roundToInt(), Bitmap.Config.ARGB_8888)
         val c = Canvas(bmp).apply { scale(bmp.width / w, bmp.height / h) }
@@ -281,7 +367,6 @@ internal object PrayerWidgetArt {
             c.drawRoundRect(track.left, track.top, track.left + fraction * track.width(), track.bottom, 2f * s, 2f * s, p)
             p.shader = null
         }
-        return bmp
+        return NextArt(bmp, 0f, 0f)
     }
-
 }

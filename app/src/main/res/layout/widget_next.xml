@@ -1,14 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The small card is one drawn bitmap: the prayer coming up, its time and the time left, all in
-     Cairo, so no launcher font can change how it reads. -->
+<!-- The small card's live countdown. A Chronometer is drawn and repainted by the launcher itself,
+     so the remaining time keeps counting down every second with nothing of ours running: no
+     alarm, no service, no wakeup. It counts down to the instant of the next prayer, which is the
+     base the provider sets on every redraw. The rest of the card (background, icon, prayer name
+     and its time) is the Cairo bitmap behind it. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_next_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+
     <ImageView
         android:id="@+id/widget_next_art"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:scaleType="fitXY"
-        android:contentDescription="@string/widget_next_description" />
+        android:importantForAccessibility="no" />
+
+    <Chronometer
+        android:id="@+id/widget_next_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:countDown="true"
+        android:includeFontPadding="false"
+        android:fontFamily="@font/cairo_bold"
+        android:textStyle="bold"
+        android:textColor="#F8D785"
+        android:textSize="12sp" />
 </FrameLayout>

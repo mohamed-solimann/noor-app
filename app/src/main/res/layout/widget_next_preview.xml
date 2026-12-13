@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What the widget picker shows for the small card: the same card, with sample values in place of
+     a live frame. The launcher inflates this before the widget exists, so nothing here is computed
+     and the countdown is a plain number. Without it the picker falls back to its own empty
+     placeholder, which is what he saw: a blank gradient and a stray 00:00. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="rtl"
+    android:background="@drawable/widget_next_bg"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp">
+
+    <TextView
+        android:id="@+id/preview_countdown"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|center_vertical"
+        android:fontFamily="@font/cairo_bold"
+        android:includeFontPadding="false"
+        android:text="@string/widget_next_preview_countdown"
+        android:textColor="#F8D785"
+        android:textSize="12sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/preview_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start|center_vertical"
+        android:ellipsize="end"
+        android:fontFamily="@font/cairo_bold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/widget_next_preview_name"
+        android:textColor="#F5FEFC"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+</FrameLayout>

@@ -1,13 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Two cells by two: the prayer coming up, its time and how long is left. -->
+<!-- Two cells wide and one tall: a thin strip, the prayer coming up and a countdown that the
+     launcher ticks itself. minWidth/minHeight are what the picker offers it at (2 cells = 110dp,
+     1 cell = 40dp); targetCellWidth/Height are what Android 12+ launchers use for the same thing.
+     previewLayout is a real card with sample values, so the picker shows the card instead of the
+     launcher's empty placeholder. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="110dp"
-    android:minHeight="110dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
     android:targetCellWidth="2"
-    android:targetCellHeight="2"
+    android:targetCellHeight="1"
+    android:maxResizeWidth="320dp"
+    android:maxResizeHeight="150dp"
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_next"
-    android:previewLayout="@layout/widget_next"
+    android:previewLayout="@layout/widget_next_preview"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen"
     android:description="@string/widget_next_description" />
