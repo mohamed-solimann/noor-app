@@ -224,18 +224,20 @@ def main():
         adb("shell", "input", "swipe", "540", "1700", "540", "800", "300")
         time.sleep(0.7)
     shot("02g2-licenses-bottom")
+    # Coming back from the licences screen is unreliable: go out to the app and enter Settings again
+    # from المزيد, which is the same path used at the top, instead of trusting one back press.
     back()
-    # Back out of the licences screen can land on the app rather than Settings; go in again if so.
-    if not find("طريقة حساب المواقيت"):
-        back()
-        tap("المزيد", "bottom")
-        for _ in range(5):
-            if find("إعدادات التطبيق"):
-                break
-            adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
-            time.sleep(0.8)
-        if not tap("إعدادات التطبيق"):
-            raise RuntimeError("Could not get back into Settings after the licences screen")
+    back()
+    time.sleep(1.0)
+    tap("المزيد", "bottom")
+    for _ in range(5):
+        if find("إعدادات التطبيق"):
+            break
+        adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
+        time.sleep(0.8)
+    if not tap("إعدادات التطبيق"):
+        raise RuntimeError("Could not get back into Settings after the licences screen")
+    time.sleep(0.8)
     # About: the version, the credits, and the way to write to him.
     for _ in range(4):
         if find("عن التطبيق"):
