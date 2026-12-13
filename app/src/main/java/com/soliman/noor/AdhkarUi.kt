@@ -88,7 +88,12 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
     val ctx = LocalContext.current
     val groups = remember(tick) { adhkarGroups(ctx) }
     val done = remember(tick) {
-        IntArray(groups.size) { gi -> AdhkarStore.groupDone(ctx, groups[gi].title, groups[gi].items) }
+        IntArray(groups.size) { gi ->
+            val g = groups[gi]
+            // «أذكاري» has no set number for an entry, so an entry counts once he has said it.
+            if (g.title == MyAdhkar.TITLE) g.items.indices.count { AdhkarStore.count(ctx, g.title, it) > 0 }
+            else AdhkarStore.groupDone(ctx, g.title, g.items)
+        }
     }
     val totalItems = remember(tick) { groups.sumOf { it.items.size } }
     val doneItems = done.sum()
@@ -247,7 +252,11 @@ private fun AdhkarGroupView(
     val groups = remember(tick) { adhkarGroups(ctx) }
     val g = groups[gi]
     var askReset by remember { mutableStateOf(false) }
-    val done = remember(tick, gi) { AdhkarStore.groupDone(ctx, g.title, g.items) }
+    val unlimited = g.title == MyAdhkar.TITLE
+    val done = remember(tick, gi) {
+        if (unlimited) g.items.indices.count { AdhkarStore.count(ctx, g.title, it) > 0 }
+        else AdhkarStore.groupDone(ctx, g.title, g.items)
+    }
     BackHandler { onBack() }
 
     Column(Modifier.fillMaxSize()) {
@@ -330,7 +339,10 @@ private fun AdhkarGroupView(
                 }
             }
             items(g.items.size) { di ->
-                DhikrCard(group = g.title, di = di, d = g.items[di], tick = tick, onCount = onCount)
+                DhikrCard(
+                    group = g.title, di = di, d = g.items[di], tick = tick,
+                    unlimited = unlimited, onCount = onCount
+                )
             }
             if (g.items.isNotEmpty()) {
                 item {
@@ -364,11 +376,19 @@ private fun AdhkarGroupView(
 }
 
 @Composable
-private fun DhikrCard(group: String, di: Int, d: Dhikr, tick: Int, onCount: () -> Unit) {
+private fun DhikrCard(
+    group: String,
+    di: Int,
+    d: Dhikr,
+    tick: Int,
+    unlimited: Boolean = false,
+    onCount: () -> Unit
+) {
     val ctx = LocalContext.current
     val target = remember(group, di) { dhikrTarget(d.count) }
     val count = remember(tick, group, di) { AdhkarStore.count(ctx, group, di) }
-    val done = count >= target
+    // An entry of «أذكاري» has no ceiling: the count only ever goes up until he resets it.
+    val done = !unlimited && count >= target
     val frac by animateFloatAsState(
         targetValue = if (target <= 1) {
             if (done) 1f else 0f
@@ -380,8 +400,9 @@ private fun DhikrCard(group: String, di: Int, d: Dhikr, tick: Int, onCount: () -
     )
 
     fun countOnce() {
-        val next = AdhkarStore.bump(ctx, group, di, target)
-        buzz(ctx, if (next >= target) 22L else 10L)
+        val next = if (unlimited) AdhkarStore.bumpOpen(ctx, group, di)
+        else AdhkarStore.bump(ctx, group, di, target)
+        buzz(ctx, if (!unlimited && next >= target) 22L else 10L)
         onCount()
     }
 
@@ -421,26 +442,38 @@ private fun DhikrCard(group: String, di: Int, d: Dhikr, tick: Int, onCount: () -
             }
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                ) {
-                    Box(
-                        Modifier.fillMaxWidth(frac).height(6.dp)
-                            .clip(RoundedCornerShape(50))
-                            .background(MaterialTheme.colorScheme.primary)
+                if (unlimited) {
+                    Text(
+                        "كل دوسة تتحسب",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp,
+                        modifier = Modifier.weight(1f)
                     )
+                } else {
+                    Box(
+                        Modifier.weight(1f).height(6.dp).clip(RoundedCornerShape(50))
+                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                    ) {
+                        Box(
+                            Modifier.fillMaxWidth(frac).height(6.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.primary)
+                        )
+                    }
+                    Spacer(Modifier.width(10.dp))
                 }
-                Spacer(Modifier.width(10.dp))
                 Surface(
                     shape = RoundedCornerShape(50),
                     color = if (done) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
                 ) {
                     Text(
-                        if (done) "تم" else arabicNum(count) + " من " + arabicNum(target),
+                        when {
+                            unlimited -> arabicNum(count)
+                            done -> "تم"
+                            else -> arabicNum(count) + " من " + arabicNum(target)
+                        },
                         color = if (done) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 12.sp, fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                        fontSize = if (unlimited) 15.sp else 12.sp, fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)
                     )
                 }
                 if (count > 0) {

@@ -38,6 +38,13 @@ object AdhkarStore {
         return next
     }
 
+    /** One tap with no ceiling: «أذكاري» is counted as far as he wants to go. */
+    fun bumpOpen(ctx: Context, group: String, di: Int): Int {
+        val next = count(ctx, group, di) + 1
+        sp(ctx).edit().putInt(key(today(), group, di), next).apply()
+        return next
+    }
+
     fun reset(ctx: Context, group: String, di: Int) {
         sp(ctx).edit().remove(key(today(), group, di)).apply()
     }
