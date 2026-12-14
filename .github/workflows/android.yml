@@ -129,6 +129,8 @@ jobs:
             adb shell am instrument -w -e class com.soliman.noor.SalatAudioTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-audio.txt
             adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-audio-check.txt || true
             cat shots/salat-audio-check.txt || true
+            adb exec-out run-as com.soliman.noor cat files/salat/volume-check.txt > shots/salat-volume-check.txt || true
+            cat shots/salat-volume-check.txt || true
             adb logcat -d -s NoorPrayerAudio:* > shots/audio-log.txt || true
             cat shots/audio-log.txt || true
             grep -F 'OK (1 test)' shots/salat-audio.txt

@@ -13,7 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 
 /**
  * The «صلِّ على محمد» reminder, in one card in الإعدادات: on or off, how often, and the window it
@@ -85,6 +88,28 @@ fun SalatSettings() {
                     }
                 }
             }
+
+            Spacer(Modifier.height(14.dp))
+            var level by remember(version) { mutableIntStateOf(SalatReminder.volume(ctx)) }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("مستوى صوت «صلِّ على محمد»", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
+                Text("${arabicNum(level)}٪", color = colors.primary, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+            }
+            Slider(
+                value = level.toFloat(),
+                onValueChange = { v ->
+                    level = v.roundToInt()
+                    SalatReminder.setVolume(ctx, level)
+                },
+                valueRange = 0f..100f,
+                modifier = Modifier.fillMaxWidth()
+                    .semantics { contentDescription = "مستوى صوت الصلاة على النبي" }
+            )
+            Text(
+                "مستقل عن صوت الأذان. ٠٪ يخلّي التذكير من غير صوت والإشعار بس.",
+                color = colors.onSurfaceVariant,
+                fontSize = 11.sp
+            )
 
             Spacer(Modifier.height(8.dp))
             SalatRow("من", SalatReminder.clockText(start)) { picking = "start" }

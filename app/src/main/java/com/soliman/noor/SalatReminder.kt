@@ -41,6 +41,14 @@ object SalatReminder {
 
     fun enabled(ctx: Context): Boolean = sp(ctx).getBoolean("salat_on", false)
     fun interval(ctx: Context): Int = sp(ctx).getInt("salat_interval", 30).let { if (it in setOf(15, 30, 60)) it else 30 }
+    /** How loud the words are, on its own scale: the adhan's volume does not touch it and this
+     *  does not touch the adhan. 0 keeps the reminder silent and leaves the notification. */
+    fun volume(ctx: Context): Int = sp(ctx).getInt("salat_volume", 90).coerceIn(0, 100)
+
+    fun setVolume(ctx: Context, value: Int) {
+        sp(ctx).edit().putInt("salat_volume", value.coerceIn(0, 100)).apply()
+    }
+
     fun startMinute(ctx: Context): Int = sp(ctx).getInt("salat_start", 10 * 60).coerceIn(0, 24 * 60 - 1)
     fun endMinute(ctx: Context): Int = sp(ctx).getInt("salat_end", 22 * 60).coerceIn(0, 24 * 60 - 1)
 
@@ -222,9 +230,9 @@ object SalatReminder {
 object SalatAudio {
     private var player: MediaPlayer? = null
 
-    /** The gain the reminder speaks at: the adhan's own volume setting, and full gain when he has
-     *  turned the adhan's volume to zero, because the reminder's on/off is its own switch. */
-    fun gain(ctx: Context): Int = Adhan.volume(ctx).let { if (it <= 0) 100 else it }
+    /** The gain the reminder speaks at: its own level, set in its own card, so turning the adhan
+     *  down or up never changes how loud the words are. */
+    fun gain(ctx: Context): Int = SalatReminder.volume(ctx)
 
     fun attrs(): AudioAttributes = AlarmAudio.attrs()
 

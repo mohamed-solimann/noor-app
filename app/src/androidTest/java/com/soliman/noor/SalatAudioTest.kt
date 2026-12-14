@@ -32,6 +32,8 @@ class SalatAudioTest {
     private val out get() = File(ctx.filesDir, "salat").apply { mkdirs() }
 
     private var savedRinger = -1
+    private var savedSalatVolume = -1
+    private var savedAdhanVolume = -1
     private var savedMusic = -1
     private var savedAlarm = -1
 
@@ -44,6 +46,8 @@ class SalatAudioTest {
         try {
             if (savedMusic >= 0) a.setStreamVolume(AudioManager.STREAM_MUSIC, savedMusic, 0)
             if (savedAlarm >= 0) a.setStreamVolume(AudioManager.STREAM_ALARM, savedAlarm, 0)
+            if (savedSalatVolume >= 0) SalatReminder.setVolume(ctx, savedSalatVolume)
+            if (savedAdhanVolume >= 0) Adhan.setVolume(ctx, savedAdhanVolume)
         } catch (e: Exception) {
             // Nothing left to put back.
         }
@@ -53,6 +57,8 @@ class SalatAudioTest {
     fun speaksOnTheAlarmStreamOnSilent() {
         val a = am()
         savedRinger = a.ringerMode
+        savedSalatVolume = SalatReminder.volume(ctx)
+        savedAdhanVolume = Adhan.volume(ctx)
         savedMusic = a.getStreamVolume(AudioManager.STREAM_MUSIC)
         savedAlarm = a.getStreamVolume(AudioManager.STREAM_ALARM)
 
@@ -108,5 +114,18 @@ class SalatAudioTest {
             AudioAttributes.USAGE_ALARM, usage)
         assertTrue("the clip must still be playing on silent", playing)
         assertTrue("the clip must be advancing, not stuck at zero", position > 0)
+
+        // Its level is its own: moving the adhan's volume must not move the reminder's.
+        Adhan.setVolume(ctx, 15)
+        SalatReminder.setVolume(ctx, 70)
+        val gainWithAdhanLow = SalatAudio.gain(ctx)
+        Adhan.setVolume(ctx, 85)
+        val gainWithAdhanHigh = SalatAudio.gain(ctx)
+        File(out, "volume-check.txt").writeText(
+            "adhan=15 salat=70 -> gain=$gainWithAdhanLow\n" +
+                "adhan=85 salat=70 -> gain=$gainWithAdhanHigh\n"
+        )
+        assertEquals("the reminder speaks at its own level", 70, gainWithAdhanLow)
+        assertEquals("the adhan's level must not move the reminder's", 70, gainWithAdhanHigh)
     }
 }
