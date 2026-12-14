@@ -89,7 +89,7 @@ class SalatAudioTest {
         val filterNow = nm.currentInterruptionFilter
 
         log.append("interruption filter=").append(filterNow)
-            .append(" (ALL=").append(NotificationManager.INTERRUPTION_FILTER_ALL).append(')\n')
+            .append(" (ALL=").append(NotificationManager.INTERRUPTION_FILTER_ALL).append(")\n")
         log.append("while playing: usage=").append(usage)
             .append(" (USAGE_ALARM=").append(AudioAttributes.USAGE_ALARM).append(')')
             .append(" playing=").append(playing)
