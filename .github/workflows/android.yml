@@ -16,7 +16,14 @@ jobs:
         with:
           gradle-version: '8.11.1'
       - name: Build debug APK
-        run: gradle assembleDebug --no-daemon --stacktrace
+        # The compiler's own lines are printed at the end on purpose: a failed job's log is long,
+        # and the lines that say what broke are the ones worth reading first.
+        run: |
+          set -o pipefail
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
+          status=$?
+          grep -E "^e: |^w: .*error|error:" /tmp/build.log | head -30 || true
+          exit $status
       - uses: actions/upload-artifact@v4
         with:
           name: noor-debug-apk
