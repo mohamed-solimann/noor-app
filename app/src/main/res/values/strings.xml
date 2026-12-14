@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">مسيرة</string>
     <string name="widget_next_label">مسيرة · الصلاة القادمة</string>
+    <string name="widget_ring_label">مسيرة · الدايرة</string>
+    <string name="widget_ring_description">دايرة بتلف على الوقت الباقي للصلاة الجاية، جواها الوقت الباقي بالساعات والدقايق، وتحتها اسم الصلاة ووقتها</string>
     <string name="widget_next_description">الصلاة القادمة ووقتها والوقت الباقي عليها، في بطاقة صغيرة بخط القاهرة</string>
     <!-- What the widget picker shows in the small card's preview: sample values, never a live frame. -->
     <string name="widget_next_preview_name">العشاء</string>

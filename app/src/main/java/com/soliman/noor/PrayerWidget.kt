@@ -292,6 +292,7 @@ object PrayerWidget {
     fun refresh(ctx: Context) {
         updateAll(ctx)
         NextPrayerWidget.updateAll(ctx)
+        NextRingWidget.updateAll(ctx)
         schedule(ctx)
         scheduleFlip(ctx)
     }

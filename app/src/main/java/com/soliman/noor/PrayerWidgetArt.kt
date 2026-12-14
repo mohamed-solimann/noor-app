@@ -452,4 +452,80 @@ internal object PrayerWidgetArt {
         }
         return NextArt(bmp, 0f, 0f)
     }
+
+    /** The 1x1 card: an open ring with a bead that walks the arc as the stretch passes, the time
+     *  left in hours and minutes inside it, the prayer's own time under a hairline, and its name
+     *  under the ring. The ring and the bead move once a minute, on the same tick and the same
+     *  prayer-time alarm the other cards use: the launcher can only animate text by itself (a
+     *  Chronometer), never an arc, so a per-second ring would mean our code repainting every
+     *  second. Hours and minutes are the finest unit this card shows anyway. */
+    fun drawRing(ctx: Context, f: PrayerWidget.Frame, widthDp: Int, heightDp: Int): Bitmap {
+        val w = widthDp.coerceIn(40, 300).toFloat()
+        val h = heightDp.coerceIn(40, 300).toFloat()
+        val density = min(ctx.resources.displayMetrics.density, 740f / maxOf(w, h))
+        val bmp = Bitmap.createBitmap((w * density).roundToInt(), (h * density).roundToInt(), Bitmap.Config.ARGB_8888)
+        val c = Canvas(bmp).apply { scale(bmp.width / w, bmp.height / h) }
+        val p = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG)
+        val bold = requireNotNull(ResourcesCompat.getFont(ctx, R.font.cairo_bold))
+
+        fun words(text: String, x: Float, y: Float, size: Float, color: Int, max: Float) {
+            p.shader = null; p.style = Paint.Style.FILL; p.typeface = bold
+            p.color = color; p.textSize = size; p.textAlign = Paint.Align.LEFT
+            val layout = StaticLayout.Builder.obtain(text, 0, text.length, TextPaint(p), max.roundToInt().coerceAtLeast(1))
+                .setIncludePad(false).setMaxLines(1).setEllipsize(TextUtils.TruncateAt.END)
+                .setTextDirection(TextDirectionHeuristics.FIRSTSTRONG_RTL)
+                .setAlignment(Layout.Alignment.ALIGN_CENTER).build()
+            c.save(); c.translate(x - layout.width / 2f, y - layout.getLineBaseline(0)); layout.draw(c); c.restore()
+        }
+        fun fit(text: String, size: Float, max: Float): Float {
+            p.typeface = bold; p.textSize = size
+            val m = p.measureText(text)
+            return if (m <= max || m <= 0f) size else size * max / m
+        }
+
+        val bg = RectF(.5f, .5f, w - .5f, h - .5f)
+        val radius = (w * .21f).coerceIn(8f, 22f)
+        p.shader = LinearGradient(0f, 0f, w, h,
+            intArrayOf(0xFF17333C.toInt(), 0xFF1E2A38.toInt(), 0xFF16233A.toInt()), null, Shader.TileMode.CLAMP)
+        c.drawRoundRect(bg, radius, radius, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE; p.strokeWidth = .7f; p.color = edge
+        c.drawRoundRect(bg, radius, radius, p)
+
+        // The ring, open at the bottom: a dim track, the part already gone in mint, and a bead on
+        // the head of the arc. The bead is twice the stroke, which stays a bead and not a blob at
+        // one cell because the stroke itself is never thinner than a pixel and a half.
+        val pad = (w * .10f).coerceIn(2.5f, 8f)
+        val d = min(w - 2 * pad, h * .58f)
+        val r = d / 2f
+        val cx = w / 2f
+        val cy = pad + r + h * .03f
+        val stroke = (r * .13f).coerceIn(1.3f, 3.2f)
+        val box = RectF(cx - r, cy - r, cx + r, cy + r)
+        p.style = Paint.Style.STROKE; p.strokeCap = Paint.Cap.ROUND; p.strokeWidth = stroke
+        p.color = 0x336EE8B2
+        c.drawArc(box, 120f, 300f, false, p)
+        val fraction = if (f.span <= 0) 0f else (f.elapsed.toFloat() / f.span).coerceIn(0f, 1f)
+        if (fraction > 0f) { p.color = mint; c.drawArc(box, 120f, 300f * fraction, false, p) }
+        val a = Math.toRadians((120f + 300f * fraction).toDouble())
+        val bx = cx + r * kotlin.math.cos(a).toFloat()
+        val by = cy + r * kotlin.math.sin(a).toFloat()
+        p.style = Paint.Style.FILL; p.strokeCap = Paint.Cap.BUTT
+        p.color = 0xFF10222B.toInt(); c.drawCircle(bx, by, stroke * 1.6f, p)
+        p.color = mint; c.drawCircle(bx, by, stroke * 1.2f, p)
+        p.color = 0xFFF5FEFC.toInt(); c.drawCircle(bx, by, stroke * .55f, p)
+
+        val left = ((f.leftMs + 59_999L) / 60_000L).toInt()
+        val hh = left / 60
+        val mm = left % 60
+        val clock = arabicNum(hh) + ":" + (if (mm < 10) "٠" + arabicNum(mm) else arabicNum(mm))
+        words(clock, cx, cy - r * .04f, fit(clock, r * .66f, r * 1.55f), ink, r * 1.8f)
+        p.style = Paint.Style.FILL; p.color = 0x55F5FEFC
+        val rule = (h * .008f).coerceIn(.5f, 1.2f)
+        c.drawRect(cx - r * .46f, cy + r * .24f, cx + r * .46f, cy + r * .24f + rule, p)
+        words(f.nextTime, cx, cy + r * .66f, fit(f.nextTime, r * .36f, r * 1.35f), mint, r * 1.6f)
+        val nameSize = (h * .115f).coerceIn(6.5f, 15f)
+        words(f.nextName, cx, cy + r + pad + nameSize, fit(f.nextName, nameSize, w - 2 * pad), ink, w - 2 * pad)
+        return bmp
+    }
 }

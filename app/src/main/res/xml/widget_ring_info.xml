@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One cell square. The picker shows the card from a static preview image rather than by inflating
+     a layout in the launcher's process: a layout that fails to inflate there is exactly what left
+     «Couldn't add widget» over the small card on his phone. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="40dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="1"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:initialLayout="@layout/widget_ring"
+    android:previewImage="@drawable/widget_ring_preview"
+    android:resizeMode="none"
+    android:widgetCategory="home_screen"
+    android:description="@string/widget_ring_description" />

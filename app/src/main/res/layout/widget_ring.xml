@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The 1x1 card is one bitmap drawn by PrayerWidgetArt.drawRing: the ring, the bead, the time
+     left, the prayer's time and its name are all drawn, so the launcher lays nothing out and the
+     card cannot reflow differently on another host. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_ring_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_ring_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY"
+        android:importantForAccessibility="no" />
+</FrameLayout>
