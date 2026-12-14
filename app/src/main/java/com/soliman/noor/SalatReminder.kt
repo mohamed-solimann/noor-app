@@ -228,10 +228,15 @@ object SalatAudio {
 
     fun attrs(): AudioAttributes = AlarmAudio.attrs()
 
-    fun isPlaying(): Boolean = player?.isPlaying == true
+    private var lastUsage = 0
 
-    /** What the current player is routed through: AudioAttributes.USAGE_ALARM when it is right. */
-    fun usage(): Int = player?.audioAttributes?.usage ?: 0
+    fun isPlaying(): Boolean {
+        val p = player ?: return false
+        return p.isPlaying
+    }
+
+    /** What the last player was routed through: AudioAttributes.USAGE_ALARM when it is right. */
+    fun usage(): Int = lastUsage
 
     fun stop(ctx: Context) {
         val p = player ?: return
@@ -257,10 +262,13 @@ object SalatAudio {
         val mp = MediaPlayer()
         return try {
             mp.setAudioAttributes(attrs())
+            lastUsage = attrs().usage
             mp.setWakeMode(app, PowerManager.PARTIAL_WAKE_LOCK)
-            app.resources.openRawResourceFd(R.raw.salat_mohamed).use { afd ->
-                requireNotNull(afd)
+            val afd = app.resources.openRawResourceFd(R.raw.salat_mohamed)
+            try {
                 mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            } finally {
+                afd.close()
             }
             mp.setOnCompletionListener { p ->
                 if (player === p) player = null

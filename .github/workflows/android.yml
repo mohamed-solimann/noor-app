@@ -22,7 +22,11 @@ jobs:
           set -o pipefail
           gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
           status=$?
+          echo "----- compiler lines -----"
           grep -E "^e: |^w: .*error|error:" /tmp/build.log | head -30 || true
+          echo "----- last 120 lines -----"
+          tail -120 /tmp/build.log || true
+          echo "----- end -----"
           exit $status
       - uses: actions/upload-artifact@v4
         with:
