@@ -43,7 +43,6 @@ class SalatAudioTest {
         try {
             if (savedMusic >= 0) a.setStreamVolume(AudioManager.STREAM_MUSIC, savedMusic, 0)
             if (savedAlarm >= 0) a.setStreamVolume(AudioManager.STREAM_ALARM, savedAlarm, 0)
-            if (savedRinger >= 0) a.ringerMode = savedRinger
         } catch (e: Exception) {
             // Nothing left to put back.
         }
@@ -56,8 +55,9 @@ class SalatAudioTest {
         savedMusic = a.getStreamVolume(AudioManager.STREAM_MUSIC)
         savedAlarm = a.getStreamVolume(AudioManager.STREAM_ALARM)
 
-        // The two conditions he named, and an alarm volume that is audible.
-        a.ringerMode = AudioManager.RINGER_MODE_SILENT
+        // The two conditions he named. The silent switch is set from the shell before this test
+        // runs — a normal app cannot set the ringer mode on this build — so it is read here, not
+        // written, and the media volume is taken to zero from inside the app.
         a.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0)
         val alarmMid = (a.getStreamMaxVolume(AudioManager.STREAM_ALARM) / 2).coerceAtLeast(1)
         a.setStreamVolume(AudioManager.STREAM_ALARM, alarmMid, 0)
@@ -88,7 +88,11 @@ class SalatAudioTest {
             .append(" alarm=").append(alarmNow).append('\n')
         File(out, "check.txt").writeText(log.toString())
 
-        assertEquals("the phone must be on silent for this check", AudioManager.RINGER_MODE_SILENT, ringerNow)
+        assertTrue(
+            "the phone must be on silent for this check, and the shell sets that before this test " +
+                "runs; it read ringer=" + ringerNow,
+            ringerNow == AudioManager.RINGER_MODE_SILENT
+        )
         assertEquals("the media volume must be at zero for this check", 0, musicNow)
         assertTrue("the alarm stream must be audible", alarmNow > 0)
         assertEquals("the clip must be routed through the alarm stream",
