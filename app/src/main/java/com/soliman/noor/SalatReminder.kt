@@ -189,7 +189,9 @@ object SalatReminder {
         return c.get(Calendar.HOUR_OF_DAY) * 60 + c.get(Calendar.MINUTE)
     }
 
-    private const val NOTIF = 4107
+    /** The reminder's one notification id, also read by the device test that checks its timeout. */
+    const val NOTIF_ID = 4107
+    private const val NOTIF = NOTIF_ID
 
     private fun openApp(ctx: Context): PendingIntent = PendingIntent.getActivity(
         ctx, 4108,
