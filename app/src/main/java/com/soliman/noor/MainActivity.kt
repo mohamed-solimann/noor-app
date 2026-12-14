@@ -84,6 +84,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.Calendar
@@ -1017,6 +1018,14 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
         todayPages = Progress.todayPages(ctx)
     }
 
+    // Fetch the page he left at while the index is still in front of him, so «متابعة القراءة»
+    // opens on a page already on disk instead of a spinner.
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) {
+            MushafPages.ensure(ctx, Progress.lastPage(ctx).coerceIn(1, TOTAL_PAGES), darkTheme)
+        }
+    }
+
     // The question is put to him once, the first time the counter reaches the target.
     LaunchedEffect(todayPages, wirdDone, inReader) {
         if (inReader && !wirdDone && todayPages >= wirdTarget && !Progress.wirdAsked(ctx)) showWirdAsk = true
@@ -1069,12 +1078,18 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     }
 
     // Keep the pages next to the current one on disk so turning pages works offline.
-    // The page on screen is left to MushafImagePage, so it never waits behind a neighbour.
+    // The page on screen goes first: the neighbours wait a moment so the page he is looking at
+    // gets the whole connection, and each one only ever holds its own lock.
     LaunchedEffect(pagerState.currentPage, inReader, imageMode) {
         if (!inReader || !imageMode) return@LaunchedEffect
-        val around = listOf(pagerState.currentPage - 1, pagerState.currentPage + 1)
+        val current = pagerState.currentPage
+        val around = listOf(current + 1, current - 1, current + 2)
         withContext(Dispatchers.IO) {
-            around.forEach { i -> if (i in pages.indices) MushafPages.ensure(ctx, pages[i].number, darkTheme) }
+            delay(1500)
+            for (i in around) {
+                if (!isActive) break
+                if (i in pages.indices) MushafPages.ensure(ctx, pages[i].number, darkTheme)
+            }
         }
     }
     DisposableEffect(Unit) { onDispose { player.stop() } }
@@ -1604,10 +1619,7 @@ fun MushafImagePage(
     var failed by remember(page.number, dark) { mutableStateOf(false) }
 
     LaunchedEffect(page.number, dark) {
-        val loaded = withContext(Dispatchers.IO) {
-            val f = MushafPages.ensure(ctx, page.number, dark)
-            if (f != null) BitmapFactory.decodeFile(f.absolutePath) else null
-        }
+        val loaded = withContext(Dispatchers.IO) { MushafPages.bitmap(ctx, page.number, dark) }
         if (loaded != null) bmp = loaded else failed = true
     }
 

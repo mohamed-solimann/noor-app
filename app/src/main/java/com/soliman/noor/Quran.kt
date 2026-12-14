@@ -1,11 +1,15 @@
 package com.soliman.noor
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.MediaPlayer
+import android.util.LruCache
 import org.json.JSONObject
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
+import java.util.concurrent.ConcurrentHashMap
 
 data class Surah(val number: Int, val name: String, val english: String, val type: String, val ayahs: List<String>)
 data class Page(val number: Int, val surah: Int, val ayah: Int, val count: Int)
@@ -373,9 +377,11 @@ object MushafPages {
     private const val BASE = "https://raw.githubusercontent.com/SakinaDevGroup/mushaf-madani-cdn/main"
     private const val MIRROR = "https://cdn.jsdelivr.net/gh/SakinaDevGroup/mushaf-madani-cdn@main"
 
+    /** The CDN first: the same file, served from an edge instead of GitHub's raw host, which is
+     *  slow to reach from here. Raw stays as the fallback so a blocked CDN still reads. */
     fun urls(page: Int, dark: Boolean): List<String> {
         val theme = if (dark) "dark" else "light"
-        return listOf("$BASE/$theme/p$page.png", "$MIRROR/$theme/p$page.png")
+        return listOf("$MIRROR/$theme/p$page.png", "$BASE/$theme/p$page.png")
     }
 
     private fun dir(ctx: Context): File {
@@ -389,31 +395,57 @@ object MushafPages {
         return if (f.length() > 0L) f else null
     }
 
+    // One lock per page, not one for the whole object: a neighbour being fetched must never hold
+    // up the page he is looking at, which is what made the spinner sit there for seconds.
+    private val pageLocks = ConcurrentHashMap<String, Any>()
+    private fun lockFor(name: String): Any = pageLocks.getOrPut(name) { Any() }
+
+    // Pages already decoded stay in memory for a moment, so turning back and forth is instant.
+    private val decoded = object : LruCache<String, Bitmap>(20 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
+    }
+
+    /** The page ready to draw: decoded from memory, then from disk, downloading only if needed. */
+    fun bitmap(ctx: Context, page: Int, dark: Boolean): Bitmap? {
+        val key = (if (dark) "d" else "l") + page
+        decoded.get(key)?.let { return it }
+        val file = ensure(ctx, page, dark) ?: return null
+        val image = BitmapFactory.decodeFile(file.absolutePath) ?: return null
+        decoded.put(key, image)
+        return image
+    }
+
     /** Local file of a page, downloading it first when it is not on disk yet. Null when offline. */
-    @Synchronized
     fun ensure(ctx: Context, page: Int, dark: Boolean): File? {
         cached(ctx, page, dark)?.let { return it }
-        val out = File(dir(ctx), if (dark) "d$page.png" else "l$page.png")
-        val tmp = File(dir(ctx), out.name + ".part")
-        for (u in urls(page, dark)) {
-            var conn: HttpURLConnection? = null
+        val name = if (dark) "d$page.png" else "l$page.png"
+        val out = File(dir(ctx), name)
+        synchronized(lockFor(name)) {
+            // Another request for this same page may have finished while we waited for the lock.
+            cached(ctx, page, dark)?.let { return it }
+            val tmp = File.createTempFile("p$page-", ".part", dir(ctx))
             try {
-                conn = (URL(u).openConnection() as HttpURLConnection).apply {
-                    connectTimeout = 15000
-                    readTimeout = 30000
-                    instanceFollowRedirects = true
+                for (u in urls(page, dark)) {
+                    var conn: HttpURLConnection? = null
+                    try {
+                        conn = (URL(u).openConnection() as HttpURLConnection).apply {
+                            connectTimeout = 8000
+                            readTimeout = 20000
+                        }
+                        if (conn.responseCode != HttpURLConnection.HTTP_OK) continue
+                        conn.inputStream.use { input -> tmp.outputStream().use { output -> input.copyTo(output) } }
+                        if (tmp.length() > 4096L) {
+                            if (out.exists()) out.delete()
+                            if (tmp.renameTo(out)) return out
+                        }
+                    } catch (_: Exception) {
+                        // try the next host
+                    } finally {
+                        try { conn?.disconnect() } catch (_: Exception) {}
+                    }
                 }
-                if (conn.responseCode != HttpURLConnection.HTTP_OK) continue
-                conn.inputStream.use { input -> tmp.outputStream().use { output -> input.copyTo(output) } }
-                if (tmp.length() > 4096L) {
-                    if (out.exists()) out.delete()
-                    if (tmp.renameTo(out)) return out
-                }
-                tmp.delete()
-            } catch (_: Exception) {
-                // try the mirror next
             } finally {
-                try { conn?.disconnect() } catch (_: Exception) {}
+                tmp.delete()
             }
         }
         return null
