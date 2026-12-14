@@ -76,6 +76,19 @@ class MidnightRolloverTest {
     fun nothingOfYesterdaySurvivesMidnight() {
         val log = StringBuilder()
 
+        // The suite runs other tests before this one and some of them log prayers for today, which
+        // is exactly the state this test must not confuse with yesterday's. Start from a clean two
+        // days and write down what today held before it was cleared.
+        val todayBefore = dayKeyOf(at(0, 39))
+        val yKeyBefore = dayKeyOf(at(12, 0, -1))
+        log.append("today before fixture ").append(todayBefore).append(" done=")
+            .append(Tracker.dayDone(ctx, todayBefore)).append('\n')
+        for (day in listOf(todayBefore, yKeyBefore)) {
+            Tracker.PRAYERS.forEach { Tracker.log(ctx, day, it.first, 0) }
+        }
+        log.append("after clearing: today=").append(Tracker.dayDone(ctx, todayBefore))
+            .append(" yesterday=").append(Tracker.dayDone(ctx, yKeyBefore)).append('\n')
+
         // Yesterday: four prayers logged, the way his phone was before midnight.
         val yesterday = at(12, 0, -1)
         val yKey = dayKeyOf(yesterday)
@@ -103,6 +116,10 @@ class MidnightRolloverTest {
                 .append(" marked=").append(card.marked)
                 .append(" next=").append(card.isNext).append('\n')
         }
+
+        // The evidence goes to disk before any assertion: a failed run must still leave the frame
+        // it drew, or the failure says only that a number was not zero.
+        File(out, "check.txt").writeText(log.toString())
 
         // 1. The date line is today's.
         assertTrue("the card must show today's date, not last night's: " + f.dates, f.dates.startsWith(wantDate))
