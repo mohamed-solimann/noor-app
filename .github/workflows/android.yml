@@ -123,7 +123,7 @@ jobs:
             # the media volume are set here because an ordinary app cannot set the ringer mode.
             adb shell cmd audio set-ringer-mode silent || true
             adb shell settings put global zen_mode 1 || true
-            echo "ringer before the test: $(adb shell cmd audio get-ringer-mode 2>/dev/null || echo unknown)"
+            echo "ringer before the test: $(adb shell dumpsys audio | grep -m1 -i 'ringer mode' || echo unknown)"
             adb shell cmd media_session volume --stream 3 --set 0 || true
             echo "music volume before the test: $(adb shell cmd media_session volume --stream 3 --get 2>/dev/null | head -1)"
             adb shell am instrument -w -e class com.soliman.noor.SalatAudioTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-audio.txt

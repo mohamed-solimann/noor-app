@@ -1,5 +1,6 @@
 package com.soliman.noor
 
+import android.app.NotificationManager
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioManager
@@ -78,7 +79,11 @@ class SalatAudioTest {
         val alarmNow = a.getStreamVolume(AudioManager.STREAM_ALARM)
         val musicNow = a.getStreamVolume(AudioManager.STREAM_MUSIC)
         val ringerNow = a.ringerMode
+        val nm = ctx.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val filterNow = nm.currentInterruptionFilter
 
+        log.append("interruption filter=").append(filterNow)
+            .append(" (ALL=").append(NotificationManager.INTERRUPTION_FILTER_ALL).append(')\n')
         log.append("while playing: usage=").append(usage)
             .append(" (USAGE_ALARM=").append(AudioAttributes.USAGE_ALARM).append(')')
             .append(" playing=").append(playing)
@@ -88,10 +93,14 @@ class SalatAudioTest {
             .append(" alarm=").append(alarmNow).append('\n')
         File(out, "check.txt").writeText(log.toString())
 
+        // Silenced either way: the ringer on silent, or Do Not Disturb on. Both are set from the
+        // shell before this test, because an ordinary app may not set either of them.
+        val quiet = ringerNow == AudioManager.RINGER_MODE_SILENT ||
+            filterNow != NotificationManager.INTERRUPTION_FILTER_ALL
         assertTrue(
-            "the phone must be on silent for this check, and the shell sets that before this test " +
-                "runs; it read ringer=" + ringerNow,
-            ringerNow == AudioManager.RINGER_MODE_SILENT
+            "the phone must be silenced for this check; it read ringer=" + ringerNow +
+                " dnd=" + filterNow,
+            quiet
         )
         assertEquals("the media volume must be at zero for this check", 0, musicNow)
         assertTrue("the alarm stream must be audible", alarmNow > 0)
