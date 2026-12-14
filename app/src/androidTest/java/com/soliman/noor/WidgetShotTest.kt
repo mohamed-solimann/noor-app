@@ -254,12 +254,14 @@ class WidgetShotTest {
         var previewId = 0
         var initialId = 0
         var minH = -1
+        var previewImg = 0
         var ev = xp.next()
         while (ev != org.xmlpull.v1.XmlPullParser.END_DOCUMENT) {
             if (ev == org.xmlpull.v1.XmlPullParser.START_TAG && xp.name == "appwidget-provider") {
                 cellW = xp.getAttributeIntValue(ns, "targetCellWidth", -1)
                 cellH = xp.getAttributeIntValue(ns, "targetCellHeight", -1)
                 previewId = xp.getAttributeResourceValue(ns, "previewLayout", 0)
+                previewImg = xp.getAttributeResourceValue(ns, "previewImage", 0)
                 initialId = xp.getAttributeResourceValue(ns, "initialLayout", 0)
                 minH = xp.getAttributeIntValue(ns, "minHeight", -1)
             }
@@ -267,30 +269,24 @@ class WidgetShotTest {
         }
         log.append("provider cells=").append(cellW).append("x").append(cellH)
             .append(" minHeight=").append(minH)
-            .append(" preview=").append(if (previewId == 0) "none" else "set")
+            .append(" previewLayout=").append(if (previewId == 0) "none" else "set")
+            .append(" previewImage=").append(if (previewImg == 0) "none" else "set")
             .append('\n')
         org.junit.Assert.assertEquals("the small card is offered two cells wide", 2, cellW)
         org.junit.Assert.assertEquals("the small card is offered one cell tall", 1, cellH)
-        org.junit.Assert.assertTrue(
-            "the picker must be given a preview layout of its own, not the live card",
-            previewId != 0 && previewId != initialId
+        // The picker gets a picture, never a layout: a layout is inflated inside the launcher's own
+        // process, and that is what printed «Couldn't add widget.» over the card on his phone.
+        org.junit.Assert.assertEquals(
+            "the host must not be asked to inflate a preview layout", 0, previewId
         )
-
-        // The preview really carries the card: sample prayer, sample time, no placeholder clock.
-        val tp = themed(false)
-        val pv = android.view.LayoutInflater.from(tp)
-            .inflate(previewId, FrameLayout(tp), false)
-        val seen = StringBuilder()
-        fun walk(v: View) {
-            if (v is TextView) seen.append(v.text).append('|')
-            if (v is ViewGroup) for (i in 0 until v.childCount) walk(v.getChildAt(i))
-        }
-        walk(pv)
-        log.append("preview text=").append(seen).append('\n')
-        org.junit.Assert.assertTrue("the preview must name a prayer", seen.contains("العشاء"))
-        org.junit.Assert.assertTrue("the preview must show a countdown", seen.contains(":"))
-        org.junit.Assert.assertFalse("the preview must not show the launcher's placeholder clock",
-            seen.contains("00:00"))
+        org.junit.Assert.assertTrue(
+            "the picker must be given a preview image of its own, not the live card",
+            previewImg != 0 && previewImg != initialId
+        )
+        org.junit.Assert.assertTrue(
+            "the preview image must load as a drawable",
+            ctx.getDrawable(previewImg) != null
+        )
 
         // 5. The strip's remaining time is the launcher's own Chronometer: put the card in a real
         //    window and read it twice, three seconds apart, without touching it in between.
