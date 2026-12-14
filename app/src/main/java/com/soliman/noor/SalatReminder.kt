@@ -11,6 +11,8 @@ import android.content.Intent
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Build
+import android.os.PowerManager
+import android.util.Log
 import java.util.Calendar
 
 /**
@@ -199,29 +201,102 @@ object SalatReminder {
         }
     }
 
+    /** The words, played through the adhan's own audio path. See [SalatAudio] for why that matters:
+     *  a phone on silent, or with the media volume at zero, still says them. */
+    private fun speak(ctx: Context) {
+        SalatAudio.start(ctx, SalatAudio.gain(ctx))
+    }
+}
+
+/**
+ * The «صلِّ على محمد» clip, played the way the adhan is played: the alarm stream, the alarm stream's
+ * own level, audio focus taken with the alarm attributes, Do Not Disturb stepped around when he has
+ * allowed it, and a partial wake lock for the two seconds the clip lasts.
+ *
+ * The bug this replaces: `MediaPlayer.create()` prepares the player with the default media
+ * attributes, and setting the attributes afterwards does not re-route a player that has already
+ * been prepared. The words therefore came out on the media stream, so they followed the media
+ * volume and went quiet with the phone on silent. Setting the attributes before the data source,
+ * as the adhan service does, is what puts them on the alarm stream.
+ */
+object SalatAudio {
     private var player: MediaPlayer? = null
 
-    /** The words, from the clip the app carries, on the alarm stream, so a phone on silent still
-     *  says them. It is two seconds long and it does not loop. */
-    private fun speak(ctx: Context) {
+    /** The gain the reminder speaks at: the adhan's own volume setting, and full gain when he has
+     *  turned the adhan's volume to zero, because the reminder's on/off is its own switch. */
+    fun gain(ctx: Context): Int = Adhan.volume(ctx).let { if (it <= 0) 100 else it }
+
+    fun attrs(): AudioAttributes = AlarmAudio.attrs()
+
+    fun isPlaying(): Boolean = player?.isPlaying == true
+
+    /** What the current player is routed through: AudioAttributes.USAGE_ALARM when it is right. */
+    fun usage(): Int = player?.audioAttributes?.usage ?: 0
+
+    fun stop(ctx: Context) {
+        val p = player ?: return
+        player = null
         try {
-            player?.release()
+            if (p.isPlaying) p.stop()
         } catch (e: Exception) {
-            // Already gone; the new one is what matters.
+            // Already finished.
         }
-        val p = MediaPlayer.create(ctx.applicationContext, R.raw.salat_mohamed) ?: return
-        p.setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(AudioAttributes.USAGE_ALARM)
-                .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                .build()
-        )
-        p.setOnCompletionListener {
-            it.release()
-            if (player === it) player = null
+        try {
+            p.release()
+        } catch (e: Exception) {
+            // Already released.
         }
-        player = p
-        p.start()
+        AlarmAudio.end(ctx.applicationContext)
+    }
+
+    fun start(ctx: Context, percent: Int): MediaPlayer? {
+        val app = ctx.applicationContext
+        stop(app)
+        val gain = percent.coerceIn(0, 100)
+        AlarmAudio.begin(app, gain)
+        val mp = MediaPlayer()
+        return try {
+            mp.setAudioAttributes(attrs())
+            mp.setWakeMode(app, PowerManager.PARTIAL_WAKE_LOCK)
+            app.resources.openRawResourceFd(R.raw.salat_mohamed).use { afd ->
+                requireNotNull(afd)
+                mp.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+            }
+            mp.setOnCompletionListener { p ->
+                if (player === p) player = null
+                try {
+                    p.release()
+                } catch (e: Exception) {
+                    // Already gone.
+                }
+                AlarmAudio.end(app)
+            }
+            mp.setOnErrorListener { p, _, _ ->
+                if (player === p) player = null
+                try {
+                    p.release()
+                } catch (e: Exception) {
+                    // Already gone.
+                }
+                AlarmAudio.end(app)
+                true
+            }
+            mp.prepare()
+            mp.setVolume(gain / 100f, gain / 100f)
+            mp.start()
+            player = mp
+            Log.i("NoorPrayerAudio", "salat usage=alarm gain=$gain")
+            mp
+        } catch (e: Exception) {
+            try {
+                mp.release()
+            } catch (ignored: Exception) {
+                // Nothing to release.
+            }
+            AlarmAudio.end(app)
+            Log.w("NoorPrayerAudio", "Could not play the salat clip", e)
+            null
+        }
     }
 }
 

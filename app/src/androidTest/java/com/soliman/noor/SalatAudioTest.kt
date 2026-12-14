@@ -1,0 +1,99 @@
+package com.soliman.noor
+
+import android.content.Context
+import android.media.AudioAttributes
+import android.media.AudioManager
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+
+/**
+ * «صلِّ على النبي» under the conditions he described: the phone on silent and the media volume at
+ * zero. The clip must still be playing, and it must be routed through the alarm stream rather than
+ * the media stream — that routing is the whole fix, because the media stream is what the silent
+ * switch and the media slider act on.
+ *
+ * The test sets the two conditions itself, plays through the same code the reminder fires with,
+ * and writes down the stream the player is actually on and whether it advanced. It cannot hear the
+ * speaker; what it can prove is that the audio goes out on a stream the silent switch does not
+ * touch, at an alarm volume above zero.
+ */
+@RunWith(AndroidJUnit4::class)
+class SalatAudioTest {
+
+    private val ctx get() = InstrumentationRegistry.getInstrumentation().targetContext
+    private val out get() = File(ctx.filesDir, "salat").apply { mkdirs() }
+
+    private var savedRinger = -1
+    private var savedMusic = -1
+    private var savedAlarm = -1
+
+    private fun am() = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+
+    @After
+    fun restore() {
+        SalatAudio.stop(ctx)
+        val a = am()
+        try {
+            if (savedMusic >= 0) a.setStreamVolume(AudioManager.STREAM_MUSIC, savedMusic, 0)
+            if (savedAlarm >= 0) a.setStreamVolume(AudioManager.STREAM_ALARM, savedAlarm, 0)
+            if (savedRinger >= 0) a.ringerMode = savedRinger
+        } catch (e: Exception) {
+            // Nothing left to put back.
+        }
+    }
+
+    @Test
+    fun speaksOnTheAlarmStreamOnSilent() {
+        val a = am()
+        savedRinger = a.ringerMode
+        savedMusic = a.getStreamVolume(AudioManager.STREAM_MUSIC)
+        savedAlarm = a.getStreamVolume(AudioManager.STREAM_ALARM)
+
+        // The two conditions he named, and an alarm volume that is audible.
+        a.ringerMode = AudioManager.RINGER_MODE_SILENT
+        a.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0)
+        val alarmMid = (a.getStreamMaxVolume(AudioManager.STREAM_ALARM) / 2).coerceAtLeast(1)
+        a.setStreamVolume(AudioManager.STREAM_ALARM, alarmMid, 0)
+
+        val log = StringBuilder()
+        log.append("before: ringer=").append(a.ringerMode)
+            .append(" music=").append(a.getStreamVolume(AudioManager.STREAM_MUSIC))
+            .append(" alarm=").append(a.getStreamVolume(AudioManager.STREAM_ALARM))
+            .append(" gain=").append(SalatAudio.gain(ctx)).append('\n')
+
+        val mp = SalatAudio.start(ctx, SalatAudio.gain(ctx))
+        assertNotNull("the clip must start", mp)
+        Thread.sleep(700)
+
+        val playing = SalatAudio.isPlaying()
+        val position = mp!!.currentPosition
+        val usage = SalatAudio.usage()
+        val alarmNow = a.getStreamVolume(AudioManager.STREAM_ALARM)
+        val musicNow = a.getStreamVolume(AudioManager.STREAM_MUSIC)
+        val ringerNow = a.ringerMode
+
+        log.append("while playing: usage=").append(usage)
+            .append(" (USAGE_ALARM=").append(AudioAttributes.USAGE_ALARM).append(')')
+            .append(" playing=").append(playing)
+            .append(" position=").append(position).append("ms")
+            .append(" ringer=").append(ringerNow)
+            .append(" music=").append(musicNow)
+            .append(" alarm=").append(alarmNow).append('\n')
+        File(out, "check.txt").writeText(log.toString())
+
+        assertEquals("the phone must be on silent for this check", AudioManager.RINGER_MODE_SILENT, ringerNow)
+        assertEquals("the media volume must be at zero for this check", 0, musicNow)
+        assertTrue("the alarm stream must be audible", alarmNow > 0)
+        assertEquals("the clip must be routed through the alarm stream",
+            AudioAttributes.USAGE_ALARM, usage)
+        assertTrue("the clip must still be playing on silent", playing)
+        assertTrue("the clip must be advancing, not stuck at zero", position > 0)
+    }
+}

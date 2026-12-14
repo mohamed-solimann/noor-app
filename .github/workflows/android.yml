@@ -107,6 +107,14 @@ jobs:
             for n in ring_56 ring_73 ring_90 preview_ring preview_next; do adb exec-out run-as com.soliman.noor cat files/ring/$n.png > shots/$n.png || true; done
             # Midnight: yesterday's logs must not survive onto today's card, and the tick and the
             # «صلوات اليوم» counter must never sit on two different days.
+            # «صلِّ على النبي» on the adhan's audio path: on silent, with the media volume at zero,
+            # the clip must still play, and it must be on the alarm stream.
+            adb shell am instrument -w -e class com.soliman.noor.SalatAudioTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-audio.txt
+            adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-audio-check.txt || true
+            cat shots/salat-audio-check.txt || true
+            adb logcat -d -s NoorPrayerAudio:* > shots/audio-log.txt || true
+            cat shots/audio-log.txt || true
+            grep -F 'OK (1 test)' shots/salat-audio.txt
             adb shell am instrument -w -e class com.soliman.noor.MidnightRolloverTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/rollover.txt
             adb exec-out run-as com.soliman.noor cat files/rollover/check.txt > shots/rollover-check.txt || true
             cat shots/rollover-check.txt || true
