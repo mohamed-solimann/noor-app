@@ -206,6 +206,9 @@ object SalatReminder {
             .setPriority(androidx.core.app.NotificationCompat.PRIORITY_HIGH)
             .setCategory(androidx.core.app.NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
+            // It clears itself from the shade twenty seconds after it appears, so a reminder that
+            // has already been heard does not sit there until he swipes it away.
+            .setTimeoutAfter(20_000L)
             .setContentIntent(openApp(ctx))
             .build()
         try {
