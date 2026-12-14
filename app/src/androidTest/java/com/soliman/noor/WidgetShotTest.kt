@@ -124,22 +124,13 @@ class WidgetShotTest {
         drawNext("widget_next_strip_night", 110, 40, true, now)
         drawNext("widget_next_strip_mid", 160, 56, false, now)
         drawNext("widget_next_strip_wide", 250, 40, false, now)
-        // What the widget picker shows: the same card with sample values instead of a live frame.
+        // What the widget picker shows: the picker is a picture now, drawn by the same code the
+        // card draws with, so there is no layout for a launcher to inflate and fail on.
         val t = themed(false)
-        val preview = android.view.LayoutInflater.from(t)
-            .inflate(R.layout.widget_next_preview, FrameLayout(t), false)
         val dm = t.resources.displayMetrics
-        preview.measure(
-            View.MeasureSpec.makeMeasureSpec((220 * dm.density).toInt(), View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec((44 * dm.density).toInt(), View.MeasureSpec.EXACTLY)
-        )
-        preview.layout(0, 0, preview.measuredWidth, preview.measuredHeight)
-        val previewBitmap = Bitmap.createBitmap(
-            preview.measuredWidth, preview.measuredHeight, Bitmap.Config.ARGB_8888
-        )
-        preview.draw(Canvas(previewBitmap))
+        val preview = PrayerWidgetArt.drawNext(t, PrayerWidget.frame(t, now), 110, 40).bitmap
         FileOutputStream(File(out, "widget_next_preview.png")).use {
-            previewBitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            preview.compress(Bitmap.CompressFormat.PNG, 100, it)
         }
         // The big card's picker preview too: it had the same empty placeholder.
         val bigPreview = android.view.LayoutInflater.from(t)
