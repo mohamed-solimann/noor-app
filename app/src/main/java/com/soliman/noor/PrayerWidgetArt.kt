@@ -103,13 +103,19 @@ internal object PrayerWidgetArt {
         words(f.percent,w-dx,topHero+.74f*hw,11f*sp,gold,true)
         words(f.remaining,w-dx-29f*sp,topHero+.735f*hw,8.7f*sp,dim,max=w*.69f)
         val logged=Tracker.get(ctx,f.currentDay,f.currentKey)
-        val labels=listOf(if(logged==Tracker.PRAYED) "تم إتمام ${f.currentLabel} ✓" else "تم إتمام ${f.currentLabel}","في الوقت","جماعة","في المسجد")
+        // Before fajr no prayer of this day has come in yet, so there is no current prayer and the
+        // first chip has nothing to say: it is left empty rather than naming last night's isha.
+        val hasCurrent=f.currentKey.isNotEmpty()
+        val labels= if(!hasCurrent) listOf("","في الوقت","جماعة","في المسجد")
+            else listOf(if(logged==Tracker.PRAYED) "تم إتمام ${f.currentLabel} ✓" else "تم إتمام ${f.currentLabel}","في الوقت","جماعة","في المسجد")
         var ax=0f
         labels.forEachIndexed { i,label ->
             val aw=w*(if(i==0).4f else .2f)
-            val r=RectF(maxOf(ax+3f*sx,dx),topHero+.80f*hw,minOf(ax+aw-3f*sx,w-dx),topHero+.94f*hw)
-            box(r,8f*sp,if(i==0||logged==i)0x4669CBAB else 0x175EAAA1,if(i==0)edge else 0)
-            words(label,r.centerX(),r.centerY()+3f*sp,8.2f*sp,if(i==0)ink else dim,i==0,Paint.Align.CENTER,r.width()-4f)
+            if(!(i==0 && !hasCurrent)) {
+                val r=RectF(maxOf(ax+3f*sx,dx),topHero+.80f*hw,minOf(ax+aw-3f*sx,w-dx),topHero+.94f*hw)
+                box(r,8f*sp,if(i==0||logged==i)0x4669CBAB else 0x175EAAA1,if(i==0)edge else 0)
+                words(label,r.centerX(),r.centerY()+3f*sp,8.2f*sp,if(i==0)ink else dim,i==0,Paint.Align.CENTER,r.width()-4f)
+            }
             ax+=aw
         }
         if(!compact){

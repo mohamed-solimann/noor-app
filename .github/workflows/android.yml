@@ -98,6 +98,13 @@ jobs:
             grep -F 'OK (1 test)' shots/my-adhkar.txt
             adb exec-out run-as com.soliman.noor cat files/myadhkar/check.txt > shots/my-adhkar-check.txt || true
             cat shots/my-adhkar-check.txt || true
+            # Midnight: yesterday's logs must not survive onto today's card, and the tick and the
+            # «صلوات اليوم» counter must never sit on two different days.
+            adb shell am instrument -w -e class com.soliman.noor.MidnightRolloverTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/rollover.txt
+            grep -F 'OK (1 test)' shots/rollover.txt
+            adb exec-out run-as com.soliman.noor cat files/rollover/check.txt > shots/rollover-check.txt || true
+            cat shots/rollover-check.txt || true
+            for n in widget_midnight widget_afternoon; do adb exec-out run-as com.soliman.noor cat files/rollover/$n.png > shots/$n.png || true; done
             adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-check.txt || true
             cat shots/salat-check.txt || true
             adb shell dumpsys notification --noredact > shots/notifications.txt || true

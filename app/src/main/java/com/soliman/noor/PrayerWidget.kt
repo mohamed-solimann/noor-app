@@ -114,22 +114,22 @@ object PrayerWidget {
         val leftMs = (target.timeInMillis - now.timeInMillis).coerceAtLeast(0L)
         val left = ((leftMs + 59_999L) / 60_000L).toInt()
 
-        // The prayer he is praying right now is the latest one whose time has already come in.
-        // Before fajr that is last night's isha, so a late isha lands on the day it belongs to.
+        // The prayer he is praying right now is the latest one of today's whose time has already
+        // come in. Before fajr there is none, and the card says so instead of reaching back to
+        // last night's isha.
         val started = Tracker.PRAYERS.mapNotNull { (k, l) ->
             times.firstOrNull { it.name == l }?.let { Triple(k, l, it.minutes()) }
         }.filter { it.third <= nowMin }
 
         val todayKey = Tracker.dayKey(now)
-        val yesterdayCal = (now.clone() as Calendar).apply { add(Calendar.DAY_OF_MONTH, -1) }
-        val yesterdayKey = Tracker.dayKey(yesterdayCal)
 
+        // The card is one day — the day on its own date line — so before fajr there is no current
+        // prayer of today yet, and nothing of last night's is shown or offered. An empty key means
+        // exactly that: the quick-log chips are not drawn and carry no tap.
         var day = todayKey
-        var key = "isha"
-        var label = "العشاء"
-        if (started.isEmpty()) {
-            day = yesterdayKey
-        } else {
+        var key = ""
+        var label = ""
+        if (started.isNotEmpty()) {
             val last = started.last()
             key = last.first
             label = last.second
@@ -142,20 +142,20 @@ object PrayerWidget {
         val span = (nextStart - prevStart).coerceAtLeast(1)
         val elapsed = (nowMin - prevStart).coerceIn(0, span)
 
-        // A card is read and written on the day its own time last came in, so a card tapped after
-        // midnight still belongs to the prayer it is about.
+        // Every card on this card belongs to the same day the date line names: the tick, the
+        // counter and the times can never come from two different days, which is what put green
+        // ticks from last night beside «٠/٥» the morning after.
         val cards = times.filterNot { it.name == "الشروق" }.map { p ->
             val entry = Tracker.PRAYERS.firstOrNull { it.second == p.name }
             if (entry == null) {
                 Card("", p.name, clock(p.minutes()), 0, "", false)
             } else {
-                val cardDay = if (p.minutes() <= nowMin) todayKey else yesterdayKey
                 Card(
                     key = entry.first,
                     label = p.name,
                     time = clock(p.minutes()),
-                    state = Tracker.get(ctx, cardDay, entry.first),
-                    day = cardDay,
+                    state = Tracker.get(ctx, todayKey, entry.first),
+                    day = todayKey,
                     isNext = p.name == next.name
                 )
             }
@@ -185,20 +185,9 @@ object PrayerWidget {
         )
     }
 
-    /** The day a tap on this prayer's card belongs to: the day its time last came in. */
-    fun dayFor(ctx: Context, prayerKey: String): String {
-        val cal = Calendar.getInstance()
-        val label = Tracker.PRAYERS.firstOrNull { it.first == prayerKey }?.second ?: return Tracker.dayKey(cal)
-        val loc = PrayerConfig.resolve(ctx, deviceLocation(ctx))
-        val method = PrayerConfig.method(ctx)
-        val times = PrayerCalc.times(cal, loc.first, loc.second, method.fajr, method.isha, method.ishaMinutes)
-        val mins = times.firstOrNull { it.name == label }?.minutes() ?: return Tracker.dayKey(cal)
-        val nowMin = cal.get(Calendar.HOUR_OF_DAY) * 60 + cal.get(Calendar.MINUTE)
-        if (mins <= nowMin) return Tracker.dayKey(cal)
-        val yesterday = Calendar.getInstance()
-        yesterday.add(Calendar.DAY_OF_MONTH, -1)
-        return Tracker.dayKey(yesterday)
-    }
+    /** The day a tap on this prayer's card belongs to: the day the card is showing, which is today
+     *  on the card's own date line. A tick and the counter must never sit on two different days. */
+    fun dayFor(ctx: Context, prayerKey: String): String = Tracker.dayKey(Calendar.getInstance())
 
     /** 15:45 reads as ٣:٤٥ م, the way every other time in the widget reads. */
     private fun clock(minutes: Int): String {
@@ -257,8 +246,14 @@ object PrayerWidget {
             val heroH = if (compact) .70f else .34f
             rv.setViewLayoutHeight(R.id.widget_actions, height * heroH * .32f, TypedValue.COMPLEX_UNIT_DIP)
         }
+        val hasCurrent = f.currentKey.isNotEmpty()
         val actionNames = listOf("تم إتمام ${f.currentLabel}", "في الوقت", "جماعة", "في المسجد")
+        rv.setViewVisibility(
+            R.id.widget_cta,
+            if (hasCurrent) android.view.View.VISIBLE else android.view.View.GONE
+        )
         CODES.forEachIndexed { i, (id, state) ->
+            if (i == 0 && !hasCurrent) return@forEachIndexed
             rv.setContentDescription(id, actionNames[i])
             rv.setOnClickPendingIntent(id, logIntent(ctx, 100 + state, null, state))
         }

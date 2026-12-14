@@ -112,15 +112,19 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
             )
             Spacer(Modifier.height(14.dp))
             TodayAdhkarCard(doneItems, totalItems, pct)
+            Spacer(Modifier.height(10.dp))
+            // «أذكاري» is a band of its own under the day's card, not a tile in the grid: his own
+            // adhkar are not one more section beside the bundled ones.
+            if (groups.isNotEmpty()) MyAdhkarBand(groups[0], done[0]) { onOpen(0) }
             Spacer(Modifier.height(16.dp))
         }
-        items((groups.size + 1) / 2) { row ->
+        items((groups.size) / 2) { row ->
             Row(
                 Modifier.fillMaxWidth().height(IntrinsicSize.Min),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 for (c in 0 until 2) {
-                    val gi = row * 2 + c
+                    val gi = 1 + row * 2 + c
                     if (gi < groups.size) {
                         AdhkarCategoryCard(gi, groups[gi], done[gi], Modifier.weight(1f).fillMaxHeight()) { onOpen(gi) }
                     } else {
@@ -172,6 +176,55 @@ private fun TodayAdhkarCard(done: Int, total: Int, pct: Int) {
                 Text(
                     "${arabicNum(pct)}٪", color = MaterialTheme.colorScheme.onPrimary,
                     fontSize = 16.sp, fontWeight = FontWeight.ExtraBold
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun MyAdhkarBand(g: DhikrGroup, done: Int, onOpen: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val total = g.items.size
+    val frac = if (total == 0) 0f else done.toFloat() / total
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = colors.surface,
+        modifier = Modifier.fillMaxWidth().clickable { onOpen() }
+    ) {
+        Column(Modifier.padding(16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(
+                    Modifier.size(44.dp).clip(CircleShape).background(colors.primaryContainer),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(Icons.Rounded.Bookmark, null, tint = colors.primary, modifier = Modifier.size(22.dp))
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        g.title, color = colors.onSurface,
+                        fontSize = 17.sp, fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        "${arabicNum(total)} أذكار · ${arabicNum(done)} من ${arabicNum(total)}",
+                        color = colors.onSurfaceVariant, fontSize = 11.sp
+                    )
+                }
+                Text(
+                    "${arabicNum((frac * 100).toInt())}٪",
+                    color = colors.primary, fontSize = 14.sp, fontWeight = FontWeight.ExtraBold
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            Box(
+                Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50))
+                    .background(colors.surfaceVariant)
+            ) {
+                Box(
+                    Modifier.fillMaxWidth(frac).height(6.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(colors.primary)
                 )
             }
         }
