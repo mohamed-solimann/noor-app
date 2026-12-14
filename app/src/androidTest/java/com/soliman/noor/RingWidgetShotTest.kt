@@ -40,10 +40,14 @@ class RingWidgetShotTest {
             FileOutputStream(File(out, "$name.png")).use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
             lines.append("$name ${bmp.width}x${bmp.height}px from ${dp}dp at density ${dm.density}\n")
         }
-        // What the picker will show for the 1x1 card: the same drawing at a cell's size.
-        File(out, "ring_73.png").copyTo(File(out, "preview_ring.png"), overwrite = true)
+        // What the picker will show for the 1x1 card: the same drawing at a cell's size, from a
+        // fixed clock so the thumbnail is the same card whatever time the build runs at.
+        val sample = PrayerWidget.frame(ctx, at(11, 30))
+        val ringPreview = PrayerWidgetArt.drawRing(ctx, sample, 73, 73)
+        FileOutputStream(File(out, "preview_ring.png")).use { ringPreview.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        lines.append("preview_ring from 11:30 next=${sample.nextName} ${sample.nextTime} left=${sample.remaining}\n")
 
-        val next = PrayerWidgetArt.drawNext(ctx, f, 110, 40).bitmap
+        val next = PrayerWidgetArt.drawNext(ctx, sample, 110, 40).bitmap
         FileOutputStream(File(out, "preview_next.png")).use { next.compress(Bitmap.CompressFormat.PNG, 100, it) }
         lines.append("preview_next ${next.width}x${next.height}px from 110x40dp\n")
 

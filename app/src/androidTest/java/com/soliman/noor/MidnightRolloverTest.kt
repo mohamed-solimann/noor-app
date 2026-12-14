@@ -150,12 +150,17 @@ class MidnightRolloverTest {
         drawCard("widget_midnight", afterMidnight)
 
         // And the other half of the story: once one of today's prayers has come in and is logged,
-        // the tick and the counter must both show it, on the same day.
-        val afternoon = at(13, 0)
+        // the tick and the counter must both show it, on the same day. The minute is taken from the
+        // day's own times — halfway between dhuhr and asr — because "13:00 is after dhuhr and
+        // before asr" is true of Cairo in December and not of every city the card runs in.
+        val dhuhrMin = todayTimes.first { it.name == "الظهر" }.minutes()
+        val asrMin = todayTimes.first { it.name == "العصر" }.minutes()
+        val between = dhuhrMin + ((asrMin - dhuhrMin) / 2).coerceAtLeast(1)
+        val afternoon = at((between / 60) % 24, between % 60)
         Tracker.log(ctx, dayKeyOf(afternoon), "dhuhr", Tracker.PRAYED)
         val g = PrayerWidget.frame(ctx, afternoon)
         val dhuhr = g.cards.first { it.key == "dhuhr" }
-        log.append("frame at 13:00: dhuhr state=").append(dhuhr.state)
+        log.append("frame at ").append(between / 60).append(":").append(between % 60).append(": dhuhr state=").append(dhuhr.state)
             .append(" day=").append(dhuhr.day)
             .append(" done=").append(g.done)
             .append(" current='").append(g.currentLabel).append("'\n")

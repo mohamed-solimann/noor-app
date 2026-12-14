@@ -518,7 +518,11 @@ internal object PrayerWidgetArt {
         val left = ((f.leftMs + 59_999L) / 60_000L).toInt()
         val hh = left / 60
         val mm = left % 60
-        val clock = arabicNum(hh) + ":" + (if (mm < 10) "٠" + arabicNum(mm) else arabicNum(mm))
+        // Under an hour the card says the minutes the way the rest of the app does («١٦ د»);
+        // from an hour up it is hours and minutes, which is what his reference shows.
+        val clock = if (hh > 0) {
+            arabicNum(hh) + ":" + (if (mm < 10) "٠" + arabicNum(mm) else arabicNum(mm))
+        } else arabicNum(mm) + " د"
         words(clock, cx, cy - r * .04f, fit(clock, r * .66f, r * 1.55f), ink, r * 1.8f)
         p.style = Paint.Style.FILL; p.color = 0x55F5FEFC
         val rule = (h * .008f).coerceIn(.5f, 1.2f)
