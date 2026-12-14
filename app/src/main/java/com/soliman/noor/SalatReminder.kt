@@ -43,7 +43,13 @@ object SalatReminder {
     fun interval(ctx: Context): Int = sp(ctx).getInt("salat_interval", 30).let { if (it in setOf(15, 30, 60)) it else 30 }
     /** How loud the words are, on its own scale: the adhan's volume does not touch it and this
      *  does not touch the adhan. 0 keeps the reminder silent and leaves the notification. */
-    fun volume(ctx: Context): Int = sp(ctx).getInt("salat_volume", 90).coerceIn(0, 100)
+    fun volume(ctx: Context): Int {
+        val prefs = sp(ctx)
+        // Until he moves the slider the reminder keeps following the adhan's level, exactly as it
+        // did before this setting existed, so nobody's reminder changes loudness on its own.
+        if (!prefs.contains("salat_volume")) return Adhan.volume(ctx).let { if (it <= 0) 100 else it }
+        return prefs.getInt("salat_volume", 90).coerceIn(0, 100)
+    }
 
     fun setVolume(ctx: Context, value: Int) {
         sp(ctx).edit().putInt("salat_volume", value.coerceIn(0, 100)).apply()
