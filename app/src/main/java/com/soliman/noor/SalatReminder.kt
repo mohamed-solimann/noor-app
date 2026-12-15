@@ -51,6 +51,24 @@ object SalatReminder {
         return prefs.getInt("salat_volume", 90).coerceIn(0, 100)
     }
 
+    /** Reading the Quran keeps the reminder quiet. The stamp is what stops a killed app from
+     *  leaving it muted for good: a mark older than a reading session is treated as gone. */
+    fun setQuiet(ctx: Context, value: Boolean) {
+        val edit = sp(ctx).edit()
+        if (value) edit.putLong("salat_quiet", System.currentTimeMillis()).apply()
+        else edit.remove("salat_quiet").apply()
+    }
+
+    fun isQuiet(ctx: Context): Boolean {
+        val at = sp(ctx).getLong("salat_quiet", 0L)
+        if (at <= 0L) return false
+        if (System.currentTimeMillis() - at > 6L * 60L * 60L * 1000L) {
+            sp(ctx).edit().remove("salat_quiet").apply()
+            return false
+        }
+        return true
+    }
+
     fun setVolume(ctx: Context, value: Int) {
         sp(ctx).edit().putInt("salat_volume", value.coerceIn(0, 100)).apply()
     }
@@ -159,7 +177,10 @@ object SalatReminder {
     fun fire(ctx: Context) {
         if (!enabled(ctx)) return
         val now = Calendar.getInstance()
-        if (insideWindow(ctx, now)) {
+        // While he is reading the Quran nothing sounds and nothing is posted, so nothing pulls him
+        // out of the page. The next one is still armed, so the reminder is back to normal the
+        // moment he leaves the mushaf.
+        if (insideWindow(ctx, now) && !isQuiet(ctx)) {
             ensureChannel(ctx)
             post(ctx)
             speak(ctx)

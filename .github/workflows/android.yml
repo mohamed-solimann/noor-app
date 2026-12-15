@@ -28,6 +28,16 @@ jobs:
           tail -120 /tmp/build.log || true
           echo "----- end -----"
           exit $status
+      - name: Test the tasmee alignment
+        # The aligner is pure Kotlin, so it is checked here in seconds instead of on the emulator:
+        # the same ayah recited right, with a wrong word, with a skipped word, with an extra word.
+        run: |
+          set -o pipefail
+          gradle testDebugUnitTest --no-daemon 2>&1 | tee /tmp/test.log
+          status=$?
+          echo "----- test lines -----"
+          grep -E "FAILED|PASSED|tests completed|AssertionError|expected:" /tmp/test.log | head -40 || true
+          exit $status
       - uses: actions/upload-artifact@v4
         with:
           name: noor-debug-apk

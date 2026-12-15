@@ -68,11 +68,14 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -99,7 +102,7 @@ class MainActivity : ComponentActivity() {
 val QuranFont = FontFamily(Font(R.font.amiri_quran))
 
 /** A mushaf page only counts as read after this long in front of him, without interruption. */
-private const val PAGE_READ_MILLIS = 60_000L
+private const val PAGE_READ_MILLIS = 40_000L
 
 fun arabicNum(n: Int): String {
     val d = "٠١٢٣٤٥٦٧٨٩"
@@ -745,7 +748,7 @@ fun TasbihCard() {
 }
 
 @Composable
-fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
+fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -> Unit) {
     val ctx = LocalContext.current
     val surahs = remember { QuranRepo.all(ctx) }
     val pages = remember { QuranRepo.pages(ctx) }
@@ -777,6 +780,30 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit) {
                 Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
             }
         }
+        // التسميع: he recites and the page follows him, word by word.
+        Spacer(Modifier.height(12.dp))
+        Surface(
+            modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
+            shape = RoundedCornerShape(20.dp),
+            color = MaterialTheme.colorScheme.surface
+        ) {
+            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "تسميع", color = MaterialTheme.colorScheme.onSurface,
+                        fontSize = 16.sp, fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        "اقرا والكلمات تظهر واحدة واحدة، والغلط يتلوّن أحمر",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                    )
+                }
+                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+
         // How much of the whole mushaf he has read: every page that stayed on screen counts once,
         // so the number only grows and a page he revisits is never counted twice.
         val readPages = remember { Progress.pagesRead(ctx) }
@@ -923,6 +950,7 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     val pages = remember { QuranRepo.pages(ctx) }
     val surahs = remember { QuranRepo.all(ctx) }
     var inReader by remember { mutableStateOf(false) }
+    var inTasmee by remember { mutableStateOf(false) }
     var pendingPage by remember { mutableStateOf<Int?>(null) }
     val pagerState = rememberPagerState(initialPage = (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1)) { pages.size }
     var playing by remember { mutableStateOf(false) }
@@ -965,6 +993,16 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
 
     // The ayah rectangles are read once, off the main thread, so the first tap is instant.
     LaunchedEffect(Unit) { withContext(Dispatchers.IO) { AyahBoxes.prepare(ctx) } }
+
+    // The page turns itself to follow the reciter: each ayah is one file, so when the player moves
+    // on to an ayah that sits on another page, that page comes into view with the wash on it.
+    LaunchedEffect(nowPlaying, inReader) {
+        val np = nowPlaying ?: return@LaunchedEffect
+        if (!inReader) return@LaunchedEffect
+        val page = withContext(Dispatchers.IO) { QuranRepo.pageOfAyah(ctx, np.first, np.second) }
+        val target = (page - 1).coerceIn(0, pages.size - 1)
+        if (target != pagerState.currentPage) pagerState.animateScrollToPage(target)
+    }
 
     // Plays one ayah and keeps going through the ayat after it, across pages and surahs,
     // until the end of the Qur'an or until he stops.
@@ -1057,6 +1095,13 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    // While he is in the Quran the «صلِّ على محمد» reminder keeps quiet, so nothing interrupts his
+    // reading; it is back to its own schedule the moment he leaves this screen or the app.
+    LaunchedEffect(appInFront) {
+        SalatReminder.setQuiet(ctx, appInFront)
+    }
+    DisposableEffect(Unit) { onDispose { SalatReminder.setQuiet(ctx, false) } }
+
     // While he is in the reader the screen stays on, so the one-minute page clock can finish even
     // when his phone's screen timeout is shorter than that. The flag is cleared the moment he
     // leaves the reader, and again while the app is in the background, so no other screen of the
@@ -1094,8 +1139,14 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     }
     DisposableEffect(Unit) { onDispose { player.stop() } }
 
+    if (inTasmee) {
+        TasmeeScreen(onClose = { inTasmee = false })
+        return
+    }
+
     if (!inReader) {
         MushafIndex(
+            onTasmee = { inTasmee = true },
             onContinue = { page ->
                 pendingPage = page.coerceIn(0, pages.size - 1)
                 inReader = true
@@ -1235,6 +1286,14 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                                 bookmarkedAyahs.filter { it.page == pageNo }
                                     .flatMap { AyahBoxes.rectsOf(ctx, pageNo, it.surah, it.ayah).toList() }
                             }
+                            // The ayah the reciter is on, if it is on this page.
+                            val playingNow = remember(nowPlaying, pageNo) {
+                                val np = nowPlaying
+                                if (np == null) emptyList()
+                                else if (QuranRepo.pageOfAyah(ctx, np.first, np.second) == pageNo)
+                                    AyahBoxes.rectsOf(ctx, pageNo, np.first, np.second).toList()
+                                else emptyList()
+                            }
                             MushafImagePage(
                                 page = pages[index],
                                 dark = darkTheme,
@@ -1255,9 +1314,10 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                                 onPickAyah = { s, a ->
                                     selPage = pages[index].number
                                     sel = s to a
-                                }
+                                },
+                                playing = playingNow
                             )
-                        } else MushafTextPage(pages[index])
+                        } else MushafTextPage(pages[index], playing = nowPlaying)
                     }
                 }
                 // The ayah he tapped: its text, a bookmark button and a listen button.
@@ -1612,7 +1672,8 @@ fun MushafImagePage(
     onNextPage: () -> Unit,
     onPreviousPage: () -> Unit,
     highlight: List<FloatArray> = emptyList(),
-    onPickAyah: (Int, Int) -> Unit = { _, _ -> }
+    onPickAyah: (Int, Int) -> Unit = { _, _ -> },
+    playing: List<FloatArray> = emptyList()
 ) {
     val ctx = LocalContext.current
     var bmp by remember(page.number, dark) { mutableStateOf<Bitmap?>(null) }
@@ -1642,6 +1703,11 @@ fun MushafImagePage(
                 highlightRects = highlight,
                 highlightFill = if (dark) Color(0x4D4ADE80) else Color(0x59FFC53D),
                 highlightStroke = if (dark) Color(0xCC4ADE80) else Color(0xB3E8A200),
+                // The ayah the reciter is on right now, in a colour of its own so it is never
+                // mistaken for one of his own marks.
+                playingRects = playing,
+                playingFill = if (dark) Color(0x5A60A5FA) else Color(0x4D3B82F6),
+                playingStroke = if (dark) Color(0xCC60A5FA) else Color(0xCC2563EB),
                 onTapImage = { x, y ->
                     // The ayah under the finger, or the closest one when the tap lands between
                     // two lines or in the margin, so a tap on the page always answers.
@@ -1688,6 +1754,9 @@ fun ZoomablePage(
     highlightRects: List<FloatArray> = emptyList(),
     highlightFill: Color = Color.Transparent,
     highlightStroke: Color = Color.Transparent,
+    playingRects: List<FloatArray> = emptyList(),
+    playingFill: Color = Color.Transparent,
+    playingStroke: Color = Color.Transparent,
     onTapImage: (Float, Float) -> Unit = { _, _ -> },
     content: @Composable () -> Unit
 ) {
@@ -1855,7 +1924,7 @@ fun ZoomablePage(
             content()
             // The highlight sits inside the same scaled box as the page, so it stays on the right
             // ayah at every zoom level and moves with the page when he pans.
-            if (highlightRects.isNotEmpty() && box.width > 0 && box.height > 0 &&
+            if ((highlightRects.isNotEmpty() || playingRects.isNotEmpty()) && box.width > 0 && box.height > 0 &&
                 imageWidth > 0 && imageHeight > 0
             ) {
                 val fit = minOf(box.width.toFloat() / imageWidth.toFloat(), box.height.toFloat() / imageHeight.toFloat())
@@ -1865,15 +1934,20 @@ fun ZoomablePage(
                 val top = (box.height - drawnH) / 2f
                 Canvas(Modifier.fillMaxSize()) {
                     val corner = CornerRadius(4.dp.toPx(), 4.dp.toPx())
-                    highlightRects.forEach { r ->
-                        val tl = Offset(left + r[0] * fit, top + r[1] * fit)
-                        val size = Size((r[2] - r[0]) * fit, (r[3] - r[1]) * fit)
-                        drawRoundRect(color = highlightFill, topLeft = tl, size = size, cornerRadius = corner)
-                        drawRoundRect(
-                            color = highlightStroke, topLeft = tl, size = size, cornerRadius = corner,
-                            style = Stroke(width = 1.2.dp.toPx())
-                        )
+                    fun wash(rects: List<FloatArray>, fill: Color, stroke: Color) {
+                        rects.forEach { r ->
+                            val tl = Offset(left + r[0] * fit, top + r[1] * fit)
+                            val size = Size((r[2] - r[0]) * fit, (r[3] - r[1]) * fit)
+                            drawRoundRect(color = fill, topLeft = tl, size = size, cornerRadius = corner)
+                            drawRoundRect(
+                                color = stroke, topLeft = tl, size = size, cornerRadius = corner,
+                                style = Stroke(width = 1.2.dp.toPx())
+                            )
+                        }
                     }
+                    // His own marks first, the ayah being recited over them.
+                    wash(highlightRects, highlightFill, highlightStroke)
+                    wash(playingRects, playingFill, playingStroke)
                 }
             }
         }
@@ -1955,7 +2029,7 @@ fun BookmarksDialog(
 
 
 @Composable
-fun MushafTextPage(page: Page) {
+fun MushafTextPage(page: Page, playing: Pair<Int, Int>? = null) {
     val ctx = LocalContext.current
     val ayahs = remember(page.number) { QuranRepo.pageAyahs(ctx, page) }
     val surahs = remember { QuranRepo.all(ctx) }
@@ -1997,12 +2071,18 @@ fun MushafTextPage(page: Page) {
                     Spacer(Modifier.height(6.dp))
                 }
             }
-            val body = buildString {
+            // The ayah the reciter is on is washed, so the eye can follow the voice on the text
+            // page too, not only on the page image.
+            val wash = MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)
+            val body = buildAnnotatedString {
                 ayahs.forEach { item ->
-                    append(item.third.trim())
-                    append(" ﴿")
-                    append(arabicNum(item.second + 1))
-                    append("﴾ ")
+                    val on = playing != null && item.first == playing.first && item.second + 1 == playing.second
+                    withStyle(if (on) SpanStyle(background = wash) else SpanStyle()) {
+                        append(item.third.trim())
+                        append(" ﴿")
+                        append(arabicNum(item.second + 1))
+                        append("﴾ ")
+                    }
                 }
             }
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
