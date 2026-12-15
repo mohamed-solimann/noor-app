@@ -13,12 +13,14 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.ChevronLeft
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Mic
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.*
@@ -39,10 +41,10 @@ import androidx.core.content.ContextCompat
 /**
  * تسميع: he recites, and the page builds itself out of what he says.
  *
- * The words of the ayah in front of him are hidden until he says them right; a word he gets wrong
- * turns red and stays red; an ayah he finishes stays on the page, whole, while the next one starts
- * under it and the view slides up to keep him where he is. The surah is built ayah by ayah, and any
- * surah of the mushaf can be recited, not only the short ones.
+ * It opens on choosing the surah, then the ayat he wants to be heard on — a whole surah or a range
+ * of it. The words of the ayah in front of him are hidden until he says them right; a word he gets
+ * wrong turns red and stays red; an ayah he finishes stays on the page, whole, while the next one
+ * starts under it and the view slides up to keep him where he is.
  *
  * The screen owns no recognition logic: it asks a [WordAligner] where each word stands and a
  * [SpeechSource] for the words, so a different engine or a stricter alignment can be dropped in
@@ -58,7 +60,10 @@ fun TasmeeScreen(
     val colors = MaterialTheme.colorScheme
     val surahs = remember { QuranRepo.all(ctx) }
 
-    var surahNumber by remember { mutableIntStateOf(1) }
+    // Nothing is chosen until he chooses it: the screen opens on the surah list.
+    var surahNumber by remember { mutableStateOf<Int?>(null) }
+    var fromAyah by remember { mutableIntStateOf(1) }
+    var toAyah by remember { mutableIntStateOf(1) }
     var ayahIndex by remember { mutableIntStateOf(0) }
     var confirmed by remember { mutableIntStateOf(0) }
     var livePrefix by remember { mutableIntStateOf(0) }
@@ -69,10 +74,8 @@ fun TasmeeScreen(
     var message by remember { mutableStateOf<String?>(null) }
     var problem by remember { mutableStateOf<SpeechProblem?>(null) }
     var finished by remember { mutableStateOf(false) }
-    var picking by remember { mutableStateOf(false) }
 
-    val surah = surahs.getOrNull(surahNumber - 1)
-    val ayahCount = surah?.ayahs?.size ?: 0
+    val surah = surahNumber?.let { surahs.getOrNull(it - 1) }
     val ayahText = surah?.ayahs?.getOrNull(ayahIndex).orEmpty()
     val words = remember(ayahText) { TasmeeText.displayWords(ayahText) }
 
@@ -86,6 +89,20 @@ fun TasmeeScreen(
         nextWrong = false
         heardLine = ""
         hintExtra = 0
+    }
+
+    fun stopListening() {
+        source.stop()
+        listening = false
+        livePrefix = 0
+        nextWrong = false
+    }
+
+    fun restartRange() {
+        stopListening()
+        ayahIndex = fromAyah - 1
+        resetAyah()
+        finished = false
     }
 
     // What the engine says lands here. The words heard in this stretch are aligned against the
@@ -109,8 +126,7 @@ fun TasmeeScreen(
         livePrefix = 0
         nextWrong = false
         if (confirmed >= words.size) {
-            val lastAyah = ayahIndex >= ayahCount - 1
-            if (lastAyah) {
+            if (ayahIndex >= toAyah - 1) {
                 finished = true
                 source.stop()
                 listening = false
@@ -164,26 +180,28 @@ fun TasmeeScreen(
         listening = true
     }
 
-    fun stopListening() {
-        source.stop()
-        listening = false
-        livePrefix = 0
-        nextWrong = false
-    }
-
-    fun restartSurah(number: Int) {
-        stopListening()
-        surahNumber = number
-        ayahIndex = 0
-        resetAyah()
-        finished = false
-    }
-
     // The page follows his voice: when an ayah is done the next one starts under it, and the view
     // slides up so he always reads where he is instead of hunting for it.
     LaunchedEffect(ayahIndex, finished) {
-        val target = (ayahIndex - 1).coerceAtLeast(0)
-        if (ayahIndex > 0 || finished) listState.animateScrollToItem(target)
+        val target = (ayahIndex - (fromAyah - 1) - 1).coerceAtLeast(0)
+        if (ayahIndex > fromAyah - 1 || finished) listState.animateScrollToItem(target)
+    }
+
+    val chosen = surah
+    if (chosen == null) {
+        TasmeeSetup(
+            surahs = surahs,
+            onClose = onClose,
+            onStart = { n, from, to ->
+                surahNumber = n
+                fromAyah = from
+                toAyah = to
+                ayahIndex = from - 1
+                resetAyah()
+                finished = false
+            }
+        )
+        return
     }
 
     val blocked = problem == SpeechProblem.NO_LANGUAGE || problem == SpeechProblem.NO_RECOGNIZER
@@ -197,22 +215,23 @@ fun TasmeeScreen(
             Column(Modifier.weight(1f)) {
                 Text("تسميع", color = colors.onBackground, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
                 Text(
-                    "${surah?.name ?: ""} · آية ${arabicNum(ayahIndex + 1)} من ${arabicNum(ayahCount)}",
+                    "${chosen.name} · آية ${arabicNum(ayahIndex + 1)} من ${arabicNum(toAyah)}" +
+                        if (toAyah > fromAyah) " · ${arabicNum(toAyah - fromAyah + 1)} آيات" else "",
                     color = colors.onSurfaceVariant, fontSize = 11.sp
                 )
             }
-            IconButton(onClick = { picking = true }) {
-                Icon(Icons.Rounded.Search, "اختار سورة", tint = colors.onSurfaceVariant)
+            IconButton(onClick = { stopListening(); surahNumber = null }) {
+                Icon(Icons.Rounded.Search, "تغيير السورة أو الآيات", tint = colors.onSurfaceVariant)
             }
             IconButton(onClick = {
-                if (ayahIndex > 0) {
+                if (ayahIndex > fromAyah - 1) {
                     ayahIndex -= 1
                     resetAyah()
                     finished = false
                 }
             }) { Icon(Icons.Rounded.ChevronRight, "الآية السابقة", tint = colors.onBackground) }
             IconButton(onClick = {
-                if (ayahIndex < ayahCount - 1) {
+                if (ayahIndex < toAyah - 1) {
                     ayahIndex += 1
                     resetAyah()
                 }
@@ -239,10 +258,10 @@ fun TasmeeScreen(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     itemsIndexed(
-                        (0..ayahIndex).toList(),
+                        (fromAyah - 1..ayahIndex).toList(),
                         key = { _, i -> i }
                     ) { _, i ->
-                        val text = surah?.ayahs?.getOrNull(i).orEmpty()
+                        val text = chosen.ayahs.getOrNull(i).orEmpty()
                         val isCurrent = i == ayahIndex && !finished
                         val shown = if (isCurrent) confirmed + livePrefix else Int.MAX_VALUE
                         val states = remember(text, shown, nextWrong, isCurrent) {
@@ -298,7 +317,7 @@ fun TasmeeScreen(
                 )
                 Spacer(Modifier.height(5.dp))
                 Text(
-                    if (finished) "خلصت السورة ✓"
+                    if (finished) "خلصت اللي اخترته ✓"
                     else "${arabicNum(confirmed)} من ${arabicNum(words.size)} كلمة في الآية ${arabicNum(ayahIndex + 1)}",
                     color = colors.onSurfaceVariant, fontSize = 10.sp
                 )
@@ -355,31 +374,195 @@ fun TasmeeScreen(
                     }
                 }
                 OutlinedButton(
-                    onClick = { restartSurah(surahNumber) },
+                    onClick = { restartRange() },
                     shape = RoundedCornerShape(50),
                     modifier = Modifier.weight(1f)
                 ) {
                     Icon(Icons.Rounded.CheckCircle, null, Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        if (finished) "من الأول" else "من أول السورة",
+                        if (finished) "من الأول" else "من أول الاختيار",
                         maxLines = 1, softWrap = false, fontSize = 13.sp
                     )
                 }
             }
         }
     }
+}
 
-    if (picking) {
-        SurahPicker(
-            surahs = surahs,
-            current = surahNumber,
-            onPick = { n ->
-                picking = false
-                restartSurah(n)
-            },
-            onDismiss = { picking = false }
+/**
+ * The way in: the surah first, then the ayat. Nothing is recited until he has said which part of
+ * the mushaf he wants to be heard on.
+ */
+@Composable
+private fun TasmeeSetup(
+    surahs: List<Surah>,
+    onClose: () -> Unit,
+    onStart: (surah: Int, from: Int, to: Int) -> Unit
+) {
+    val colors = MaterialTheme.colorScheme
+    var chosen by remember { mutableStateOf<Int?>(null) }
+    var q by remember { mutableStateOf("") }
+    var from by remember { mutableIntStateOf(1) }
+    var to by remember { mutableIntStateOf(1) }
+    val filtered = remember(surahs, q) { SurahSearch.filter(surahs, q) }
+    val surah = chosen?.let { surahs.getOrNull(it - 1) }
+
+    Column(Modifier.fillMaxSize().background(colors.background).padding(horizontal = 14.dp)) {
+        Spacer(Modifier.height(8.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { if (chosen == null) onClose() else chosen = null }) {
+                Icon(Icons.Rounded.ArrowBack, "رجوع", tint = colors.onBackground)
+            }
+            Column(Modifier.weight(1f)) {
+                Text("تسميع", color = colors.onBackground, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
+                Text(
+                    if (surah == null) "اختار السورة اللي عايز تسمّعها"
+                    else "${surah.name} · اختار الآيات",
+                    color = colors.onSurfaceVariant, fontSize = 11.sp
+                )
+            }
+        }
+
+        if (surah == null) {
+            Spacer(Modifier.height(8.dp))
+            OutlinedTextField(
+                value = q,
+                onValueChange = { q = it },
+                singleLine = true,
+                placeholder = { Text("اسم السورة أو رقمها") },
+                leadingIcon = { Icon(Icons.Rounded.Search, null, tint = colors.onSurfaceVariant) },
+                modifier = Modifier.fillMaxWidth()
+            )
+            Spacer(Modifier.height(8.dp))
+            LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
+                itemsIndexed(filtered) { _, s ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .clickable {
+                                chosen = s.number
+                                from = 1
+                                to = s.ayahs.size
+                            }
+                            .padding(vertical = 12.dp, horizontal = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            arabicNum(s.number),
+                            color = colors.onSurfaceVariant,
+                            fontSize = 12.sp,
+                            modifier = Modifier.width(34.dp)
+                        )
+                        Text(
+                            s.name,
+                            color = colors.onSurface,
+                            fontSize = 16.sp,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                            "${arabicNum(s.ayahs.size)} آية",
+                            color = colors.onSurfaceVariant,
+                            fontSize = 11.sp
+                        )
+                    }
+                }
+            }
+        } else {
+            Spacer(Modifier.height(12.dp))
+            Surface(shape = RoundedCornerShape(22.dp), color = colors.surface, modifier = Modifier.fillMaxWidth()) {
+                Column(Modifier.padding(16.dp)) {
+                    Text(
+                        "${surah.name} · ${arabicNum(surah.ayahs.size)} آية",
+                        color = colors.onSurface, fontSize = 16.sp, fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    RangeRow(
+                        label = "من الآية",
+                        value = from,
+                        onChange = { v ->
+                            from = v.coerceIn(1, surah.ayahs.size)
+                            if (to < from) to = from
+                        },
+                        min = 1,
+                        max = surah.ayahs.size,
+                        colors = colors
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    RangeRow(
+                        label = "إلى الآية",
+                        value = to,
+                        onChange = { v ->
+                            to = v.coerceIn(1, surah.ayahs.size)
+                            if (from > to) from = to
+                        },
+                        min = 1,
+                        max = surah.ayahs.size,
+                        colors = colors
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton(
+                            onClick = { from = 1; to = surah.ayahs.size },
+                            shape = RoundedCornerShape(50)
+                        ) { Text("السورة كلها", fontSize = 12.sp, maxLines = 1, softWrap = false) }
+                        OutlinedButton(
+                            onClick = {
+                                from = 1
+                                to = minOf(5, surah.ayahs.size)
+                            },
+                            shape = RoundedCornerShape(50)
+                        ) { Text("أول ٥ آيات", fontSize = 12.sp, maxLines = 1, softWrap = false) }
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "هتتسمّع على ${arabicNum(to - from + 1)} آية، من ${arabicNum(from)} لـ${arabicNum(to)}",
+                        color = colors.onSurfaceVariant, fontSize = 12.sp
+                    )
+                }
+            }
+            Spacer(Modifier.weight(1f))
+            Button(
+                onClick = { onStart(surah.number, from, to) },
+                shape = RoundedCornerShape(50),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(Icons.Rounded.Mic, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text("يلا نبدأ", fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
+            }
+            Spacer(Modifier.height(14.dp))
+        }
+    }
+}
+
+/** One end of the chosen range: a number he can step up or down, kept inside the surah. */
+@Composable
+private fun RangeRow(
+    label: String,
+    value: Int,
+    onChange: (Int) -> Unit,
+    min: Int,
+    max: Int,
+    colors: ColorScheme
+) {
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Text(label, color = colors.onSurfaceVariant, fontSize = 13.sp, modifier = Modifier.weight(1f))
+        IconButton(
+            onClick = { onChange((value - 1).coerceAtLeast(min)) },
+            enabled = value > min
+        ) { Icon(Icons.Rounded.Remove, "أنقص", tint = colors.onSurfaceVariant) }
+        Text(
+            arabicNum(value),
+            color = colors.onSurface,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.widthIn(min = 44.dp),
+            textAlign = TextAlign.Center
         )
+        IconButton(
+            onClick = { onChange((value + 1).coerceAtMost(max)) },
+            enabled = value < max
+        ) { Icon(Icons.Rounded.Add, "زوّد", tint = colors.onSurfaceVariant) }
     }
 }
 
@@ -425,66 +608,6 @@ private fun AyahBlock(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = if (current) 8.dp else 4.dp)
         )
     }
-}
-
-/** Every surah of the mushaf, searchable by name or number, so tasmee is not limited to short ones. */
-@Composable
-private fun SurahPicker(
-    surahs: List<Surah>,
-    current: Int,
-    onPick: (Int) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var q by remember { mutableStateOf("") }
-    val filtered = remember(surahs, q) { SurahSearch.filter(surahs, q) }
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text("اختار سورة", fontWeight = FontWeight.Bold) },
-        text = {
-            Column(Modifier.fillMaxWidth().heightIn(max = 460.dp)) {
-                OutlinedTextField(
-                    value = q,
-                    onValueChange = { q = it },
-                    singleLine = true,
-                    placeholder = { Text("اسم السورة أو رقمها") },
-                    modifier = Modifier.fillMaxWidth()
-                )
-                Spacer(Modifier.height(8.dp))
-                LazyColumn(Modifier.fillMaxWidth()) {
-                    itemsIndexed(filtered) { _, s ->
-                        Row(
-                            Modifier.fillMaxWidth()
-                                .clickable { onPick(s.number) }
-                                .padding(vertical = 10.dp, horizontal = 4.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                arabicNum(s.number),
-                                color = if (s.number == current) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 12.sp,
-                                modifier = Modifier.width(34.dp)
-                            )
-                            Text(
-                                s.name,
-                                color = if (s.number == current) MaterialTheme.colorScheme.primary
-                                else MaterialTheme.colorScheme.onSurface,
-                                fontSize = 15.sp,
-                                fontWeight = if (s.number == current) FontWeight.Bold else FontWeight.Normal,
-                                modifier = Modifier.weight(1f)
-                            )
-                            Text(
-                                "${arabicNum(s.ayahs.size)} آية",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                fontSize = 11.sp
-                            )
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } }
-    )
 }
 
 /** The phone's own speech settings, where Arabic is added; falls back to the main settings page. */
