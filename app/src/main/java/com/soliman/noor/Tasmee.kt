@@ -268,7 +268,7 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
             r.cancel()
             r.startListening(intent)
         } catch (_: Exception) {
-            onError?.invoke("مش قادر أبدأ السماع، جرّب تاني")
+            onError?.invoke(SpeechProblem.OTHER, "مش قادر أبدأ السماع، جرّب تاني")
         }
     }
 
