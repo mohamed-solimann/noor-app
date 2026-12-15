@@ -186,6 +186,8 @@ fun TasmeeScreen(
         if (ayahIndex > 0 || finished) listState.animateScrollToItem(target)
     }
 
+    val blocked = problem == SpeechProblem.NO_LANGUAGE || problem == SpeechProblem.NO_RECOGNIZER
+
     Column(Modifier.fillMaxSize().background(colors.background).padding(horizontal = 14.dp)) {
         Spacer(Modifier.height(8.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -263,7 +265,6 @@ fun TasmeeScreen(
                     }
                 }
 
-                val blocked = problem == SpeechProblem.NO_LANGUAGE || problem == SpeechProblem.NO_RECOGNIZER
                 if (heardLine.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
                     Text("سمعت: $heardLine", color = colors.onSurfaceVariant, fontSize = 11.sp, maxLines = 2)
