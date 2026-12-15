@@ -63,6 +63,7 @@ fun TasmeeScreen(
     var hintExtra by remember { mutableIntStateOf(0) }
     var listening by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
+    var problem by remember { mutableStateOf<SpeechProblem?>(null) }
     var finished by remember { mutableStateOf(false) }
 
     val surah = surahs.getOrNull(surahNumber - 1)
@@ -70,6 +71,7 @@ fun TasmeeScreen(
     val words = remember(ayahText) { TasmeeText.displayWords(ayahText) }
 
     val source = remember { speechFactory(ctx) }
+    val onDevice = remember { source.isOnDevice() }
 
     fun resetAyah() {
         confirmed = 0
@@ -84,6 +86,10 @@ fun TasmeeScreen(
     fun onSpeech(text: String, final: Boolean) {
         val heard = TasmeeText.words(text)
         if (heard.isEmpty()) return
+        if (problem == SpeechProblem.OTHER || problem == SpeechProblem.NO_NETWORK) {
+            problem = null
+            message = null
+        }
         heardLine = text.trim()
         val remaining = words.drop(confirmed)
         if (remaining.isEmpty()) return
@@ -109,11 +115,15 @@ fun TasmeeScreen(
     }
 
     val latestSpeech by rememberUpdatedState<(String, Boolean) -> Unit> { t, f -> onSpeech(t, f) }
-    val latestError by rememberUpdatedState<(String) -> Unit> { m -> message = m }
+    val latestError by rememberUpdatedState<(SpeechProblem, String) -> Unit> { p, m ->
+        problem = p
+        message = m
+        if (p != SpeechProblem.OTHER) listening = false
+    }
 
     DisposableEffect(source) {
         source.onHeard = { t, f -> latestSpeech(t, f) }
-        source.onError = { m -> latestError(m) }
+        source.onError = { p, m -> latestError(p, m) }
         onDispose {
             source.onHeard = null
             source.onError = null
@@ -132,6 +142,7 @@ fun TasmeeScreen(
 
     fun beginListening() {
         message = null
+        problem = null
         val granted = ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) ==
             PackageManager.PERMISSION_GRANTED
         if (!granted) {
@@ -193,7 +204,15 @@ fun TasmeeScreen(
             surahs = surahs
         )
 
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(6.dp))
+        Text(
+            if (onDevice) "التعرّف على الكلام بيتم على الموبايل، من غير نت"
+            else "التعرّف على الكلام محتاج نت على الموبايل ده (مفيش موديل عربي متحمّل)",
+            color = colors.onSurfaceVariant,
+            fontSize = 10.sp
+        )
+
+        Spacer(Modifier.height(8.dp))
         Surface(
             shape = RoundedCornerShape(24.dp),
             color = colors.surface,
@@ -230,9 +249,37 @@ fun TasmeeScreen(
                     Text("سمعت: $heardLine", color = colors.onSurfaceVariant, fontSize = 12.sp, maxLines = 2)
                 }
                 val note = message
+                val blocked = problem == SpeechProblem.NO_LANGUAGE || problem == SpeechProblem.NO_RECOGNIZER
                 if (note != null) {
                     Spacer(Modifier.height(6.dp))
-                    Text(note, color = colors.error, fontSize = 12.sp)
+                    Text(
+                        note,
+                        color = if (blocked || problem == SpeechProblem.PERMISSION ||
+                            problem == SpeechProblem.NO_NETWORK
+                        ) colors.error else colors.onSurfaceVariant,
+                        fontSize = 12.sp
+                    )
+                }
+                if (blocked) {
+                    // Never a dead end: the one step that fixes it, and a way to try again after.
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "افتح إعدادات التعرّف على الكلام، اختار اللغة العربية (أو نزّل العربي من تطبيق Google)، وبعدها ارجع واضغط «جرّب تاني».",
+                        color = colors.onSurfaceVariant,
+                        fontSize = 12.sp
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Button(
+                            onClick = { openSpeechSettings(ctx) },
+                            shape = RoundedCornerShape(50),
+                            colors = ButtonDefaults.buttonColors(containerColor = colors.primary)
+                        ) { Text("إعدادات التعرّف على الكلام", fontWeight = FontWeight.Bold, fontSize = 13.sp) }
+                        OutlinedButton(
+                            onClick = { beginListening() },
+                            shape = RoundedCornerShape(50)
+                        ) { Text("جرّب تاني", fontSize = 13.sp) }
+                    }
                 }
                 Spacer(Modifier.weight(1f))
                 val progress = if (words.isEmpty()) 0f else (confirmed.toFloat() / words.size).coerceIn(0f, 1f)
@@ -316,6 +363,23 @@ private fun SurahChips(selected: Int, onSelect: (Int) -> Unit, surahs: List<Sura
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
                 )
             }
+        }
+    }
+}
+
+/** The phone's own speech settings, where Arabic is added; falls back to the main settings page. */
+private fun openSpeechSettings(ctx: Context) {
+    val routes = listOf(
+        android.content.Intent(android.provider.Settings.ACTION_VOICE_INPUT_SETTINGS),
+        android.content.Intent(android.provider.Settings.ACTION_SETTINGS)
+    )
+    for (route in routes) {
+        route.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+        try {
+            ctx.startActivity(route)
+            return
+        } catch (_: Exception) {
+            // try the next one
         }
     }
 }

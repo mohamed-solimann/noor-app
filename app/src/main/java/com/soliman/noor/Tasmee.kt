@@ -27,14 +27,35 @@ interface WordAligner {
     fun states(expected: List<String>, heard: List<String>): List<WordState>
 }
 
+/** Why the engine could not listen, so the screen can offer the right way out. */
+enum class SpeechProblem {
+    /** The phone has no speech recognizer at all. */
+    NO_RECOGNIZER,
+
+    /** The phone has no Arabic for it, on the device or over the network. */
+    NO_LANGUAGE,
+
+    /** He has not allowed the microphone. */
+    PERMISSION,
+
+    /** The network recognizer cannot reach the network. */
+    NO_NETWORK,
+
+    /** Something the screen can wait out: no connection, a busy engine. */
+    OTHER
+}
+
 /** The one thing the screen needs from a recognizer: words, and a way to stop it. */
 interface SpeechSource {
     /** The words heard in the current stretch of speech; [final] when the engine has settled them. */
     var onHeard: ((text: String, final: Boolean) -> Unit)?
-    var onError: ((message: String) -> Unit)?
+    var onError: ((problem: SpeechProblem, message: String) -> Unit)?
     fun start()
     fun stop()
     fun release()
+
+    /** True when the words are recognized on the phone, with no audio leaving it. */
+    fun isOnDevice(): Boolean = false
 }
 
 /**
@@ -178,18 +199,28 @@ object LevenshteinAligner : WordAligner {
 class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionListener {
 
     override var onHeard: ((text: String, final: Boolean) -> Unit)? = null
-    override var onError: ((message: String) -> Unit)? = null
+    override var onError: ((problem: SpeechProblem, message: String) -> Unit)? = null
 
     private val main = Handler(Looper.getMainLooper())
     private var recognizer: SpeechRecognizer? = null
     private var listening = false
     private var available = true
 
+    /**
+     * Ask for the on-device model only when the phone actually has one. Asking a phone without it
+     * to work offline makes the engine refuse the language outright, which is exactly the dead end
+     * he hit: no Arabic pack installed, and the screen stopping instead of falling back.
+     */
+    private var preferOffline = false
+
+    /** Consecutive network failures, so a phone with no connection is not retried forever. */
+    private var netFailures = 0
+
     /** True when the phone can recognize speech at all; the screen says so when it cannot. */
     fun isAvailable(): Boolean = SpeechRecognizer.isRecognitionAvailable(ctx)
 
     /** True when the words are recognized on the phone, with no audio leaving it. */
-    fun isOnDevice(): Boolean =
+    override fun isOnDevice(): Boolean =
         android.os.Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
 
     private fun ensure(): SpeechRecognizer? {
@@ -213,9 +244,11 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
     override fun start() {
         val r = ensure()
         if (r == null) {
-            onError?.invoke("التعرّف على الكلام مش متاح على الموبايل ده")
+            onError?.invoke(SpeechProblem.NO_RECOGNIZER, "التعرّف على الكلام مش متاح على الموبايل ده")
             return
         }
+        preferOffline = isOnDevice()
+        netFailures = 0
         listening = true
         listen(r)
     }
@@ -228,8 +261,8 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "ar-SA")
             putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-            putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, ctx.packageName)
+            if (preferOffline) putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
         }
         try {
             r.cancel()
@@ -264,14 +297,15 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
         if (text.isNotBlank()) onHeard?.invoke(text, final)
     }
 
-    private fun again() {
+    private fun again(delayMs: Long = 250L) {
         if (!listening) return
         val r = recognizer ?: return
         main.removeCallbacksAndMessages(null)
-        main.postDelayed({ if (listening) listen(r) }, 250L)
+        main.postDelayed({ if (listening) listen(r) }, delayMs)
     }
 
     override fun onResults(results: Bundle?) {
+        netFailures = 0
         emit(results, true)
         again()
     }
@@ -280,12 +314,38 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
 
     override fun onError(error: Int) {
         when (error) {
-            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS ->
-                onError?.invoke("التطبيق محتاج إذن الميكروفون عشان يسمعك")
-            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> again()
+            SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> {
+                listening = false
+                onError?.invoke(SpeechProblem.PERMISSION, "التطبيق محتاج إذن الميكروفون عشان يسمعك")
+            }
             SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED,
-            SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE ->
-                onError?.invoke("التعرّف على العربي مش متاح على الموبايل ده")
+            SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> {
+                if (preferOffline) {
+                    // No Arabic on the phone itself: go round again over the network rather than
+                    // stopping the recitation at the door.
+                    preferOffline = false
+                    onError?.invoke(SpeechProblem.OTHER, "مفيش موديل عربي على الموبايل، بجرّب التعرّف اللي على النت")
+                    again()
+                } else {
+                    listening = false
+                    onError?.invoke(SpeechProblem.NO_LANGUAGE, "التعرّف على العربي مش متاح على الموبايل ده")
+                }
+            }
+            SpeechRecognizer.ERROR_NETWORK,
+            SpeechRecognizer.ERROR_NETWORK_TIMEOUT -> {
+                netFailures += 1
+                if (netFailures >= 3) {
+                    listening = false
+                    onError?.invoke(
+                        SpeechProblem.NO_NETWORK,
+                        "التعرّف على العربي على الموبايل ده بيحتاج نت، والنت مش واصل. لما يرجع اضغط «ابدأ التسميع» تاني."
+                    )
+                } else {
+                    onError?.invoke(SpeechProblem.OTHER, "التعرّف على الكلام محتاج نت، بحاول تاني")
+                    again(1500L)
+                }
+            }
+            SpeechRecognizer.ERROR_RECOGNIZER_BUSY -> again()
             else -> again()
         }
     }
