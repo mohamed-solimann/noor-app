@@ -93,7 +93,7 @@ jobs:
             adb shell pm grant com.soliman.masira android.permission.ACCESS_COARSE_LOCATION
             adb shell pm grant com.soliman.masira android.permission.POST_NOTIFICATIONS
             adb shell am force-stop com.soliman.masira
-            adb shell am start -n com.soliman.masira/.SplashActivity
+            adb shell am start -n com.soliman.masira/com.soliman.noor.SplashActivity
             sleep 8
             python3 tools/shots.py shots
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk

@@ -52,7 +52,7 @@ def tap(label, tries=4):
 
 def main():
     adb("shell", "am", "force-stop", PKG)
-    adb("shell", "am", "start", "-n", f"{PKG}/.SplashActivity")
+    adb("shell", "am", "start", "-n", f"{PKG}/com.soliman.noor.SplashActivity")
     time.sleep(7)
     if not tap("المصحف"):
         raise RuntimeError("Could not open the mushaf tab")

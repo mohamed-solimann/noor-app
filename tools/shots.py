@@ -165,7 +165,7 @@ def prophet_story_check():
 def splash_check():
     adb("shell", "am", "force-stop", PKG)
     time.sleep(1.2)
-    adb("shell", "am", "start", "-n", PKG + "/.SplashActivity")
+    adb("shell", "am", "start", "-n", PKG + "/com.soliman.noor.SplashActivity")
     # Cold start is slow on the emulator, so the poster is up for a while; take a few stills of
     # the launch and keep them all, so the one that shows the poster is on record.
     for i in range(8):
