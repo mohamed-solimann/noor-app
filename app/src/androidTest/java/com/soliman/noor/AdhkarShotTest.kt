@@ -23,7 +23,7 @@ import java.io.FileOutputStream
  * The Adhkar page drawn for real, at the top and again after scrolling: «أذكار النهاردة» must stay
  * at the top of the page while «أذكاري» and then «واحة الاستغفار» slide up underneath it.
  *
- * CI pulls files/adhkar/*.png next to the other shots, so the stacking is something to look at
+ * CI pulls the PNGs out of files/adhkar next to the other shots, so the stacking is something to look at
  * rather than something claimed.
  */
 @RunWith(AndroidJUnit4::class)
