@@ -22,6 +22,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -32,6 +33,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -49,6 +51,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
@@ -738,6 +741,12 @@ fun TasbihCard() {
     }
 }
 
+/**
+ * The mushaf's front page: where he left off, the tasmee door, how far through the book he is,
+ * and the surahs. «كمّل من حيث وقفت» holds the top of the screen; as he scrolls, «تقدّمك في
+ * المصحف» goes up under «تسميع», then «تسميع» goes up under «كمّل من حيث وقفت», and the surah
+ * names get the room to be picked from.
+ */
 @Composable
 fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -> Unit) {
     val ctx = LocalContext.current
@@ -752,186 +761,249 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
     }
     var q by remember { mutableStateOf("") }
     val filtered = remember(surahs, q) { SurahSearch.filter(surahs, q) }
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        Spacer(Modifier.height(12.dp))
-        Text("المصحف الشريف", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-        Spacer(Modifier.height(12.dp))
-        Surface(
-            modifier = Modifier.fillMaxWidth().clickable { onContinue(last - 1) },
-            shape = RoundedCornerShape(24.dp),
-            color = MaterialTheme.colorScheme.primaryContainer
-        ) {
-            Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text("كمّل من حيث وقفت", color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text("صفحة ${arabicNum(last)}", color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f), fontSize = 13.sp)
-                }
-                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+    val readPages = remember { Progress.pagesRead(ctx) }
+
+    // The list is: the title, the pinned pair («كمّل من حيث وقفت» with «تسميع» under it), then the
+    // progress card. Once the progress card has gone up under the pinned pair, «تسميع» follows it
+    // up and out, which leaves only «كمّل» at the top and the surahs underneath.
+    val listState = rememberLazyListState()
+    val progressIndex = 2
+    val tasmeeGone by remember {
+        derivedStateOf {
+            val card = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == progressIndex }
+            if (card == null) listState.firstVisibleItemIndex > progressIndex else card.offset <= 0
+        }
+    }
+    val slide by animateFloatAsState(if (tasmeeGone) 1f else 0f, tween(240), label = "tasmeeSlide")
+    // Measured, not assumed: the tasmee card's own height is what has to be taken back.
+    var tasmeeH by remember { mutableIntStateOf(0) }
+    val tasmeeHeight = with(LocalDensity.current) { (tasmeeH * (1f - slide)).toDp() }
+
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(horizontal = 16.dp)
+    ) {
+        item {
+            Column {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "المصحف الشريف", color = MaterialTheme.colorScheme.onBackground,
+                    fontSize = 24.sp, fontWeight = FontWeight.ExtraBold
+                )
+                Spacer(Modifier.height(10.dp))
             }
         }
-        // التسميع: he recites and the page follows him, word by word.
-        Spacer(Modifier.height(12.dp))
-        Surface(
-            modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface
-        ) {
-            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        "تسميع", color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "اقرا والكلمات تظهر واحدة واحدة، والغلط يتلوّن أحمر",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
-                    )
+        stickyHeader {
+            Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)) {
+                Surface(
+                    modifier = Modifier.fillMaxWidth().clickable { onContinue(last - 1) },
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Row(Modifier.padding(18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Bookmark, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "كمّل من حيث وقفت", color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                fontSize = 17.sp, fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                "صفحة ${arabicNum(last)}",
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.75f),
+                                fontSize = 13.sp
+                            )
+                        }
+                        Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+                    }
                 }
-                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                // تسميع: he recites and the page follows him, word by word. It slides up under the
+                // card above once the progress card has gone, and comes back when he scrolls down.
+                Box(
+                    Modifier.fillMaxWidth()
+                        .then(if (tasmeeH > 0) Modifier.height(tasmeeHeight) else Modifier)
+                        .clipToBounds()
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth()
+                            .onSizeChanged { tasmeeH = it.height }
+                            .graphicsLayer { translationY = -tasmeeH * slide }
+                    ) {
+                        Spacer(Modifier.height(12.dp))
+                        Surface(
+                            modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
+                            shape = RoundedCornerShape(20.dp),
+                            color = MaterialTheme.colorScheme.surface
+                        ) {
+                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)
+                                Spacer(Modifier.width(12.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        "تسميع", color = MaterialTheme.colorScheme.onSurface,
+                                        fontSize = 16.sp, fontWeight = FontWeight.Bold
+                                    )
+                                    Text(
+                                        "اقرا والكلمات تظهر واحدة واحدة، والغلط يتلوّن أحمر",
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                                    )
+                                }
+                                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
             }
         }
 
         // How much of the whole mushaf he has read: every page that stayed on screen counts once,
         // so the number only grows and a page he revisits is never counted twice.
-        val readPages = remember { Progress.pagesRead(ctx) }
-        Spacer(Modifier.height(12.dp))
-        Surface(
-            shape = RoundedCornerShape(20.dp),
-            color = MaterialTheme.colorScheme.surface,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(Modifier.padding(16.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp)
-                    )
-                    Spacer(Modifier.width(8.dp))
-                    Text(
-                        "تقدّمك في المصحف", color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 15.sp, fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.weight(1f))
-                    Text(
-                        "${arabicNum(readPages * 100 / TOTAL_PAGES)}٪",
-                        color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold
-                    )
-                }
-                Spacer(Modifier.height(8.dp))
-                Box(
-                    Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
+        item {
+            Column {
+                Spacer(Modifier.height(12.dp))
+                Surface(
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Box(
-                        Modifier.fillMaxWidth((readPages.toFloat() / TOTAL_PAGES).coerceIn(0f, 1f))
-                            .height(8.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary)
-                    )
-                }
-                Spacer(Modifier.height(8.dp))
-                Row {
-                    Text(
-                        "قرأت ${arabicNum(readPages)} من ٦٠٤ صفحة",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
-                    )
-                    Spacer(Modifier.weight(1f))
-                    Text(
-                        "فاضل ${arabicNum(TOTAL_PAGES - readPages)} صفحة",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
-                    )
-                }
-            }
-        }
-        if (bookmarks.isNotEmpty()) {
-            Spacer(Modifier.height(12.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    Icons.Rounded.Bookmarks, null, tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "العلامات (${arabicNum(bookmarks.size)})",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold
-                )
-            }
-            Spacer(Modifier.height(4.dp))
-            Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
-                bookmarks.forEach { b ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
-                            .clickable { onContinue(b.page - 1) }.padding(horizontal = 8.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(
-                            if (b.isAyah) "آية ${arabicNum(b.ayah)} • صفحة ${arabicNum(b.page)}" else "صفحة ${arabicNum(b.page)}",
-                            color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
-                        )
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            surahs.getOrNull((if (b.isAyah) b.surah else (pages.getOrNull(b.page - 1)?.surah ?: 1)) - 1)?.name ?: "",
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
-                        )
-                        Spacer(Modifier.weight(1f))
-                        IconButton(onClick = { Bookmarks.remove(ctx, b); bmVersion++ }, modifier = Modifier.size(32.dp)) {
+                    Column(Modifier.padding(16.dp)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
-                                Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
+                                Icons.Rounded.MenuBook, null, tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "تقدّمك في المصحف", color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 15.sp, fontWeight = FontWeight.Bold
+                            )
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                "${arabicNum(readPages * 100 / TOTAL_PAGES)}٪",
+                                color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Box(
+                            Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(50))
+                                .background(MaterialTheme.colorScheme.surfaceVariant)
+                        ) {
+                            Box(
+                                Modifier.fillMaxWidth((readPages.toFloat() / TOTAL_PAGES).coerceIn(0f, 1f))
+                                    .height(8.dp).clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.primary)
+                            )
+                        }
+                        Spacer(Modifier.height(8.dp))
+                        Row {
+                            Text(
+                                "قرأت ${arabicNum(readPages)} من ٦٠٤ صفحة",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                            )
+                            Spacer(Modifier.weight(1f))
+                            Text(
+                                "فاضل ${arabicNum(TOTAL_PAGES - readPages)} صفحة",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
                             )
                         }
                     }
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
-            Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                Spacer(Modifier.width(8.dp))
-                BasicTextField(
-                    value = q,
-                    onValueChange = { q = it },
-                    singleLine = true,
-                    textStyle = androidx.compose.ui.text.TextStyle(
-                        color = MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp,
-                        fontFamily = Cairo
-                    ),
-                    modifier = Modifier.weight(1f),
-                    decorationBox = { inner ->
-                        if (q.isEmpty()) Text("ابحث باسم السورة أو رقمها", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
-                        inner()
+        if (bookmarks.isNotEmpty()) item {
+            Column {
+                Spacer(Modifier.height(12.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        Icons.Rounded.Bookmarks, null, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(Modifier.width(6.dp))
+                    Text(
+                        "العلامات (${arabicNum(bookmarks.size)})",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp, fontWeight = FontWeight.SemiBold
+                    )
+                }
+                Spacer(Modifier.height(4.dp))
+                Column(Modifier.fillMaxWidth().heightIn(max = 180.dp).verticalScroll(rememberScrollState())) {
+                    bookmarks.forEach { b ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                                .clickable { onContinue(b.page - 1) }.padding(horizontal = 8.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                if (b.isAyah) "آية ${arabicNum(b.ayah)} • صفحة ${arabicNum(b.page)}" else "صفحة ${arabicNum(b.page)}",
+                                color = MaterialTheme.colorScheme.onSurface, fontSize = 14.sp, fontWeight = FontWeight.SemiBold
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                surahs.getOrNull((if (b.isAyah) b.surah else (pages.getOrNull(b.page - 1)?.surah ?: 1)) - 1)?.name ?: "",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                            )
+                            Spacer(Modifier.weight(1f))
+                            IconButton(onClick = { Bookmarks.remove(ctx, b); bmVersion++ }, modifier = Modifier.size(32.dp)) {
+                                Icon(
+                                    Icons.Rounded.DeleteOutline, contentDescription = "حذف العلامة",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
+                                )
+                            }
+                        }
                     }
-                )
-            }
-        }
-        Spacer(Modifier.height(10.dp))
-        LazyColumn(Modifier.fillMaxWidth().weight(1f)) {
-            if (filtered.isEmpty()) item {
-                Text("مفيش سورة بالاسم ده", color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp), fontSize = 14.sp)
-            }
-            items(filtered) { s ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(16.dp))
-                        .clickable { onPick(s.number) }.padding(horizontal = 12.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(Modifier.size(38.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-                        Text(arabicNum(s.number), color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                    }
-                    Spacer(Modifier.width(12.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(s.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
-                        Text("${arabicNum(s.ayahs.size)} آية • ${if (s.type == "Medinan") "مدنية" else "مكية"}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
-                    }
-                    Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
+        item {
+            Column {
+                Spacer(Modifier.height(16.dp))
+                Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
+                    Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Spacer(Modifier.width(8.dp))
+                        BasicTextField(
+                            value = q,
+                            onValueChange = { q = it },
+                            singleLine = true,
+                            textStyle = androidx.compose.ui.text.TextStyle(
+                                color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp,
+                                fontFamily = Cairo
+                            ),
+                            modifier = Modifier.weight(1f),
+                            decorationBox = { inner ->
+                                if (q.isEmpty()) Text("ابحث باسم السورة أو رقمها", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 15.sp)
+                                inner()
+                            }
+                        )
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+            }
+        }
+        if (filtered.isEmpty()) item {
+            Text(
+                "مفيش سورة بالاسم ده", color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 16.dp), fontSize = 14.sp
+            )
+        }
+        items(filtered) { s ->
+            Row(
+                Modifier.fillMaxWidth().padding(vertical = 3.dp).clip(RoundedCornerShape(16.dp))
+                    .clickable { onPick(s.number) }.padding(horizontal = 12.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(Modifier.size(38.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
+                    Text(arabicNum(s.number), color = MaterialTheme.colorScheme.onPrimaryContainer, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(s.name, color = MaterialTheme.colorScheme.onSurface, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+                    Text("${arabicNum(s.ayahs.size)} آية • ${if (s.type == "Medinan") "مدنية" else "مكية"}", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                }
+                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        item { Spacer(Modifier.height(16.dp)) }
     }
 }
 
@@ -945,6 +1017,14 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     var pendingPage by remember { mutableStateOf<Int?>(null) }
     val pagerState = rememberPagerState(initialPage = (Progress.lastPage(ctx) - 1).coerceIn(0, pages.size - 1)) { pages.size }
     var playing by remember { mutableStateOf(false) }
+    // Paused in the middle of an ayah: the panel stays, and play picks it up where it stopped.
+    var paused by remember { mutableStateOf(false) }
+    // The panel's own controls: the ayah on repeat, and the player's volume, which is its own
+    // and not the phone's media volume.
+    var repeatAyah by remember { mutableStateOf(false) }
+    var volume by remember { mutableFloatStateOf(1f) }
+    var posMs by remember { mutableIntStateOf(0) }
+    var durMs by remember { mutableIntStateOf(0) }
     // The ayah that is being recited right now, so the screen can show it.
     var nowPlaying by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var showJump by remember { mutableStateOf(false) }
@@ -999,18 +1079,35 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
     // until the end of the Qur'an or until he stops.
     fun playFrom(surah: Int, ayah: Int) {
         playing = true
+        paused = false
         nowPlaying = surah to ayah
+        posMs = 0
+        durMs = 0
+        player.repeat = repeatAyah
+        player.volume = volume
         player.onAdvance = { s, a ->
             val next = QuranRepo.nextAyah(ctx, s, a)
             if (next != null) playFrom(next.first, next.second)
-            else { playing = false; nowPlaying = null }
+            else { playing = false; paused = false; nowPlaying = null }
         }
         player.play(surah, ayah)
+    }
+
+    // The panel's clock, so the bar and the time follow the recitation while it runs.
+    LaunchedEffect(playing, paused, nowPlaying) {
+        while (playing && !paused) {
+            posMs = player.positionMs()
+            durMs = player.durationMs()
+            delay(400)
+        }
+        posMs = player.positionMs()
+        durMs = player.durationMs()
     }
 
     fun stopAudio() {
         player.stop()
         playing = false
+        paused = false
         nowPlaying = null
     }
 
@@ -1338,6 +1435,45 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                     )
                 }
             }
+            // The reciter panel: it is there for as long as an ayah is loaded, playing or paused.
+            val np = nowPlaying
+            if (np != null) {
+                QuranPlayerPanel(
+                    reciterName = reciter.label,
+                    surahName = surahs.getOrNull(np.first - 1)?.name ?: "",
+                    ayah = np.second,
+                    playing = playing && !paused,
+                    repeat = repeatAyah,
+                    volume = volume,
+                    positionMs = posMs,
+                    durationMs = durMs,
+                    onPlayPause = {
+                        if (paused) {
+                            player.resume()
+                            paused = false
+                        } else {
+                            player.pause()
+                            paused = true
+                        }
+                    },
+                    onRepeat = {
+                        repeatAyah = !repeatAyah
+                        player.repeat = repeatAyah
+                    },
+                    onPrevious = {
+                        QuranRepo.prevAyah(ctx, np.first, np.second)?.let { playFrom(it.first, it.second) }
+                    },
+                    onNext = {
+                        QuranRepo.nextAyah(ctx, np.first, np.second)?.let { playFrom(it.first, it.second) }
+                    },
+                    onVolume = { v ->
+                        volume = v.coerceIn(0f, 1f)
+                        player.volume = volume
+                    },
+                    onStop = { stopAudio() },
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 2.dp)
+                )
+            }
             if (!immersive) {
             Surface(color = MaterialTheme.colorScheme.surface, shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)) {
                 Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
@@ -1529,6 +1665,146 @@ fun MushafScreen(onImmersiveChange: (Boolean) -> Unit = {}) {
                 },
                 dismissButton = { TextButton(onClick = { showJump = false }) { Text("إلغاء") } }
             )
+        }
+    }
+}
+
+/** "0:42" of a clip, in the app's own digits. */
+fun quranClock(ms: Int): String {
+    val total = (ms / 1000).coerceAtLeast(0)
+    val m = total / 60
+    val s = total % 60
+    return arabicNum(m) + ":" + (if (s < 10) "٠" else "") + arabicNum(s)
+}
+
+/**
+ * The reciter panel: what is being recited and how far in, then the controls he asked for —
+ * play and pause, repeat the ayah, the ayah before and the one after, and the volume up and down.
+ */
+@Composable
+fun QuranPlayerPanel(
+    reciterName: String,
+    surahName: String,
+    ayah: Int,
+    playing: Boolean,
+    repeat: Boolean,
+    volume: Float,
+    positionMs: Int,
+    durationMs: Int,
+    onPlayPause: () -> Unit,
+    onRepeat: () -> Unit,
+    onPrevious: () -> Unit,
+    onNext: () -> Unit,
+    onVolume: (Float) -> Unit,
+    onStop: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Surface(
+        shape = RoundedCornerShape(24.dp),
+        color = MaterialTheme.colorScheme.surface,
+        shadowElevation = 6.dp,
+        modifier = modifier.fillMaxWidth()
+    ) {
+        Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(
+                    Icons.Rounded.RecordVoiceOver, null, tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(Modifier.width(8.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "سورة $surahName • آية ${arabicNum(ayah)}",
+                        color = MaterialTheme.colorScheme.primary, fontSize = 14.sp, fontWeight = FontWeight.Bold
+                    )
+                    Text(reciterName, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
+                }
+                IconButton(onClick = onStop, modifier = Modifier.size(30.dp)) {
+                    Icon(
+                        Icons.Rounded.Close, contentDescription = "إيقاف التلاوة",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.height(6.dp))
+            val frac = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
+            Box(
+                Modifier.fillMaxWidth().height(6.dp).clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
+            ) {
+                Box(
+                    Modifier.fillMaxWidth(frac).height(6.dp).clip(RoundedCornerShape(50))
+                        .background(MaterialTheme.colorScheme.primary)
+                )
+            }
+            Spacer(Modifier.height(3.dp))
+            Row {
+                Text(quranClock(positionMs), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+                Spacer(Modifier.weight(1f))
+                Text(quranClock(durationMs), color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 10.sp)
+            }
+            Spacer(Modifier.height(2.dp))
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                IconButton(onClick = onPrevious, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        Icons.Rounded.SkipPrevious, contentDescription = "الآية السابقة",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
+                    )
+                }
+                Spacer(Modifier.width(6.dp))
+                IconButton(onClick = onRepeat, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        Icons.Rounded.Repeat, contentDescription = if (repeat) "إلغاء تكرار الآية" else "تكرار الآية",
+                        tint = if (repeat) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp)
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    modifier = Modifier.size(52.dp).clickable { onPlayPause() }
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            contentDescription = if (playing) "إيقاف مؤقت" else "تشغيل",
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(30.dp)
+                        )
+                    }
+                }
+                Spacer(Modifier.width(10.dp))
+                IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
+                    Icon(
+                        Icons.Rounded.SkipNext, contentDescription = "الآية التالية",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
+                    )
+                }
+            }
+            Spacer(Modifier.height(2.dp))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { onVolume(volume - 0.1f) }, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        Icons.Rounded.VolumeDown, contentDescription = "تخفيض الصوت",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
+                    )
+                }
+                Slider(
+                    value = volume,
+                    onValueChange = onVolume,
+                    modifier = Modifier.weight(1f).height(28.dp)
+                )
+                IconButton(onClick = { onVolume(volume + 0.1f) }, modifier = Modifier.size(36.dp)) {
+                    Icon(
+                        Icons.Rounded.VolumeUp, contentDescription = "رفع الصوت",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
         }
     }
 }

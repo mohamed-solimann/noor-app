@@ -137,6 +137,18 @@ object QuranRepo {
         return null
     }
 
+    /** The ayah before (surah, ayah) in mushaf order, or null at the start of the Qur'an. */
+    fun prevAyah(ctx: Context, surah: Int, ayah: Int): Pair<Int, Int>? {
+        val surahs = all(ctx)
+        if (surahs.getOrNull(surah - 1) == null) return null
+        if (ayah > 1) return surah to ayah - 1
+        if (surah > 1) {
+            val before = surahs.getOrNull(surah - 2) ?: return null
+            return surah - 1 to before.ayahs.size.coerceAtLeast(1)
+        }
+        return null
+    }
+
     /** Ayahs of a page as (surahNumber, ayahIndexZeroBased, text). */
     fun pageAyahs(ctx: Context, page: Page): List<Triple<Int, Int, String>> {
         val surahs = all(ctx)
@@ -326,6 +338,11 @@ object Reciters {
     fun byId(id: Int): Reciter = all.firstOrNull { it.id == id } ?: all[0]
 }
 
+/**
+ * One ayah at a time, on its own file, so the screen can follow the reciter.
+ * The panel in the mushaf drives it: play and pause, repeat the same ayah, step an ayah
+ * either way, and its own volume, which is separate from the phone's media volume.
+ */
 class AyahPlayer(private val ctx: Context) {
     var reciter: Reciter = Reciters.all[0]
     private var mp: MediaPlayer? = null
@@ -334,6 +351,20 @@ class AyahPlayer(private val ctx: Context) {
     var playing: Boolean = false
         private set
     var onAdvance: ((Int, Int) -> Unit)? = null
+
+    /** Repeat the same ayah instead of moving on, for when he is memorising it. */
+    var repeat: Boolean = false
+
+    /** 0..1 of this player's own volume; the phone's media volume is a separate thing. */
+    var volume: Float = 1f
+        set(value) {
+            field = value.coerceIn(0f, 1f)
+            applyVolume()
+        }
+
+    private fun applyVolume() {
+        try { mp?.setVolume(field, field) } catch (_: Exception) {}
+    }
 
     private fun url(surah: Int, ayah: Int): String {
         val s = surah.toString().padStart(3, '0')
@@ -348,16 +379,34 @@ class AyahPlayer(private val ctx: Context) {
         try {
             mp = MediaPlayer().apply {
                 setDataSource(url(surah, ayah))
-                setOnPreparedListener { start() }
+                setOnPreparedListener {
+                    applyVolume()
+                    start()
+                    playing = true
+                }
                 setOnCompletionListener {
                     val c = current ?: return@setOnCompletionListener
-                    onAdvance?.invoke(c.first, c.second)
+                    if (repeat) play(c.first, c.second) else onAdvance?.invoke(c.first, c.second)
                 }
                 setOnErrorListener { _, _, _ -> playing = false; true }
                 prepareAsync()
             }
         } catch (e: Exception) { playing = false }
     }
+
+    fun pause() {
+        try { mp?.pause() } catch (_: Exception) {}
+        playing = false
+    }
+
+    fun resume() {
+        try { mp?.start() } catch (_: Exception) {}
+        playing = true
+    }
+
+    /** How far into the ayah, and how long it is (0 until the file is ready). */
+    fun positionMs(): Int = try { mp?.currentPosition ?: 0 } catch (_: Exception) { 0 }
+    fun durationMs(): Int = try { mp?.duration ?: 0 } catch (_: Exception) { 0 }.coerceAtLeast(0)
 
     fun stop() {
         try { mp?.release() } catch (_: Exception) {}
