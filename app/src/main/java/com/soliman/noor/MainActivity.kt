@@ -846,10 +846,13 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
                     .graphicsLayer { translationY = tasmeeHold }
             ) {
                 Spacer(Modifier.height(12.dp))
+                // Its own shadow, so the card it is covering stays visibly behind it: without an
+                // edge the two white cards met flush and read as one card with a stray progress bar.
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
                     shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.surface
+                    color = MaterialTheme.colorScheme.surface,
+                    shadowElevation = 8.dp
                 ) {
                     Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)

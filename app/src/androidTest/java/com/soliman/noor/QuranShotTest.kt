@@ -1,6 +1,7 @@
 package com.soliman.noor
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -77,7 +78,12 @@ class QuranShotTest {
         rule.setContent {
             NoorTheme(darkTheme = false) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-                    Column(Modifier.padding(10.dp)) {
+                    // The panel is drawn where the app draws it: a bar under the page, not a sheet
+                    // floating on an empty screen. The page above it is the real mushaf front page.
+                    Column(Modifier.fillMaxSize()) {
+                        Box(Modifier.weight(1f)) {
+                            MushafIndex(onContinue = {}, onPick = {}, onTasmee = {})
+                        }
                         QuranPlayerPanel(
                             reciterName = "مشاري راشد العفاسي",
                             surahName = "الكهف",
@@ -92,7 +98,8 @@ class QuranShotTest {
                             onPrevious = {},
                             onNext = {},
                             onVolume = {},
-                            onStop = {}
+                            onStop = {},
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
                         )
                     }
                 }
