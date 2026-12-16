@@ -68,7 +68,12 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.2")
     testImplementation("junit:junit:4.13.2")
     // The Adhkar screenshot is drawn from the real screen, so the layout is seen, not assumed.
+    // Each configuration needs the Compose BOM of its own: a platform declared on `implementation`
+    // does not pin versions for the androidTest or debug classpaths, and without it the test
+    // dependency resolves to no version at all.
+    androidTestImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    debugImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
     debugImplementation("androidx.compose.ui:ui-test-manifest")
     androidTestImplementation("androidx.test:core:1.5.0")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
