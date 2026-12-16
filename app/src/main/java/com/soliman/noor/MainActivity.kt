@@ -45,8 +45,6 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.SkipNext
-import androidx.compose.material.icons.automirrored.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -1761,9 +1759,10 @@ fun QuranPlayerPanel(
             ) {
                 IconButton(onClick = onPrevious, modifier = Modifier.size(40.dp)) {
                     Icon(
-                        // Auto-mirrored: in this right-to-left layout «السابقة» sits on the right and
-                        // its arrow has to point right, or the arrow says the opposite of the button.
-                        Icons.AutoMirrored.Rounded.SkipPrevious, contentDescription = "الآية السابقة",
+                        // In this right-to-left layout «السابقة» sits on the right, so its arrow
+                        // points right, the same way tasmee's own ayah arrows do. The skip glyphs
+                        // are drawn left-to-right and cannot be used here without flipping them.
+                        Icons.Rounded.ChevronRight, contentDescription = "الآية السابقة",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
                     )
                 }
@@ -1792,7 +1791,7 @@ fun QuranPlayerPanel(
                 Spacer(Modifier.width(10.dp))
                 IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.SkipNext, contentDescription = "الآية التالية",
+                        Icons.Rounded.ChevronLeft, contentDescription = "الآية التالية",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
                     )
                 }
