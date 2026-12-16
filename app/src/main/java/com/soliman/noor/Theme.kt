@@ -71,6 +71,10 @@ object Prefs {
     }
     fun setMushafZoom(ctx: Context, v: Float) { sp(ctx).edit().putFloat("mushaf_zoom", v.coerceIn(1f, 4f)).apply() }
     // Reading-only mode of the mushaf (everything hidden but the page), remembered until he changes it.
+    // The online-recognition choice for tasmee: 0 = never asked, 1 = he allowed it, 2 = he said no.
+    // Asked once, before the first time the words would leave the phone, and his answer is kept.
+    fun onlineSpeech(ctx: Context): Int = sp(ctx).getInt("online_speech", 0)
+    fun setOnlineSpeech(ctx: Context, v: Int) { sp(ctx).edit().putInt("online_speech", v).apply() }
     fun mushafImmersive(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_immersive", false)
     fun setMushafImmersive(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("mushaf_immersive", v).apply() }
 }

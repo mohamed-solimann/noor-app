@@ -27,6 +27,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
@@ -82,6 +83,12 @@ fun TasmeeScreen(
     val source = remember { speechFactory(ctx) }
     val onDevice = remember { source.isOnDevice() }
     val listState = rememberLazyListState()
+
+    // On a phone with no on-device Arabic model the words go to the phone's own speech service to
+    // be turned into text, so he is told that once and asked before the first time it happens.
+    var onlineChoice by remember { mutableIntStateOf(Prefs.onlineSpeech(ctx)) }
+    var askOnline by remember { mutableStateOf(false) }
+    fun mayListenOnline(): Boolean = onDevice || onlineChoice == 1
 
     fun resetAyah() {
         confirmed = 0
@@ -156,8 +163,12 @@ fun TasmeeScreen(
 
     val micPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) {
-            source.start()
-            listening = true
+            if (mayListenOnline()) {
+                source.start()
+                listening = true
+            } else {
+                askOnline = true
+            }
         } else {
             problem = SpeechProblem.PERMISSION
             message = "من غير إذن الميكروفون مش هقدر أسمعك"
@@ -171,6 +182,10 @@ fun TasmeeScreen(
             PackageManager.PERMISSION_GRANTED
         if (!granted) {
             micPermission.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        if (!mayListenOnline()) {
+            askOnline = true
             return
         }
         heardLine = ""
@@ -240,10 +255,23 @@ fun TasmeeScreen(
 
         Text(
             if (onDevice) "التعرّف على الكلام بيتم على الموبايل، من غير نت"
-            else "التعرّف على الكلام محتاج نت على الموبايل ده (مفيش موديل عربي متحمّل)",
+            else if (onlineChoice == 2) "التسميع بالنت مقفول. الكلام مش بيتبعت لحد."
+            else "الموبايل ده مفيهوش موديل عربي على الجهاز، فالكلام بيتبعت لخدمة التعرّف على الكلام بتاعة الموبايل عشان يتحوّل لنص",
             color = colors.onSurfaceVariant,
             fontSize = 10.sp
         )
+        if (!onDevice) {
+            Text(
+                if (onlineChoice == 2) "تشغيل التسميع بالنت" else "ليه؟ اعرف أكتر وغيّر الاختيار",
+                color = colors.primary,
+                fontSize = 10.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .clickable { askOnline = true }
+                    .padding(horizontal = 4.dp, vertical = 2.dp)
+            )
+        }
 
         Spacer(Modifier.height(8.dp))
         Surface(
@@ -387,6 +415,38 @@ fun TasmeeScreen(
                 }
             }
         }
+    }
+
+    if (askOnline) {
+        AlertDialog(
+            onDismissRequest = { askOnline = false },
+            title = { Text("التسميع محتاج خدمة التعرّف على الكلام") },
+            text = {
+                Text(
+                    "الموبايل ده مفيهوش موديل عربي بيشتغل من غير نت. عشان كده الصوت بيتسجّل وبيتبعت " +
+                        "لخدمة التعرّف على الكلام بتاعة الموبايل (غالبًا جوجل) تتحوّل لنص، وممكن الخدمة " +
+                        "تحتفظ بالصوت حسب سياستها. التطبيق نفسه مابيبعتش حاجة لأي سيرفر بتاعنا " +
+                        "ومابيخزّنش أي صوت. تحب نكمّل بالنت؟",
+                    fontSize = 13.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    onlineChoice = 1
+                    Prefs.setOnlineSpeech(ctx, 1)
+                    askOnline = false
+                    beginListening()
+                }) { Text("أيوه، كمّل") }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    onlineChoice = 2
+                    Prefs.setOnlineSpeech(ctx, 2)
+                    askOnline = false
+                    message = "التسميع بالنت مقفول. تقدر تشغّله من تحت أي وقت."
+                }) { Text("مش دلوقتي") }
+            }
+        )
     }
 }
 
