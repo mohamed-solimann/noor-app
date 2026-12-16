@@ -52,11 +52,42 @@ jobs:
           jarsigner -verify "$bundle" | grep -q "jar verified"
           unzip -l "$bundle" | grep -E 'BundleConfig|base/manifest' | head -5
           ls -l "$bundle"
-      # What is actually inside the bundle, read from the bundle: package, versions, sdk levels,
-      # the debuggable flag, and who signed it. A build that "succeeded" is not the same as a
-      # bundle that says what it should, and the difference matters before anything reaches Play.
+      # What is actually inside the bundle, read from the bundle: the package its own manifest
+      # declares, the numbers from the merged manifest Gradle packaged, and who signed it. A build
+      # that "succeeded" is not the same as a bundle that says what it should, and the difference
+      # matters before anything reaches Play. A bundle's manifest is proto XML, so the readable
+      # evidence in it is the strings it carries, not attributes you can grep out of it.
       - name: Read the bundle's own manifest
-        run: python3 tools/verify_aab.py app/build/outputs/bundle/release/app-release.aab
+        run: |
+          set -euo pipefail
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          echo "== the bundle =="
+          ls -l "$bundle"
+          sha256sum "$bundle"
+          echo "== who signed it =="
+          keytool -printcert -jarfile "$bundle" | grep -E '^Owner|SHA256:'
+          echo "== the package the bundle's own manifest declares =="
+          mf="$RUNNER_TEMP/bundle-manifest.bin"
+          unzip -p "$bundle" base/manifest/AndroidManifest.xml > "$mf"
+          ls -l "$mf"
+          # The manifest in a bundle carries its strings as UTF-8 (proto XML) or UTF-16 (binary XML)
+          # depending on what the toolchain wrote, so read both instead of guessing which.
+          dump() { strings -a "$1"; strings -a -e l "$1"; }
+          if ! dump "$mf" | grep -q 'com\.soliman\.masira'; then
+            echo "the bundle's manifest does not name com.soliman.masira"; exit 1
+          fi
+          if dump "$mf" | grep -q 'com\.soliman\.noor'; then
+            echo "the bundle's manifest still names com.soliman.noor"; exit 1
+          fi
+          dump "$mf" | grep 'com\.soliman\.' | sort -u
+          echo "== the merged release manifest Gradle packaged =="
+          find app/build/intermediates -name AndroidManifest.xml -path '*release*' | sort
+          m=$(find app/build/intermediates -name AndroidManifest.xml -path '*merged*release*' | head -1)
+          test -n "$m"
+          echo "reading: $m"
+          grep -oE '(package|android:versionCode|android:versionName|android:minSdkVersion|android:targetSdkVersion)="[^"]*"' "$m" | sort -u
+          echo "application element (no android:debuggable attribute means the release is not debuggable):"
+          tr '\n' ' ' < "$m" | grep -o '<application[^>]*>' 
       # The APK keeps the debug signature he has been installing over, so it still updates in place.
       - name: Build the installable APK for him
         run: gradle assembleDebug --no-daemon
