@@ -7,7 +7,7 @@
 | الحقل | القيمة |
 |---|---|
 | اسم التطبيق | مسيرة |
-| package | `com.soliman.noor` |
+| package | `com.soliman.masira` |
 | الفئة | Lifestyle (أسلوب حياة) |
 | الوسوم | prayer times, quran, adhkar, qibla, islamic |
 | مجاني / مدفوع | مجاني |

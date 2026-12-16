@@ -89,70 +89,70 @@ jobs:
           script: |
             gradle assembleDebug assembleDebugAndroidTest --no-daemon
             adb install -r app/build/outputs/apk/debug/app-debug.apk
-            adb shell pm grant com.soliman.noor android.permission.ACCESS_FINE_LOCATION
-            adb shell pm grant com.soliman.noor android.permission.ACCESS_COARSE_LOCATION
-            adb shell pm grant com.soliman.noor android.permission.POST_NOTIFICATIONS
-            adb shell am force-stop com.soliman.noor
-            adb shell am start -n com.soliman.noor/.SplashActivity
+            adb shell pm grant com.soliman.masira android.permission.ACCESS_FINE_LOCATION
+            adb shell pm grant com.soliman.masira android.permission.ACCESS_COARSE_LOCATION
+            adb shell pm grant com.soliman.masira android.permission.POST_NOTIFICATIONS
+            adb shell am force-stop com.soliman.masira
+            adb shell am start -n com.soliman.masira/.SplashActivity
             sleep 8
             python3 tools/shots.py shots
             adb install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-            adb shell am instrument -w -e class com.soliman.noor.WidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/widget-test.txt
+            adb shell am instrument -w -e class com.soliman.noor.WidgetShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/widget-test.txt
             grep -F "OK (2 tests)" shots/widget-test.txt
             # The widget picker and the home screen on the real launcher: what the preview offers,
             # where the card lands, and whether the remaining time counts down with nothing of ours
             # running. It never fails the build: it leaves its screenshots and a log behind.
             python3 tools/widget_picker.py shots || echo "picker check did not finish"
-            for n in widget_day widget_night widget_4x4_day widget_4x4_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night widget_early_day widget_late_day widget_next_day widget_next_night widget_next_wide widget_next_strip widget_next_strip_night widget_next_strip_mid widget_next_strip_wide widget_next_preview widget_prayer_preview widget-system-font; do adb exec-out run-as com.soliman.noor cat files/widget/$n.png > shots/$n.png || true; done
-            adb exec-out run-as com.soliman.noor cat files/widget/check.txt > shots/widget-check.txt || true
+            for n in widget_day widget_night widget_4x4_day widget_4x4_night widget_medium_day widget_medium_night widget_compact_day widget_compact_night widget_early_day widget_late_day widget_next_day widget_next_night widget_next_wide widget_next_strip widget_next_strip_night widget_next_strip_mid widget_next_strip_wide widget_next_preview widget_prayer_preview widget-system-font; do adb exec-out run-as com.soliman.masira cat files/widget/$n.png > shots/$n.png || true; done
+            adb exec-out run-as com.soliman.masira cat files/widget/check.txt > shots/widget-check.txt || true
             cat shots/widget-check.txt || true
             # Starts the adhan and the ten-minute warning the way the alarms do, and writes down
             # whether the notification went out and whether the alarm stream was raised and put back.
-            adb shell am instrument -w -e class com.soliman.noor.AdhanShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner || echo "adhan check failed"
-            adb exec-out run-as com.soliman.noor cat files/adhan/check.txt > shots/adhan-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.AdhanShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner || echo "adhan check failed"
+            adb exec-out run-as com.soliman.masira cat files/adhan/check.txt > shots/adhan-check.txt || true
             cat shots/adhan-check.txt || true
-            adb shell am instrument -w -e class com.soliman.noor.FollowUpTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/followup-test.txt || true
-            adb exec-out run-as com.soliman.noor cat files/followup/check.txt > shots/followup-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.FollowUpTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/followup-test.txt || true
+            adb exec-out run-as com.soliman.masira cat files/followup/check.txt > shots/followup-check.txt || true
             cat shots/followup-check.txt || true
             adb shell dumpsys alarm > shots/alarms.txt || true
             adb logcat -d -s NoorPrayerAudio:* > shots/audio-log.txt || true
-            adb shell am instrument -w -e class com.soliman.noor.ReadResetTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/reset-check.txt
+            adb shell am instrument -w -e class com.soliman.noor.ReadResetTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/reset-check.txt
             grep -F 'OK (1 test)' shots/reset-check.txt
-            adb shell am instrument -w -e class com.soliman.noor.SurahSearchTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/surah-search.txt
+            adb shell am instrument -w -e class com.soliman.noor.SurahSearchTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/surah-search.txt
             grep -F 'OK (1 test)' shots/surah-search.txt
-            adb shell am instrument -w -e class com.soliman.noor.AppIdentityTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/app-identity.txt
+            adb shell am instrument -w -e class com.soliman.noor.AppIdentityTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/app-identity.txt
             grep -F 'OK (1 test)' shots/app-identity.txt
-            adb shell am instrument -w -e class com.soliman.noor.AboutTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/about-test.txt
+            adb shell am instrument -w -e class com.soliman.noor.AboutTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/about-test.txt
             grep -F 'OK (1 test)' shots/about-test.txt
             # The «صلِّ على محمد» reminder: where it fires next from any minute of the day, that it
             # never fires outside the window he set, and that a window past midnight is read right.
-            adb shell am instrument -w -e class com.soliman.noor.SalatScheduleTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-schedule.txt
+            adb shell am instrument -w -e class com.soliman.noor.SalatScheduleTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-schedule.txt
             grep -F 'OK (1 test)' shots/salat-schedule.txt
             # «أذكاري» reads its entries from an asset he will fill: the file is there and parses.
-            adb shell am instrument -w -e class com.soliman.noor.MyAdhkarTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/my-adhkar.txt
+            adb shell am instrument -w -e class com.soliman.noor.MyAdhkarTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/my-adhkar.txt
             grep -F 'OK (1 test)' shots/my-adhkar.txt
-            adb exec-out run-as com.soliman.noor cat files/myadhkar/check.txt > shots/my-adhkar-check.txt || true
+            adb exec-out run-as com.soliman.masira cat files/myadhkar/check.txt > shots/my-adhkar-check.txt || true
             cat shots/my-adhkar-check.txt || true
             # The Adhkar page at rest and mid-scroll: «أذكار النهاردة» pinned, the rest sliding under.
-            adb shell am instrument -w -e class com.soliman.noor.AdhkarShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/adhkar-shot.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.AdhkarShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/adhkar-shot.txt || true
             cat shots/adhkar-shot.txt || true
-            for n in 1_top 2_mid 3_scrolled; do adb exec-out run-as com.soliman.noor cat files/adhkar/$n.png > shots/adhkar-$n.png || true; done
+            for n in 1_top 2_mid 3_scrolled; do adb exec-out run-as com.soliman.masira cat files/adhkar/$n.png > shots/adhkar-$n.png || true; done
             ls -la shots/adhkar-*.png || true
             # The mushaf's front page folding its cards away as he scrolls, and the reciter panel.
-            adb shell am instrument -w -e class com.soliman.noor.QuranShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/quran-shot.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.QuranShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/quran-shot.txt || true
             # And the same fold in the real app, recorded: a still cannot show whether it is smooth.
             python3 tools/quran_scroll.py shots/quran-scroll.mp4 || echo "scroll recording did not finish"
             ls -la shots/quran-scroll.mp4 || true
             cat shots/quran-shot.txt || true
-            for n in 1_top 2_mid 3_scrolled player; do adb exec-out run-as com.soliman.noor cat files/quran/$n.png > shots/quran-$n.png || true; done
+            for n in 1_top 2_mid 3_scrolled player; do adb exec-out run-as com.soliman.masira cat files/quran/$n.png > shots/quran-$n.png || true; done
             ls -la shots/quran-*.png || true
             # The 1x1 card, drawn at the sizes a launcher really gives it, and the 2x1 picker
             # image from the same drawing code the small card uses.
-            adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt
+            adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt
             grep -F 'OK (1 test)' shots/ring.txt
-            adb exec-out run-as com.soliman.noor cat files/ring/check.txt > shots/ring-check.txt || true
+            adb exec-out run-as com.soliman.masira cat files/ring/check.txt > shots/ring-check.txt || true
             cat shots/ring-check.txt || true
-            for n in ring_56 ring_73 ring_90 preview_ring preview_next; do adb exec-out run-as com.soliman.noor cat files/ring/$n.png > shots/$n.png || true; done
+            for n in ring_56 ring_73 ring_90 preview_ring preview_next; do adb exec-out run-as com.soliman.masira cat files/ring/$n.png > shots/$n.png || true; done
             # Midnight: yesterday's logs must not survive onto today's card, and the tick and the
             # «صلوات اليوم» counter must never sit on two different days.
             # «صلِّ على النبي» on the adhan's audio path: on silent, with the media volume at zero,
@@ -163,23 +163,23 @@ jobs:
             echo "ringer before the test: $(adb shell dumpsys audio | grep -m1 -i 'ringer mode' || echo unknown)"
             adb shell cmd media_session volume --stream 3 --set 0 || true
             echo "music volume before the test: $(adb shell cmd media_session volume --stream 3 --get 2>/dev/null | head -1)"
-            adb shell am instrument -w -e class com.soliman.noor.SalatNotificationTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-notification.txt
-            adb exec-out run-as com.soliman.noor cat files/salat/notification-check.txt > shots/salat-notification-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.SalatNotificationTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-notification.txt
+            adb exec-out run-as com.soliman.masira cat files/salat/notification-check.txt > shots/salat-notification-check.txt || true
             cat shots/salat-notification-check.txt || true
-            adb shell am instrument -w -e class com.soliman.noor.SalatAudioTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-audio.txt
-            adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-audio-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.SalatAudioTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/salat-audio.txt
+            adb exec-out run-as com.soliman.masira cat files/salat/check.txt > shots/salat-audio-check.txt || true
             cat shots/salat-audio-check.txt || true
-            adb exec-out run-as com.soliman.noor cat files/salat/volume-check.txt > shots/salat-volume-check.txt || true
+            adb exec-out run-as com.soliman.masira cat files/salat/volume-check.txt > shots/salat-volume-check.txt || true
             cat shots/salat-volume-check.txt || true
             adb logcat -d -s NoorPrayerAudio:* > shots/audio-log.txt || true
             cat shots/audio-log.txt || true
             grep -F 'OK (1 test)' shots/salat-audio.txt
-            adb shell am instrument -w -e class com.soliman.noor.MidnightRolloverTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/rollover.txt
-            adb exec-out run-as com.soliman.noor cat files/rollover/check.txt > shots/rollover-check.txt || true
+            adb shell am instrument -w -e class com.soliman.noor.MidnightRolloverTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/rollover.txt
+            adb exec-out run-as com.soliman.masira cat files/rollover/check.txt > shots/rollover-check.txt || true
             cat shots/rollover-check.txt || true
             grep -F 'OK (1 test)' shots/rollover.txt
-            for n in widget_midnight widget_afternoon; do adb exec-out run-as com.soliman.noor cat files/rollover/$n.png > shots/$n.png || true; done
-            adb exec-out run-as com.soliman.noor cat files/salat/check.txt > shots/salat-check.txt || true
+            for n in widget_midnight widget_afternoon; do adb exec-out run-as com.soliman.masira cat files/rollover/$n.png > shots/$n.png || true; done
+            adb exec-out run-as com.soliman.masira cat files/salat/check.txt > shots/salat-check.txt || true
             cat shots/salat-check.txt || true
             adb shell dumpsys notification --noredact > shots/notifications.txt || true
             adb shell settings get secure tts_default_synth > shots/tts.txt || true

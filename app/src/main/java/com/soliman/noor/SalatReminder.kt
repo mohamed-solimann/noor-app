@@ -27,7 +27,7 @@ import java.util.Calendar
  * re-arms from now instead of replaying what was missed.
  */
 object SalatReminder {
-    const val ACTION_FIRE = "com.soliman.noor.salat.FIRE"
+    const val ACTION_FIRE = "com.soliman.masira.salat.FIRE"
     const val CHANNEL = "salat_reminder"
     const val EXTRA_FROM_ALARM = "from_alarm"
 

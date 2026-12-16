@@ -46,11 +46,11 @@ data class Muezzin(
  * coming without the app ever being open.
  */
 object Adhan {
-    const val ACTION_ADHAN = "com.soliman.noor.action.ADHAN"
-    const val ACTION_REMINDER = "com.soliman.noor.action.REMINDER"
-    const val ACTION_FOLLOWUP = "com.soliman.noor.action.FOLLOWUP"
-    const val ACTION_ROLLOVER = "com.soliman.noor.action.RESCHEDULE_PRAYERS"
-    const val ACTION_STOP = "com.soliman.noor.action.STOP_ADHAN"
+    const val ACTION_ADHAN = "com.soliman.masira.action.ADHAN"
+    const val ACTION_REMINDER = "com.soliman.masira.action.REMINDER"
+    const val ACTION_FOLLOWUP = "com.soliman.masira.action.FOLLOWUP"
+    const val ACTION_ROLLOVER = "com.soliman.masira.action.RESCHEDULE_PRAYERS"
+    const val ACTION_STOP = "com.soliman.masira.action.STOP_ADHAN"
     const val EXTRA_PRAYER = "prayer"
     const val EXTRA_DAY = "day"
     internal const val EXTRA_AT = "at"

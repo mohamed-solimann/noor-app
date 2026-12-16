@@ -197,7 +197,7 @@ def pin_route():
     log("the picker's own drag did not place the widget; asking the app to pin it")
     proc = subprocess.Popen(
         ["adb", "shell", "am", "instrument", "-w", "-e", "class", "com.soliman.noor.PinWidgetTest",
-         "com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner"],
+         "com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner"],
         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     tapped = False
     for _ in range(16):

@@ -17,7 +17,7 @@ class AppIdentityTest {
         val pm = ctx.packageManager
         val info = pm.getApplicationInfo(ctx.packageName, 0)
         assertEquals("مسيرة", pm.getApplicationLabel(info).toString())
-        assertEquals("com.soliman.noor", ctx.packageName)
+        assertEquals("com.soliman.masira", ctx.packageName)
         val widget = AppWidgetManager.getInstance(ctx)
             .installedProviders
             .first { it.provider.packageName == ctx.packageName }

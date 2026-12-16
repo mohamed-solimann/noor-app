@@ -6,11 +6,11 @@ android {
     namespace = "com.soliman.noor"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.soliman.noor"
+        applicationId = "com.soliman.masira"
         minSdk = 24
         targetSdk = 36
-        versionCode = 50
-        versionName = "3.9.20"
+        versionCode = 51
+        versionName = "3.9.21"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

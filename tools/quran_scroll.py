@@ -11,7 +11,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-PKG = "com.soliman.noor"
+PKG = "com.soliman.masira"
 OUT = sys.argv[1] if len(sys.argv) > 1 else "quran-scroll.mp4"
 
 

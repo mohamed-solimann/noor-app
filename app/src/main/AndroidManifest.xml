@@ -58,8 +58,8 @@
             android:name=".AdhanReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.soliman.noor.action.ADHAN"/>
-                <action android:name="com.soliman.noor.action.REMINDER"/>
+                <action android:name="com.soliman.masira.action.ADHAN"/>
+                <action android:name="com.soliman.masira.action.REMINDER"/>
                 <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>
@@ -73,7 +73,7 @@
             android:name=".SalatReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="com.soliman.noor.salat.FIRE"/>
+                <action android:name="com.soliman.masira.salat.FIRE"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
@@ -90,8 +90,8 @@
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.soliman.noor.widget.TICK"/>
-                <action android:name="com.soliman.noor.widget.LOG"/>
+                <action android:name="com.soliman.masira.widget.TICK"/>
+                <action android:name="com.soliman.masira.widget.LOG"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
@@ -110,8 +110,8 @@
             android:label="@string/widget_next_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.soliman.noor.widget.TICK"/>
-                <action android:name="com.soliman.noor.widget.ROLL"/>
+                <action android:name="com.soliman.masira.widget.TICK"/>
+                <action android:name="com.soliman.masira.widget.ROLL"/>
                 <action android:name="android.intent.action.DATE_CHANGED"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>
@@ -130,8 +130,8 @@
             android:label="@string/widget_ring_label">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.soliman.noor.widget.TICK"/>
-                <action android:name="com.soliman.noor.widget.ROLL"/>
+                <action android:name="com.soliman.masira.widget.TICK"/>
+                <action android:name="com.soliman.masira.widget.ROLL"/>
                 <action android:name="android.intent.action.DATE_CHANGED"/>
                 <action android:name="android.intent.action.BOOT_COMPLETED"/>
                 <action android:name="android.intent.action.TIME_SET"/>

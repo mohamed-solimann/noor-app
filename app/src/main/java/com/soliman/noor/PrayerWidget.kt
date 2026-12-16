@@ -30,10 +30,10 @@ import java.util.Calendar
  * starts over on the next prayer instead of running past zero.
  */
 object PrayerWidget {
-    const val ACTION_TICK = "com.soliman.noor.widget.TICK"
-    const val ACTION_FLIP = "com.soliman.noor.widget.FLIP"
-    const val ACTION_ROLL = "com.soliman.noor.widget.ROLL"
-    const val ACTION_LOG = "com.soliman.noor.widget.LOG"
+    const val ACTION_TICK = "com.soliman.masira.widget.TICK"
+    const val ACTION_FLIP = "com.soliman.masira.widget.FLIP"
+    const val ACTION_ROLL = "com.soliman.masira.widget.ROLL"
+    const val ACTION_LOG = "com.soliman.masira.widget.LOG"
     const val EXTRA_STATE = "state"
     const val EXTRA_PRAYER = "prayer"
 
