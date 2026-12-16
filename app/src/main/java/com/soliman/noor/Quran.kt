@@ -363,7 +363,8 @@ class AyahPlayer(private val ctx: Context) {
         }
 
     private fun applyVolume() {
-        try { mp?.setVolume(field, field) } catch (_: Exception) {}
+        val v = volume
+        try { mp?.setVolume(v, v) } catch (_: Exception) {}
     }
 
     private fun url(surah: Int, ayah: Int): String {
