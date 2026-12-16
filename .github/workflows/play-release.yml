@@ -52,6 +52,11 @@ jobs:
           jarsigner -verify "$bundle" | grep -q "jar verified"
           unzip -l "$bundle" | grep -E 'BundleConfig|base/manifest' | head -5
           ls -l "$bundle"
+      # What is actually inside the bundle, read from the bundle: package, versions, sdk levels,
+      # the debuggable flag, and who signed it. A build that "succeeded" is not the same as a
+      # bundle that says what it should, and the difference matters before anything reaches Play.
+      - name: Read the bundle's own manifest
+        run: python3 tools/verify_aab.py app/build/outputs/bundle/release/app-release.aab
       # The APK keeps the debug signature he has been installing over, so it still updates in place.
       - name: Build the installable APK for him
         run: gradle assembleDebug --no-daemon
