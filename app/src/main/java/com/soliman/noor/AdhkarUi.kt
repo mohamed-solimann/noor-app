@@ -67,11 +67,17 @@ private fun adhkarGroups(ctx: Context): List<DhikrGroup> =
 fun AdhkarScreen() {
     val ctx = LocalContext.current
     var open by remember { mutableIntStateOf(-1) }
+    // واحة الاستغفار opens from here and takes the whole tab until he comes back.
+    var showOasis by remember { mutableStateOf(false) }
     // Bumped on every count and reset, so the cards and the day's progress follow the taps.
     var tick by remember { mutableIntStateOf(0) }
     LaunchedEffect(Unit) { AdhkarStore.prune(ctx) }
+    if (showOasis) {
+        OasisScreen(onBack = { showOasis = false })
+        return
+    }
     if (open < 0) {
-        AdhkarCategories(tick = tick, onOpen = { open = it })
+        AdhkarCategories(tick = tick, onOpen = { open = it }, onOpenOasis = { showOasis = true })
     } else {
         AdhkarGroupView(
             gi = open,
@@ -84,7 +90,7 @@ fun AdhkarScreen() {
 }
 
 @Composable
-private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
+private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit, onOpenOasis: () -> Unit) {
     val ctx = LocalContext.current
     val groups = remember(tick) { adhkarGroups(ctx) }
     val done = remember(tick) {
@@ -99,8 +105,10 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
     val doneItems = done.sum()
     val pct = if (totalItems == 0) 0 else doneItems * 100 / totalItems
 
-    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
+    val colors = MaterialTheme.colorScheme
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp)) {
         item {
+            Spacer(Modifier.height(16.dp))
             Text(
                 "الأذكار", color = MaterialTheme.colorScheme.onBackground,
                 fontSize = 24.sp, fontWeight = FontWeight.ExtraBold
@@ -110,12 +118,27 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
                 ArabicDate.today() + " · " + Hijri.today(),
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp
             )
-            Spacer(Modifier.height(14.dp))
-            TodayAdhkarCard(doneItems, totalItems, pct)
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(12.dp))
+        }
+        // «أذكار النهاردة» stays at the top of the page: everything under it — «أذكاري» first, then
+        // «واحة الاستغفار» — slides up underneath it as he scrolls.
+        stickyHeader {
+            Box(
+                Modifier.fillMaxWidth()
+                    .background(colors.background)
+                    .padding(top = 4.dp, bottom = 10.dp)
+            ) {
+                TodayAdhkarCard(doneItems, totalItems, pct)
+            }
+        }
+        item {
             // «أذكاري» is a band of its own under the day's card, not a tile in the grid: his own
             // adhkar are not one more section beside the bundled ones.
-            if (groups.isNotEmpty()) MyAdhkarBand(groups[0], done[0]) { onOpen(0) }
+            if (groups.isNotEmpty()) {
+                MyAdhkarBand(groups[0], done[0]) { onOpen(0) }
+                Spacer(Modifier.height(10.dp))
+            }
+            OasisEntry(onOpen = onOpenOasis)
             Spacer(Modifier.height(16.dp))
         }
         items((groups.size) / 2) { row ->
@@ -134,7 +157,7 @@ private fun AdhkarCategories(tick: Int, onOpen: (Int) -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
         }
-        item { Spacer(Modifier.height(12.dp)) }
+        item { Spacer(Modifier.height(16.dp)) }
     }
 }
 

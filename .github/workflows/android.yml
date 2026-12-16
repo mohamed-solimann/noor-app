@@ -119,6 +119,11 @@ jobs:
             grep -F 'OK (1 test)' shots/my-adhkar.txt
             adb exec-out run-as com.soliman.noor cat files/myadhkar/check.txt > shots/my-adhkar-check.txt || true
             cat shots/my-adhkar-check.txt || true
+            # The Adhkar page at rest and mid-scroll: «أذكار النهاردة» pinned, the rest sliding under.
+            adb shell am instrument -w -e class com.soliman.noor.AdhkarShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/adhkar-shot.txt || true
+            cat shots/adhkar-shot.txt || true
+            for n in 1_top 2_mid 3_scrolled; do adb exec-out run-as com.soliman.noor cat files/adhkar/$n.png > shots/adhkar-$n.png || true; done
+            ls -la shots/adhkar-*.png || true
             # The 1x1 card, drawn at the sizes a launcher really gives it, and the 2x1 picker
             # image from the same drawing code the small card uses.
             adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.noor.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt

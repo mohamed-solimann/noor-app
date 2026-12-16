@@ -226,11 +226,11 @@ private val NightPage = ColorFilter.colorMatrix(
 
 /** The المكتبة tab: the shelf, and the reader he opens a book into. */
 @Composable
-fun LibraryTab(onImmersiveChange: (Boolean) -> Unit = {}) {
+fun LibraryTab(onImmersiveChange: (Boolean) -> Unit = {}, onOpenProphets: () -> Unit = {}) {
     var open by remember { mutableStateOf<Book?>(null) }
     val book = open
     if (book == null) {
-        LibraryIndex(onOpen = { open = it })
+        LibraryIndex(onOpen = { open = it }, onOpenProphets = onOpenProphets)
     } else {
         BookReader(
             book = book,
@@ -241,7 +241,7 @@ fun LibraryTab(onImmersiveChange: (Boolean) -> Unit = {}) {
 }
 
 @Composable
-fun LibraryIndex(onOpen: (Book) -> Unit) {
+fun LibraryIndex(onOpen: (Book) -> Unit, onOpenProphets: () -> Unit = {}) {
     val ctx = LocalContext.current
     var version by remember { mutableIntStateOf(0) }
     LazyColumn(
@@ -259,6 +259,11 @@ fun LibraryIndex(onOpen: (Book) -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
             )
             Spacer(Modifier.height(14.dp))
+        }
+        // «قصص الأنبياء» sits at the top of the library, above the books.
+        item {
+            ProphetStoriesEntry(onOpen = onOpenProphets)
+            Spacer(Modifier.height(12.dp))
         }
         items(LibraryBooks) { book ->
             val last = remember(version, book.id) { LibraryStore.lastPage(ctx, book.id) }

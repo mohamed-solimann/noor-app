@@ -187,10 +187,12 @@ fun NoorApp() {
                         1 -> MushafScreen(onImmersiveChange = { mushafOnly = it })
                         2 -> QiblaScreen(coords)
                         3 -> AdhkarScreen()
-                        4 -> LibraryTab(onImmersiveChange = { libraryOnly = it })
+                        4 -> LibraryTab(
+                            onImmersiveChange = { libraryOnly = it },
+                            onOpenProphets = { overlay = Overlay.ProphetsPage }
+                        )
                         else -> MoreScreen(
                             onOpenSettings = { overlay = Overlay.SettingsPage },
-                            onOpenProphets = { overlay = Overlay.ProphetsPage },
                             onOpenLibrary = { tab = 4 },
                             onOpenCalendar = { overlay = Overlay.CalendarPage },
                             onOpenReports = { overlay = Overlay.ReportsPage }
@@ -613,23 +615,16 @@ fun SettingRow(icon: androidx.compose.ui.graphics.vector.ImageVector, title: Str
 @Composable
 fun MoreScreen(
     onOpenSettings: () -> Unit,
-    onOpenProphets: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
     onOpenCalendar: () -> Unit = {},
     onOpenReports: () -> Unit = {}
 ) {
     val ctx = LocalContext.current
-    // واحة الاستغفار opens from here and takes the whole tab until he comes back.
-    var showOasis by remember { mutableStateOf(false) }
     val dataV = DataSignal.version
     val points = remember(dataV) { Tracker.totalPoints(ctx) }
     val streak = remember(dataV) { Tracker.streak(ctx) }
     val week = remember(dataV) { Tracker.weekCount(ctx) }
     val month = remember(dataV) { Tracker.monthPoints(ctx) }
-    if (showOasis) {
-        OasisScreen(onBack = { showOasis = false })
-        return
-    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
         item {
             Text("إحصائياتك", color = MaterialTheme.colorScheme.onBackground, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
@@ -670,10 +665,6 @@ fun MoreScreen(
         }
         item {
             LibraryEntry(onOpen = onOpenLibrary)
-            Spacer(Modifier.height(10.dp))
-            OasisEntry(onOpen = { showOasis = true })
-            Spacer(Modifier.height(10.dp))
-            ProphetStoriesEntry(onOpen = onOpenProphets)
             Spacer(Modifier.height(20.dp))
             Text("السبحة", color = MaterialTheme.colorScheme.onBackground, fontSize = 20.sp, fontWeight = FontWeight.Bold)
             Spacer(Modifier.height(10.dp))
