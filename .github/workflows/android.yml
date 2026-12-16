@@ -20,8 +20,22 @@ jobs:
         # and the lines that say what broke are the ones worth reading first.
         run: |
           set -o pipefail
-          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
-          status=$?
+          # Maven Central answers 429 when a build asks for too much at once, and a dependency
+          # download failing is not a reason to call a commit broken. Only that kind of failure is
+          # retried; a compiler error still fails on the first attempt.
+          attempt=1
+          while true; do
+            gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
+            status=$?
+            [ $status -eq 0 ] && break
+            if [ $attempt -lt 3 ] && grep -Eq "429|Could not GET|Could not resolve all files|Could not resolve all artifacts" /tmp/build.log; then
+              attempt=$((attempt + 1))
+              echo "----- dependency download failed, attempt $attempt of 3 -----"
+              sleep 25
+              continue
+            fi
+            break
+          done
           echo "----- compiler lines -----"
           grep -E "^e: |^w: .*error|error:" /tmp/build.log | head -30 || true
           echo "----- last 120 lines -----"
