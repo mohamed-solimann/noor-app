@@ -9,8 +9,8 @@ android {
         applicationId = "com.soliman.noor"
         minSdk = 24
         targetSdk = 36
-        versionCode = 49
-        versionName = "3.9.19"
+        versionCode = 50
+        versionName = "3.9.20"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

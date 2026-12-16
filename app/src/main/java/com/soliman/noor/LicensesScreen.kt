@@ -187,6 +187,13 @@ fun LicensesScreen(onBack: () -> Unit) {
                 )
             }
             item {
+                // The same link as «عن التطبيق», so the policy is one tap from the licences too.
+                TextButton(
+                    onClick = { openExternal(ctx, "https://mohamed-solimann.github.io/noor-app/") },
+                    modifier = Modifier.fillMaxWidth()
+                ) { Text("سياسة الخصوصية", fontSize = 13.sp) }
+            }
+            item {
                 Spacer(Modifier.height(6.dp))
                 Text(
                     "لو حسّيت إن أي حاجة هنا ناقصة أو مش صح، ابعتلنا من «ساهم معنا» في صفحة عن التطبيق.",

@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.MailOutline
+import androidx.compose.material.icons.rounded.PrivacyTip
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,6 +41,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
+/** The public policy page. Play wants it reachable from inside the app, not only from the listing. */
+private const val POLICY_URL = "https://mohamed-solimann.github.io/noor-app/"
 
 private const val CONTRIBUTE_MAIL = "mohamed.solimann01@gmail.com"
 private const val CONTRIBUTE_SUBJECT = "مسيرة - مساهمة"
@@ -124,6 +128,18 @@ fun AboutScreen(onBack: () -> Unit) {
                     Row {
                         TextButton(onClick = { openUrl(ctx, SOURCE) }) { Text("المصدر: ويكي مصدر") }
                         TextButton(onClick = { openUrl(ctx, LICENSE) }) { Text("نص الرخصة CC BY-SA 4.0") }
+                    }
+                }
+            }
+            item {
+                AboutCard(icon = { Icon(Icons.Rounded.PrivacyTip, null, tint = colors.primary) }) {
+                    Text("سياسة الخصوصية", color = colors.onSurface, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        "الصفحة اللي بتشرح أي بيانات يتعامل معها التطبيق، وأين تذهب. بتتفتح في المتصفح.",
+                        color = colors.onSurfaceVariant, fontSize = 13.sp, lineHeight = 22.sp
+                    )
+                    Row {
+                        TextButton(onClick = { openUrl(ctx, POLICY_URL) }) { Text("افتح سياسة الخصوصية") }
                     }
                 }
             }
