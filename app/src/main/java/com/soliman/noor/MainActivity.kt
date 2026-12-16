@@ -748,6 +748,9 @@ fun TasbihCard() {
  * المصحف» goes up under «تسميع», then «تسميع» goes up under «كمّل من حيث وقفت», and the surah
  * names get the room to be picked from.
  */
+/** The «تسميع» card's list key, so its own position is read rather than a guessed index. */
+private const val TASMEE_KEY = "mushaf-tasmee"
+
 @Composable
 fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -> Unit) {
     val ctx = LocalContext.current
@@ -776,11 +779,13 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
     var headerH by remember { mutableIntStateOf(0) }
     var tasmeeH by remember { mutableIntStateOf(0) }
     val tasmeeGapPx = with(LocalDensity.current) { 12.dp.toPx() }
+    // Found by key, never by index: the pinned card above it is itself an item, and an index that
+    // is off by one pushes «تسميع» down over the card below it even before he has scrolled at all.
     val tasmeeHold by remember {
         derivedStateOf {
-            val card = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 1 }
+            val card = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.key == TASMEE_KEY }
             val pinnedAt = headerH + tasmeeGapPx
-            val dy = if (card == null) tasmeeH.toFloat() else (pinnedAt - card.offset).coerceAtLeast(0f)
+            val dy = if (card == null) 0f else (pinnedAt - card.offset).coerceAtLeast(0f)
             dy.coerceIn(0f, tasmeeH.toFloat())
         }
     }
@@ -833,7 +838,7 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
         }
         // تسميع: he recites and the page follows him, word by word. It hangs under the pinned card
         // while the progress card goes up past it, then follows it up and out.
-        item {
+        item(key = TASMEE_KEY) {
             Column(
                 Modifier.fillMaxWidth()
                     .zIndex(1f)
