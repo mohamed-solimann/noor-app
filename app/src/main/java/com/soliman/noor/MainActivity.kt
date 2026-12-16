@@ -45,6 +45,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.SkipNext
+import androidx.compose.material.icons.automirrored.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -81,6 +83,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.zIndex
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -763,21 +766,26 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
     val filtered = remember(surahs, q) { SurahSearch.filter(surahs, q) }
     val readPages = remember { Progress.pagesRead(ctx) }
 
-    // The list is: the title, the pinned pair («كمّل من حيث وقفت» with «تسميع» under it), then the
-    // progress card. Once the progress card has gone up under the pinned pair, «تسميع» follows it
-    // up and out, which leaves only «كمّل» at the top and the surahs underneath.
+    // The list is: the title, «كمّل من حيث وقفت» pinned at the top, «تسميع» hanging under it, then
+    // the progress card and the surahs. «تسميع» holds its place while the progress card slides up
+    // past it, then it goes up under «كمّل» too and the surah names have the screen.
+    //
+    // The hold is a drawing offset, not a height: the pinned card never changes size, so the list
+    // under it is never pushed around mid-scroll. Animating a height here made the search box and
+    // the first surah row jump on every frame, because the collapse moved the very thing that
+    // decided when to collapse.
     val listState = rememberLazyListState()
-    val progressIndex = 2
-    val tasmeeGone by remember {
+    var headerH by remember { mutableIntStateOf(0) }
+    var tasmeeH by remember { mutableIntStateOf(0) }
+    val tasmeeGapPx = with(LocalDensity.current) { 12.dp.toPx() }
+    val tasmeeHold by remember {
         derivedStateOf {
-            val card = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == progressIndex }
-            if (card == null) listState.firstVisibleItemIndex > progressIndex else card.offset <= 0
+            val card = listState.layoutInfo.visibleItemsInfo.firstOrNull { it.index == 1 }
+            val pinnedAt = headerH + tasmeeGapPx
+            val dy = if (card == null) tasmeeH.toFloat() else (pinnedAt - card.offset).coerceAtLeast(0f)
+            dy.coerceIn(0f, tasmeeH.toFloat())
         }
     }
-    val slide by animateFloatAsState(if (tasmeeGone) 1f else 0f, tween(240), label = "tasmeeSlide")
-    // Measured, not assumed: the tasmee card's own height is what has to be taken back.
-    var tasmeeH by remember { mutableIntStateOf(0) }
-    val tasmeeHeight = with(LocalDensity.current) { (tasmeeH * (1f - slide)).toDp() }
 
     LazyColumn(
         state = listState,
@@ -795,7 +803,12 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
             }
         }
         stickyHeader {
-            Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background)) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .background(MaterialTheme.colorScheme.background)
+                    .zIndex(2f)
+                    .onSizeChanged { headerH = it.height }
+            ) {
                 Surface(
                     modifier = Modifier.fillMaxWidth().clickable { onContinue(last - 1) },
                     shape = RoundedCornerShape(24.dp),
@@ -818,40 +831,37 @@ fun MushafIndex(onContinue: (Int) -> Unit, onPick: (Int) -> Unit, onTasmee: () -
                         Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
                     }
                 }
-                // تسميع: he recites and the page follows him, word by word. It slides up under the
-                // card above once the progress card has gone, and comes back when he scrolls down.
-                Box(
-                    Modifier.fillMaxWidth()
-                        .then(if (tasmeeH > 0) Modifier.height(tasmeeHeight) else Modifier)
-                        .clipToBounds()
+            }
+        }
+        // تسميع: he recites and the page follows him, word by word. It hangs under the pinned card
+        // while the progress card goes up past it, then follows it up and out.
+        item {
+            Column(
+                Modifier.fillMaxWidth()
+                    .zIndex(1f)
+                    .onSizeChanged { tasmeeH = it.height }
+                    .graphicsLayer { translationY = tasmeeHold }
+            ) {
+                Spacer(Modifier.height(12.dp))
+                Surface(
+                    modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
+                    shape = RoundedCornerShape(20.dp),
+                    color = MaterialTheme.colorScheme.surface
                 ) {
-                    Column(
-                        Modifier.fillMaxWidth()
-                            .onSizeChanged { tasmeeH = it.height }
-                            .graphicsLayer { translationY = -tasmeeH * slide }
-                    ) {
-                        Spacer(Modifier.height(12.dp))
-                        Surface(
-                            modifier = Modifier.fillMaxWidth().clickable { onTasmee() },
-                            shape = RoundedCornerShape(20.dp),
-                            color = MaterialTheme.colorScheme.surface
-                        ) {
-                            Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        "تسميع", color = MaterialTheme.colorScheme.onSurface,
-                                        fontSize = 16.sp, fontWeight = FontWeight.Bold
-                                    )
-                                    Text(
-                                        "اقرا والكلمات تظهر واحدة واحدة، والغلط يتلوّن أحمر",
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
-                                    )
-                                }
-                                Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Rounded.Mic, null, tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(12.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                "تسميع", color = MaterialTheme.colorScheme.onSurface,
+                                fontSize = 16.sp, fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                "اقرا والكلمات تظهر واحدة واحدة، والغلط يتلوّن أحمر",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                            )
                         }
+                        Icon(Icons.Rounded.ChevronLeft, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
             }
@@ -1751,7 +1761,9 @@ fun QuranPlayerPanel(
             ) {
                 IconButton(onClick = onPrevious, modifier = Modifier.size(40.dp)) {
                     Icon(
-                        Icons.Rounded.SkipPrevious, contentDescription = "الآية السابقة",
+                        // Auto-mirrored: in this right-to-left layout «السابقة» sits on the right and
+                        // its arrow has to point right, or the arrow says the opposite of the button.
+                        Icons.AutoMirrored.Rounded.SkipPrevious, contentDescription = "الآية السابقة",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
                     )
                 }
@@ -1780,7 +1792,7 @@ fun QuranPlayerPanel(
                 Spacer(Modifier.width(10.dp))
                 IconButton(onClick = onNext, modifier = Modifier.size(40.dp)) {
                     Icon(
-                        Icons.Rounded.SkipNext, contentDescription = "الآية التالية",
+                        Icons.AutoMirrored.Rounded.SkipNext, contentDescription = "الآية التالية",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(26.dp)
                     )
                 }
