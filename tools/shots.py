@@ -203,12 +203,23 @@ def main():
     # The settings live at the bottom of المزيد, including the adhan card: scroll to them, shoot
     # them, then come back up so the taps below still find the entries.
     # The entry sits directly under the tasbih. Capture the entry and the actual settings page.
-    for _ in range(5):
+    # The entry lives under the tasbih card. Walk down for it, then back up: the page is shorter
+    # than it was, and a dump taken while the list is still settling can miss it either way.
+    found_settings = False
+    for _ in range(6):
         if find("إعدادات التطبيق"):
+            found_settings = True
             break
         adb("shell", "input", "swipe", "540", "1870", "540", "640", "320")
-        time.sleep(0.8)
-    if not find("إعدادات التطبيق"):
+        time.sleep(0.9)
+    if not found_settings:
+        for _ in range(6):
+            if find("إعدادات التطبيق"):
+                found_settings = True
+                break
+            adb("shell", "input", "swipe", "540", "700", "540", "1870", "320")
+            time.sleep(0.9)
+    if not found_settings:
         raise RuntimeError("Settings entry is missing from More")
     shot("02b-more-settings-entry")
     tap("إعدادات التطبيق")
