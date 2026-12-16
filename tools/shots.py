@@ -127,16 +127,17 @@ def launcher_check():
 
 
 def prophet_story_check():
-    if not tap("المزيد", "bottom"):
-        raise RuntimeError("Could not open More")
-    for _ in range(5):
+    # «قصص الأنبياء» sits at the top of the library now, above the books, so it is opened there.
+    if not tap("المكتبة", "bottom"):
+        raise RuntimeError("Could not open the library")
+    for _ in range(4):
         if find("قصص الأنبياء"):
             break
-        adb("shell", "input", "swipe", "540", "1810", "540", "670", "340")
+        adb("shell", "input", "swipe", "540", "700", "540", "1600", "340")
         time.sleep(0.6)
     if not find("قصص الأنبياء"):
         raise RuntimeError("Missing prophet stories entry")
-    shot("12-prophets-more")
+    shot("12-prophets-library")
     tap("قصص الأنبياء")
     if not find("نقلاً عن ويكي مصدر") or not find("آدم"):
         raise RuntimeError("Missing story list or attribution")
@@ -286,10 +287,6 @@ def main():
         back(2)
         back()
     tap("المزيد", "bottom")
-    if tap("واحة الاستغفار"):
-        shot("05-oasis")
-        back()
-    tap("المزيد", "bottom")
     if tap("التقويم الهجري"):
         shot("06-calendar")
         back()
@@ -306,6 +303,15 @@ def main():
     # «أذكاري» is the first card, right under the day's: shoot the card and what it opens to.
     if tap("أذكاري"):
         shot("09b-adhkar-mine")
+        back()
+    # «واحة الاستغفار» is the card after «أذكاري» on the same page now, so it may need a scroll.
+    for _ in range(3):
+        if find("واحة الاستغفار"):
+            break
+        adb("shell", "input", "swipe", "540", "1810", "540", "1000", "340")
+        time.sleep(0.6)
+    if tap("واحة الاستغفار"):
+        shot("05-oasis")
         back()
 
     tap("المصحف", "bottom")
