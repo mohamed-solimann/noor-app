@@ -57,6 +57,9 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
     val today = remember(refresh) { Progress.todayPages(ctx) }
     val completedToday = remember(refresh) { Progress.wirdConfirmed(ctx) }
     var reset by remember { mutableStateOf<ReadReset?>(null) }
+    // The age answer is his to change; the row below shows what is stored right now.
+    var pickAge by remember { mutableStateOf(false) }
+    val ageLabel = remember(refresh) { Age.label(ctx) }
     val colors = MaterialTheme.colorScheme
 
     Column(Modifier.fillMaxSize()) {
@@ -90,6 +93,13 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
                 title = "الورد اليومي",
                 value = "${arabicNum(target)} صفحة",
                 onClick = { pickWird = true }
+            )
+            Spacer(Modifier.height(8.dp))
+            SettingRow(
+                icon = Icons.Rounded.Person,
+                title = "السن",
+                value = ageLabel,
+                onClick = { pickAge = true }
             )
             Spacer(Modifier.height(8.dp))
             Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxWidth()) {
@@ -146,6 +156,30 @@ fun AppSettingsScreen(dark: Boolean, onToggleDark: (Boolean) -> Unit, onBack: ()
             }
         }
     }
+    if (pickAge) {
+        AlertDialog(
+            onDismissRequest = { pickAge = false },
+            title = { Text("كام سنك؟") },
+            text = {
+                Column {
+                    Text(
+                        "الإجابة بتتخزن على الموبايل بس ومش بتتبعت لحد. أقل من ١٣ بيقفل «التسميع» " +
+                            "بالنت، لأن الصوت بيسيب الموبايل في الحالة دي.",
+                        fontSize = 13.sp
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    AgeChoices(onPick = { band ->
+                        Prefs.setAgeBand(ctx, band)
+                        Prefs.setAgeAsked(ctx, true)
+                        pickAge = false
+                        refresh++
+                    })
+                }
+            },
+            confirmButton = {}
+        )
+    }
+
     reset?.let { choice ->
         AlertDialog(
             onDismissRequest = { reset = null },

@@ -88,7 +88,11 @@ fun TasmeeScreen(
     // be turned into text, so he is told that once and asked before the first time it happens.
     var onlineChoice by remember { mutableIntStateOf(Prefs.onlineSpeech(ctx)) }
     var askOnline by remember { mutableStateOf(false) }
-    fun mayListenOnline(): Boolean = onDevice || onlineChoice == 1
+    // The age answer, read here and kept in step with the settings screen. Nothing goes online
+    // until it says 13 or over; recognition on the phone itself needs no answer at all.
+    var ageBand by remember { mutableStateOf(Prefs.ageBand(ctx)) }
+    var askAge by remember { mutableStateOf(false) }
+    fun mayListenOnline(): Boolean = onDevice || (ageBand == Age.TEEN && onlineChoice == 1)
 
     fun resetAyah() {
         confirmed = 0
@@ -166,8 +170,10 @@ fun TasmeeScreen(
             if (mayListenOnline()) {
                 source.start()
                 listening = true
-            } else {
+            } else if (ageBand == Age.TEEN) {
                 askOnline = true
+            } else {
+                askAge = true
             }
         } else {
             problem = SpeechProblem.PERMISSION
@@ -185,7 +191,7 @@ fun TasmeeScreen(
             return
         }
         if (!mayListenOnline()) {
-            askOnline = true
+            if (ageBand == Age.TEEN) askOnline = true else askAge = true
             return
         }
         heardLine = ""
@@ -254,21 +260,30 @@ fun TasmeeScreen(
         }
 
         Text(
-            if (onDevice) "التعرّف على الكلام بيتم على الموبايل، من غير نت"
-            else if (onlineChoice == 2) "التسميع بالنت مقفول. الكلام مش بيتبعت لحد."
-            else "الموبايل ده مفيهوش موديل عربي على الجهاز، فالكلام بيتبعت لخدمة التعرّف على الكلام بتاعة الموبايل عشان يتحوّل لنص",
+            when {
+                onDevice -> "التعرّف على الكلام بيتم على الموبايل، من غير نت"
+                ageBand == Age.U13 -> "التسميع بالنت مقفول لأن السن أقل من ١٣: التسجيل بيسيب الموبايل."
+                ageBand != Age.TEEN -> "قبل التسميع بالنت محتاجين نعرف سنك."
+                onlineChoice == 2 -> "التسميع بالنت مقفول. الكلام مش بيتبعت لحد."
+                else -> "الموبايل ده مفيهوش موديل عربي على الجهاز، فالكلام بيتبعت لخدمة التعرّف على الكلام بتاعة الموبايل عشان يتحوّل لنص"
+            },
             color = colors.onSurfaceVariant,
             fontSize = 10.sp
         )
         if (!onDevice) {
             Text(
-                if (onlineChoice == 2) "تشغيل التسميع بالنت" else "ليه؟ اعرف أكتر وغيّر الاختيار",
+                when {
+                    ageBand == Age.U13 -> "ليه؟ السن"
+                    ageBand != Age.TEEN -> "قول سنك الأول"
+                    onlineChoice == 2 -> "تشغيل التسميع بالنت"
+                    else -> "ليه؟ اعرف أكتر وغيّر الاختيار"
+                },
                 color = colors.primary,
                 fontSize = 10.sp,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .clip(RoundedCornerShape(50))
-                    .clickable { askOnline = true }
+                    .clickable { if (ageBand == Age.TEEN) askOnline = true else askAge = true }
                     .padding(horizontal = 4.dp, vertical = 2.dp)
             )
         }
@@ -446,6 +461,36 @@ fun TasmeeScreen(
                     message = "التسميع بالنت مقفول. تقدر تشغّله من تحت أي وقت."
                 }) { Text("مش دلوقتي") }
             }
+        )
+    }
+
+    if (askAge) {
+        AlertDialog(
+            onDismissRequest = { askAge = false },
+            title = { Text("كام سنك؟") },
+            text = {
+                Column {
+                    Text(
+                        "بنسأل عشان «التسميع» بالنت: الصوت بيتسجل وبيتبعت لخدمة التعرّف على الكلام " +
+                            "بتاعة الموبايل عشان يتحوّل لنص. الإجابة بتتخزن على الموبايل بس ومش بتتبعت " +
+                            "لأي حد، وتقدر تغيّرها من إعدادات التطبيق.",
+                        fontSize = 13.sp
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    AgeChoices(onPick = { band ->
+                        ageBand = band
+                        Prefs.setAgeBand(ctx, band)
+                        Prefs.setAgeAsked(ctx, true)
+                        askAge = false
+                        if (band == Age.TEEN) {
+                            if (onlineChoice == 1) beginListening() else askOnline = true
+                        } else {
+                            message = "التسميع بالنت مقفول للسن ده. لو الموبايل فيه موديل عربي، التسميع على الجهاز شغال."
+                        }
+                    })
+                }
+            },
+            confirmButton = {}
         )
     }
 }

@@ -195,6 +195,13 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     adb("shell", "wm", "density")
     splash_check()
+    # The age question comes once, over everything, on a fresh install. This run records it and
+    # skips it: what follows is the app itself, and the tasmee screen asks again when the answer
+    # is the thing that matters.
+    if find("بعدين"):
+        shot("00-age-question")
+        tap("بعدين")
+        time.sleep(1.2)
     shot("01-home")
 
     tap("المزيد", "bottom")

@@ -223,6 +223,13 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
     override fun isOnDevice(): Boolean =
         android.os.Build.VERSION.SDK_INT >= 31 && SpeechRecognizer.isOnDeviceRecognitionAvailable(ctx)
 
+    /**
+     * Until the age question is answered with "13 or over", the words must not leave the phone:
+     * the on-device recognizer is then required, not merely preferred, and a phone without a model
+     * gets no recognizer at all rather than quietly going online.
+     */
+    private val requireOnDevice = !Age.allowsOnline(ctx)
+
     private fun ensure(): SpeechRecognizer? {
         val existing = recognizer
         if (existing != null) return existing
@@ -231,7 +238,12 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
             return null
         }
         return try {
-            SpeechRecognizer.createSpeechRecognizer(ctx).also {
+            val created = if (requireOnDevice && isOnDevice()) {
+                SpeechRecognizer.createOnDeviceSpeechRecognizer(ctx)
+            } else {
+                SpeechRecognizer.createSpeechRecognizer(ctx)
+            }
+            created.also {
                 it.setRecognitionListener(this)
                 recognizer = it
             }
@@ -242,6 +254,10 @@ class AndroidSpeechSource(private val ctx: Context) : SpeechSource, RecognitionL
     }
 
     override fun start() {
+        if (requireOnDevice && !isOnDevice()) {
+            onError?.invoke(SpeechProblem.NO_RECOGNIZER, "التسميع بالنت مش متاح قبل ما نعرف سنك")
+            return
+        }
         val r = ensure()
         if (r == null) {
             onError?.invoke(SpeechProblem.NO_RECOGNIZER, "التعرّف على الكلام مش متاح على الموبايل ده")

@@ -75,6 +75,12 @@ object Prefs {
     // Asked once, before the first time the words would leave the phone, and his answer is kept.
     fun onlineSpeech(ctx: Context): Int = sp(ctx).getInt("online_speech", 0)
     fun setOnlineSpeech(ctx: Context, v: Int) { sp(ctx).edit().putInt("online_speech", v).apply() }
+    // The age answer the online tasmee path depends on: "" = not answered, "u13" = under 13,
+    // "13p" = 13 or over. It stays on this phone and is never sent anywhere.
+    fun ageBand(ctx: Context): String = sp(ctx).getString("age_band", "") ?: ""
+    fun setAgeBand(ctx: Context, v: String) { sp(ctx).edit().putString("age_band", v).apply() }
+    fun ageAsked(ctx: Context): Boolean = sp(ctx).getBoolean("age_asked", false)
+    fun setAgeAsked(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("age_asked", v).apply() }
     fun mushafImmersive(ctx: Context): Boolean = sp(ctx).getBoolean("mushaf_immersive", false)
     fun setMushafImmersive(ctx: Context, v: Boolean) { sp(ctx).edit().putBoolean("mushaf_immersive", v).apply() }
 }

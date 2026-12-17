@@ -172,6 +172,9 @@ fun NoorApp() {
         }
         // التقويم والتقارير open over the whole app, from صفحة المزيد or from the header itself.
         var overlay by remember { mutableStateOf<Overlay?>(null) }
+        // The age question, asked once over everything on the first run. Nothing but the online
+        // tasmee path waits on the answer: the rest of the app opens either way, answered or not.
+        var askAge by remember { mutableStateOf(!Prefs.ageAsked(ctx)) }
         BackHandler(enabled = tab != 0 || overlay != null) {
             if (overlay != null) overlay = null else tab = 0
         }
@@ -232,6 +235,13 @@ fun NoorApp() {
                             Overlay.AboutPage -> AboutScreen(onBack = { overlay = Overlay.SettingsPage })
                             Overlay.LicensesPage -> LicensesScreen(onBack = { overlay = Overlay.SettingsPage })
                         }
+                    }
+                }
+                if (askAge) {
+                    AgeScreen { band ->
+                        if (band != null) Prefs.setAgeBand(ctx, band)
+                        Prefs.setAgeAsked(ctx, true)
+                        askAge = false
                     }
                 }
             }
