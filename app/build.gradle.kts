@@ -56,6 +56,9 @@ android {
             signingConfig = signingConfigs.getByName("stableDebug")
             matchingFallbacks += listOf("release")
             proguardFile("proguard-test-keeps.pro")
+            // The test APK is not what ships: R8 keeps it whole and quiet, so the only thing being
+            // shrunk and obfuscated in this run is the app the tests are testing.
+            testProguardFiles("proguard-test-apk.pro")
         }
     }
     compileOptions {
