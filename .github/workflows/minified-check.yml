@@ -4,6 +4,11 @@ name: Minified check
 # runs the instrumented tests against the same R8 configuration.
 on:
   workflow_dispatch:
+    inputs:
+      tests:
+        description: Comma-separated test classes to run (empty runs the whole suite)
+        required: false
+        type: string
 permissions:
   contents: write
 jobs:
@@ -103,7 +108,7 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           script: |
-            bash tools/r8-tests-run.sh
+            TESTS="${{ inputs.tests }}" bash tools/r8-tests-run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
