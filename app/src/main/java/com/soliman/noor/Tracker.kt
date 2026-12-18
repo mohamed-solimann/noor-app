@@ -184,8 +184,8 @@ object Hijri {
 
 object ArabicDate {
     private val days = listOf("الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت")
-    /** The short form he chose for the strip, in his own spelling: سبت، أحد، ثنين، ثلاث، أربع، خميس، جمعة. */
-    private val short = listOf("أحد", "ثنين", "ثلاث", "أربع", "خميس", "جمعة", "سبت")
+    /** The three-letter form he chose for the strip, in his own spelling: سبت، أحد، إثن، ثلا، أرب، خمي، جمع. */
+    private val short = listOf("أحد", "إثن", "ثلا", "أرب", "خمي", "جمع", "سبت")
     private val months = listOf(
         "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
         "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"

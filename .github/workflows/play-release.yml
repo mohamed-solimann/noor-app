@@ -41,7 +41,18 @@ jobs:
           MASIRA_STORE_PASSWORD: ${{ secrets.MASIRA_STORE_PASSWORD }}
           MASIRA_KEY_PASSWORD: ${{ secrets.MASIRA_KEY_PASSWORD }}
           MASIRA_KEY_ALIAS: ${{ secrets.MASIRA_KEY_ALIAS }}
-        run: gradle bundleRelease --no-daemon
+        run: |
+          set -o pipefail
+          # A 429 or a dropped artifact from Maven Central is not a broken release: ask again.
+          for attempt in 1 2 3; do
+            gradle bundleRelease --no-daemon 2>&1 | tee /tmp/bundle-build.log && exit 0
+            if grep -Eq "429|Could not GET|Could not resolve all" /tmp/bundle-build.log; then
+              echo "----- dependency download failed, attempt $attempt of 3 -----"
+              sleep 25
+            else
+              exit 1
+            fi
+          done
       - name: Check the bundle is signed and report what it is
         run: |
           set -euo pipefail
