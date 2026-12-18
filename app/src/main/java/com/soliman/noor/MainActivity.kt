@@ -319,10 +319,14 @@ fun DayStrip(
                 }
             }
         }
-        if (onWeek != null) {
+        // He did not want the way back on screen while he is on today: it appears only once he has
+        // opened a past day, and disappears again the moment he returns to today.
+        if (onWeek != null && (selected != today || weekOffset > 0)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                TextButton(onClick = { onWeek(weekOffset + 1) }) {
-                    Text("أقدم", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                if (selected != today) {
+                    TextButton(onClick = { onWeek(weekOffset + 1) }) {
+                        Text("أقدم", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
                 }
                 Spacer(Modifier.weight(1f))
                 if (weekOffset > 0) {
