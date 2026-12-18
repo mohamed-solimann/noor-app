@@ -141,7 +141,7 @@ def main():
     # The emulator sometimes raises an ANR for the launcher while the app is starting; it sits on
     # top of everything and swallows the taps below, so it is dismissed before anything else.
     for _ in range(3):
-        if find("isn't responding") or find("Respond"):
+        if find("responding") or find("Respond"):
             tap("Wait")
             time.sleep(1.5)
         else:
