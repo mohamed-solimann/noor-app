@@ -127,6 +127,7 @@ def fatal_since_start():
 
 
 def main():
+    shot_done = False
     adb("logcat", "-c")
     adb("shell", "am", "force-stop", PKG)
     time.sleep(1.2)
@@ -137,10 +138,25 @@ def main():
     say("PASS" if pid else "FAIL",
         f"the minified app is running (pid {pid})" if pid else "the app is not running after launch")
 
-    if find("بعدين"):
-        shot("01-age")
+    # The emulator sometimes raises an ANR for the launcher while the app is starting; it sits on
+    # top of everything and swallows the taps below, so it is dismissed before anything else.
+    for _ in range(3):
+        if find("isn't responding") or find("Respond"):
+            tap("Wait")
+            time.sleep(1.5)
+        else:
+            break
+
+    # The age question comes once, over everything, on a fresh install: answer it, and try again if
+    # the first tap landed on something else.
+    for _ in range(3):
+        if not find("بعدين"):
+            break
+        if not shot_done:
+            shot("01-age")
+            shot_done = True
         tap("بعدين")
-        time.sleep(1.5)
+        time.sleep(1.8)
 
     time.sleep(2)
     home = screen_text()

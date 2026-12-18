@@ -98,6 +98,8 @@ jobs:
           name: release-smoke
           path: shots
       - name: Run the instrumented tests against the minified build
+        # The tests are the other half of the evidence: a smoke failure must not hide them.
+        if: always()
         timeout-minutes: 30
         uses: reactivecircus/android-emulator-runner@v2
         with:
