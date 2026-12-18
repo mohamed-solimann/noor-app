@@ -9,8 +9,8 @@ android {
         applicationId = "com.soliman.masira"
         minSdk = 24
         targetSdk = 36
-        versionCode = 58
-        versionName = "3.9.28"
+        versionCode = 59
+        versionName = "3.9.29"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {
@@ -39,9 +39,23 @@ android {
             signingConfig = signingConfigs.getByName("stableDebug")
         }
         release {
-            isMinifyEnabled = false
+            // Play reported code optimization at 0% and no deobfuscation file with the bundle:
+            // R8 shrinks and optimizes the code, the resources are shrunk with it, and the mapping
+            // file it writes goes up beside the bundle.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (hasUploadKey) signingConfig = signingConfigs.getByName("upload")
+        }
+        // The same R8 run as the bundle that goes to Play, signed with the debug key so it installs
+        // on the emulator. The instrumented tests address the app's own classes by name, so this
+        // variant keeps those names; everything else — shrinking, optimization, resource shrinking
+        // and the mapping file — is the release configuration.
+        create("minified") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("stableDebug")
+            matchingFallbacks += listOf("release")
+            proguardFile("proguard-test-keeps.pro")
         }
     }
     compileOptions {

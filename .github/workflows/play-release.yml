@@ -104,6 +104,25 @@ jobs:
           else
             echo "no merged release manifest found under app/build/intermediates"
           fi
+      # Play flagged this build twice: code optimization at 0%, and no deobfuscation file with the
+      # bundle. Both are checked here from the bundle itself rather than from the build log.
+      - name: Check the bundle is optimized and carries its mapping file
+        run: |
+          set -euo pipefail
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          mapping=app/build/outputs/mapping/release/mapping.txt
+          echo "== the mapping file R8 wrote =="
+          test -s "$mapping" || { echo "R8 wrote no mapping file: the release is not minified"; exit 1; }
+          ls -l "$mapping"
+          wc -l "$mapping"
+          head -12 "$mapping"
+          echo "== the same file inside the bundle (what Play reads as the deobfuscation file) =="
+          unzip -l "$bundle" | grep -i 'BUNDLE-METADATA' || true
+          unzip -p "$bundle" BUNDLE-METADATA/com.android.tools.build.obfuscation/proguard.map > /tmp/proguard.map
+          ls -l /tmp/proguard.map
+          cmp -s "$mapping" /tmp/proguard.map && echo "the bundle carries exactly the mapping R8 wrote"
+          echo "== the dex the bundle ships =="
+          unzip -l "$bundle" | grep -E 'base/dex/.*\.dex' || true
       # The APK keeps the debug signature he has been installing over, so it still updates in place.
       - name: Build the installable APK for him
         run: gradle assembleDebug --no-daemon
@@ -119,6 +138,11 @@ jobs:
           name: installable-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-mapping
+          path: app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
   stage:
     needs: package
     runs-on: ubuntu-latest
@@ -131,6 +155,9 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: installable-apk
+      - uses: actions/download-artifact@v4
+        with:
+          name: play-mapping
       - name: Attach both files to a draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -141,8 +168,10 @@ jobs:
           version=${TAG#v}
           aab="masira-${version}-play.aab"
           apk="noor-${version}-debug.apk"
+          map="masira-${version}-mapping.txt"
           mv app-release.aab "$aab"
           mv app-debug.apk "$apk"
-          sha256sum "$aab" "$apk"
-          gh release create "$TAG" "$aab" "$apk" --verify-tag --draft \
-            --title "Masira $version" --notes "Play bundle and installable APK for Masira $version."
+          mv mapping.txt "$map"
+          sha256sum "$aab" "$apk" "$map"
+          gh release create "$TAG" "$aab" "$apk" "$map" --verify-tag --draft \
+            --title "Masira $version" --notes "Play bundle, its deobfuscation file and the installable APK for Masira $version." 
