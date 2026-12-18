@@ -249,51 +249,88 @@ fun NoorApp() {
     }
 }
 
+/**
+ * The last seven days, and a way further back than that. Tapping a day opens it for logging, which
+ * is what he asked for: a day he forgot to record is still a day he prayed, and the log should be
+ * able to say so afterwards. The dots are that day's five prayers, so the strip reads at a glance.
+ */
 @Composable
-fun WeekStrip(ctx: Context) {
-    val today = Tracker.dayKey(Calendar.getInstance())
-    Row(
-        Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        for (i in 6 downTo 0) {
-            val c = Calendar.getInstance()
-            c.add(Calendar.DAY_OF_MONTH, -i)
-            val key = Tracker.dayKey(c)
-            val done = Tracker.dayDone(ctx, key)
-            val isToday = key == today
-            Surface(
-                modifier = Modifier.weight(1f),
-                shape = RoundedCornerShape(18.dp),
-                color = if (isToday) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface,
-                tonalElevation = 0.dp
-            ) {
-                Column(
-                    Modifier.padding(vertical = 10.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally
+fun DayStrip(
+    ctx: Context,
+    today: String = Tracker.dayKey(Calendar.getInstance()),
+    selected: String = today,
+    weekOffset: Int = 0,
+    onSelect: ((String) -> Unit)? = null,
+    onWeek: ((Int) -> Unit)? = null
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            for (idx in 0 until 7) {
+                val back = (6 - idx) + 7 * weekOffset
+                val c = Calendar.getInstance()
+                c.add(Calendar.DAY_OF_MONTH, -back)
+                val key = Tracker.dayKey(c)
+                val done = Tracker.dayDone(ctx, key)
+                val isToday = key == today
+                val isSelected = key == selected
+                Surface(
+                    modifier = Modifier.weight(1f).clickable(enabled = onSelect != null) { onSelect?.invoke(key) },
+                    shape = RoundedCornerShape(18.dp),
+                    color = when {
+                        isToday -> colors.primary
+                        isSelected -> colors.primaryContainer
+                        else -> colors.surface
+                    },
+                    tonalElevation = 0.dp
                 ) {
-                    Text(
-                        ArabicDate.shortDay(-i),
-                        color = if (isToday) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontSize = 11.sp
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        arabicNum(c.get(Calendar.DAY_OF_MONTH)),
-                        color = if (isToday) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface,
-                        fontSize = 16.sp, fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        repeat(5) { k ->
-                            Box(
-                                Modifier.size(4.dp).clip(CircleShape)
-                                    .background(
-                                        if (k < done) (if (isToday) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.primary)
-                                        else (if (isToday) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceVariant)
-                                    )
-                            )
+                    Column(
+                        Modifier.padding(vertical = 10.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            ArabicDate.shortDay(-back),
+                            color = if (isToday) colors.onPrimary else colors.onSurfaceVariant,
+                            fontSize = 11.sp
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            arabicNum(c.get(Calendar.DAY_OF_MONTH)),
+                            color = if (isToday) colors.onPrimary
+                            else if (isSelected) colors.onPrimaryContainer else colors.onSurface,
+                            fontSize = 16.sp, fontWeight = FontWeight.Bold
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                            repeat(5) { k ->
+                                Box(
+                                    Modifier.size(4.dp).clip(CircleShape)
+                                        .background(
+                                            if (k < done) (if (isToday) colors.onPrimary else colors.primary)
+                                            else (if (isToday) colors.onPrimary.copy(alpha = 0.35f) else colors.surfaceVariant)
+                                        )
+                                )
+                            }
                         }
+                    }
+                }
+            }
+        }
+        if (onWeek != null) {
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                TextButton(onClick = { onWeek(weekOffset + 1) }) {
+                    Text("أقدم", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                }
+                Spacer(Modifier.weight(1f))
+                if (weekOffset > 0) {
+                    TextButton(onClick = { onWeek(weekOffset - 1) }) {
+                        Text("أحدث", color = colors.primary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    }
+                    TextButton(onClick = { onWeek(0) }) {
+                        Text("النهارده", color = colors.onSurfaceVariant, fontSize = 12.sp)
                     }
                 }
             }
@@ -352,7 +389,11 @@ fun HomeScreen(
     val dataV = DataSignal.version
     val points = remember(refresh, dataV) { Tracker.totalPoints(ctx) }
     val streak = remember(refresh, dataV) { Tracker.streak(ctx) }
-    val doneToday = remember(refresh, dataV) { Tracker.dayDone(ctx, today) }
+    // The day the list below is about. It starts on today and moves when he taps the strip, so a
+    // day he forgot to record can be opened and filled in afterwards.
+    var selected by remember { mutableStateOf(today) }
+    var weekOffset by remember { mutableIntStateOf(0) }
+    val doneSelected = remember(refresh, dataV, selected) { Tracker.dayDone(ctx, selected) }
     var editing by remember { mutableStateOf<String?>(null) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
@@ -497,22 +538,42 @@ fun HomeScreen(
             Spacer(Modifier.height(16.dp))
         }
         item {
-            WeekStrip(ctx)
+            DayStrip(
+                ctx = ctx,
+                today = today,
+                selected = selected,
+                weekOffset = weekOffset,
+                onSelect = { selected = it },
+                onWeek = { weekOffset = it }
+            )
             Spacer(Modifier.height(18.dp))
         }
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("الصلوات المفروضة", color = MaterialTheme.colorScheme.onBackground, fontSize = 19.sp, fontWeight = FontWeight.Bold)
                 Spacer(Modifier.weight(1f))
-                Text("${arabicNum(doneToday)}/٥", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+                Text("${arabicNum(doneSelected)}/٥", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+            }
+            if (selected != today) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "بتسجّل يوم ${ArabicDate.full(selected)}",
+                        color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
+                    )
+                    TextButton(onClick = { selected = today; weekOffset = 0 }) {
+                        Text("النهارده", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                    }
+                }
             }
             Spacer(Modifier.height(10.dp))
         }
         items(Tracker.PRAYERS) { entry ->
             val key = entry.first
             val label = entry.second
-            val state = Tracker.get(ctx, today, key)
-            val time = times.firstOrNull { it.name == label }?.text() ?: ""
+            val state = Tracker.get(ctx, selected, key)
+            // A past day's times are not stored, and today's would be a small lie next to it.
+            val time = if (selected == today) times.firstOrNull { it.name == label }?.text() ?: "" else ""
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp).clickable { editing = key },
                 shape = RoundedCornerShape(24.dp),
@@ -578,15 +639,23 @@ fun HomeScreen(
     val editingKey = editing
     if (editingKey != null) {
         val label = Tracker.PRAYERS.first { it.first == editingKey }.second
+        val past = selected != today
         AlertDialog(
             onDismissRequest = { editing = null },
-            title = { Text("سجّل صلاة $label") },
+            title = { Text(if (past) "سجّل صلاة $label · ${ArabicDate.full(selected)}" else "سجّل صلاة $label") },
             text = {
                 Column {
+                    if (past) {
+                        Text(
+                            "اليوم ده فات. اللي هتسجله بيتحسب في النقط والأيام المتتالية زي أي يوم تاني.",
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp
+                        )
+                        Spacer(Modifier.height(8.dp))
+                    }
                     Tracker.STATES.forEach { (st, name) ->
                         Row(
                             Modifier.fillMaxWidth().clickable {
-                                Tracker.log(ctx, today, editingKey, st)
+                                Tracker.log(ctx, selected, editingKey, st)
                                 editing = null
                                 refresh++
                             }.padding(vertical = 12.dp),
@@ -595,7 +664,7 @@ fun HomeScreen(
                             Text(name, color = MaterialTheme.colorScheme.onSurface, fontSize = 16.sp)
                             Spacer(Modifier.weight(1f))
                             if (st > 0) Text("+${arabicNum(Tracker.pointsFor(st))}", color = MaterialTheme.colorScheme.secondary, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                            if (Tracker.get(ctx, today, editingKey) == st) {
+                            if (Tracker.get(ctx, selected, editingKey) == st) {
                                 Spacer(Modifier.width(8.dp))
                                 Icon(Icons.Rounded.Check, null, tint = MaterialTheme.colorScheme.primary)
                             }
@@ -655,7 +724,7 @@ fun MoreScreen(
                 StatCard("آخر ٣٠ يوم", arabicNum(month), "نقطة", Modifier.weight(1f))
             }
             Spacer(Modifier.height(16.dp))
-            WeekStrip(ctx)
+            DayStrip(ctx)
             Spacer(Modifier.height(18.dp))
         }
         item {

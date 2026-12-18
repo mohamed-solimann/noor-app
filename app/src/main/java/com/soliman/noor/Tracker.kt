@@ -199,6 +199,17 @@ object ArabicDate {
         c.add(Calendar.DAY_OF_MONTH, offsetFromToday)
         return days[c.get(Calendar.DAY_OF_WEEK) - 1].take(3)
     }
+    /** A stored day key read back the way he says it: «الأربعاء ١٦ ديسمبر». */
+    fun full(dayKey: String): String {
+        val parts = dayKey.split("-")
+        if (parts.size != 3) return dayKey
+        val c = Calendar.getInstance().apply {
+            set(parts[0].toIntOrNull() ?: return dayKey, (parts[1].toIntOrNull() ?: return dayKey) - 1, parts[2].toIntOrNull() ?: return dayKey)
+        }
+        val d = days[c.get(Calendar.DAY_OF_WEEK) - 1]
+        return "$d ${c.get(Calendar.DAY_OF_MONTH)} ${months[c.get(Calendar.MONTH)]}"
+    }
+
     fun dayNumber(offsetFromToday: Int): Int {
         val c = Calendar.getInstance()
         c.add(Calendar.DAY_OF_MONTH, offsetFromToday)
