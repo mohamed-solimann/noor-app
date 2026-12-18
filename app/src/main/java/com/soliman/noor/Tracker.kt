@@ -184,6 +184,8 @@ object Hijri {
 
 object ArabicDate {
     private val days = listOf("الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت")
+    /** The short form he chose for the strip, in his own spelling: سبت، أحد، ثنين، ثلاث، أربع، خميس، جمعة. */
+    private val short = listOf("أحد", "ثنين", "ثلاث", "أربع", "خميس", "جمعة", "سبت")
     private val months = listOf(
         "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
         "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
@@ -197,7 +199,7 @@ object ArabicDate {
     fun shortDay(offsetFromToday: Int): String {
         val c = Calendar.getInstance()
         c.add(Calendar.DAY_OF_MONTH, offsetFromToday)
-        return days[c.get(Calendar.DAY_OF_WEEK) - 1].take(3)
+        return short[c.get(Calendar.DAY_OF_WEEK) - 1]
     }
     /** A stored day key read back the way he says it: «الأربعاء ١٦ ديسمبر». */
     fun full(dayKey: String): String {

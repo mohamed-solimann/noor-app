@@ -265,8 +265,10 @@ fun DayStrip(
 ) {
     val colors = MaterialTheme.colorScheme
     Column(Modifier.fillMaxWidth()) {
+        // One height for the whole row and one weight per chip: all seven are the same box, so
+        // selecting a day changes its fill and nothing moves or resizes.
         Row(
-            Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            Modifier.fillMaxWidth().height(66.dp).padding(vertical = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
             for (idx in 0 until 7) {
@@ -278,7 +280,8 @@ fun DayStrip(
                 val isToday = key == today
                 val isSelected = key == selected
                 Surface(
-                    modifier = Modifier.weight(1f).clickable(enabled = onSelect != null) { onSelect?.invoke(key) },
+                    modifier = Modifier.weight(1f).fillMaxHeight()
+                        .clickable(enabled = onSelect != null) { onSelect?.invoke(key) },
                     shape = RoundedCornerShape(18.dp),
                     color = when {
                         isToday -> colors.primary
@@ -288,13 +291,19 @@ fun DayStrip(
                     tonalElevation = 0.dp
                 ) {
                     Column(
-                        Modifier.padding(vertical = 10.dp),
+                        Modifier.fillMaxSize().padding(vertical = 6.dp),
+                        verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        // His short names, one line each, sized so the widest of them («خميس»)
+                        // fits the chip without being cut: the label never wraps or ellipsises.
                         Text(
                             ArabicDate.shortDay(-back),
                             color = if (isToday) colors.onPrimary else colors.onSurfaceVariant,
-                            fontSize = 11.sp
+                            fontSize = 10.sp,
+                            maxLines = 1,
+                            softWrap = false,
+                            overflow = TextOverflow.Clip
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
