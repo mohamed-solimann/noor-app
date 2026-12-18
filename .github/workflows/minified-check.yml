@@ -73,7 +73,10 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Run the minified build and use it
+      # The release APK first, in its own boot, so its evidence is uploaded before the slower
+      # instrumented suite runs and cannot be lost to a test that waits.
+      - name: Use the release APK the way a person does
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 33
@@ -83,11 +86,28 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
           script: |
-            bash tools/r8-check.sh
+            bash tools/r8-smoke-run.sh
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: minified-check
+          name: release-smoke
+          path: shots
+      - name: Run the instrumented tests against the minified build
+        timeout-minutes: 30
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
+          script: |
+            bash tools/r8-tests-run.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: minified-tests
           path: shots
       - name: Publish the evidence to a throwaway branch
         if: always()
