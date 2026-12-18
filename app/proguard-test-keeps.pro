@@ -1,18 +1,16 @@
-# Only the minified build that the instrumented tests run against uses this file. Two things are
-# kept here, and neither is in the bundle that goes to Play, which does not read this file.
+# Only the minified build that the instrumented tests run against uses this file. The bundle that
+# goes to Play does not read it.
 #
-# 1. The app's own classes, because the tests address them by name.
+# The app's own classes are kept because the tests address them by name.
 -keep class com.soliman.noor.** { *; }
 #
-# 2. What the instrumentation runner itself needs. The runner and the test code call into libraries
-# the app never touches, so R8 drops those classes from the app and the runner dies with
-# NoClassDefFoundError before a single test runs: androidx.tracing.Trace was the first, kotlin.LazyKt
-# the second. Keeping the libraries whole here ends that game of whack-a-mole; the app's own code
-# and everything it calls is still shrunk, optimized and obfuscated in this variant.
--keep class androidx.test.** { *; }
--keep class androidx.tracing.** { *; }
--keep class androidx.compose.ui.test.** { *; }
--keep class androidx.compose.ui.test.junit4.** { *; }
+# The AndroidX libraries are kept whole because the instrumentation runner and the Compose test rule
+# reach for classes the app itself never touches, and R8 drops those from the app. Each one showed
+# up the same way: NoClassDefFoundError before the test body ran (androidx.tracing.Trace, then
+# kotlin.LazyKt, then androidx.compose.ui.platform.InfiniteAnimationPolicy). Keeping the libraries
+# here ends that. The app's own code and its resources still go through R8 in this variant, and the
+# bundle that ships is a separate, fully obfuscated build that is walked by hand.
+-keep class androidx.** { *; }
 -keep class kotlin.** { *; }
 -keep class kotlinx.** { *; }
 -keep class org.junit.** { *; }
