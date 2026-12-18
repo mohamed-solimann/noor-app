@@ -117,6 +117,13 @@ def playing_for(u):
                 or re.search(r"piid:\d+\s+uid:\s*%s\b" % u, raw))
 
 
+
+def alarm_volume():
+    """STREAM_ALARM, as the device reports it. The preview raises it and puts it back."""
+    raw = adb("shell", "cmd", "media_session", "volume", "--stream", "4", "--get")
+    m = re.search(r"volume is (\d+)\s+in range \[(\d+)\.\.(\d+)\]", raw)
+    return (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
+
 def fatal_since_start():
     raw = adb("logcat", "-d")
     return [l for l in raw.splitlines()
@@ -176,12 +183,20 @@ def main():
     if reached_adhan and tap("صوت المؤذن"):
         time.sleep(1.5)
         shot("03-muezzin")
+        before = alarm_volume()
         if tap("اسمع"):
-            time.sleep(4)
+            time.sleep(3)
             shot("04-adhan-playing")
-            say("PASS" if playing_for(uid()) else "NOTE",
-                "tapping the muezzin's play button started audio in the app" if playing_for(uid())
-                else "the preview tap left no active player in dumpsys audio")
+            after = alarm_volume()
+            # The preview raises the alarm stream and restores it when the clip ends, so a moved
+            # stream is proof the preview path ran even where the emulator has no audio output.
+            if before and after and before[0] != after[0]:
+                say("PASS", f"the preview raised the alarm stream from {before[0]} to {after[0]} of {after[2]}")
+            elif playing_for(uid()):
+                say("PASS", "tapping the muezzin's play button started audio in the app")
+            else:
+                say("NOTE", f"the preview left the alarm stream at {before[0] if before else '?'} "
+                            f"and no active player in dumpsys audio")
             adb("shell", "input", "keyevent", "4")
             time.sleep(1.0)
         else:
