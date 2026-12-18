@@ -95,6 +95,11 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     debugImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+    // The Compose test rule launches androidx.activity.ComponentActivity, which this artifact puts in
+    // the manifest. The minified test build needs the same thing, or the rule cannot resolve the
+    // activity and the two screenshot tests die before their bodies run.
+    "minifiedImplementation"(platform("androidx.compose:compose-bom:2024.06.00"))
+    "minifiedImplementation"("androidx.compose.ui:ui-test-manifest")
     androidTestImplementation("androidx.test:core:1.5.0")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test:runner:1.5.2")
