@@ -1,0 +1,371 @@
+--------- beginning of main
+12-18 18:37:49.079  1074  6294 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.084  1074  6294 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.087  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.097  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.101  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.105  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.108  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.112  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.116  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.119  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.124  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.126  3222  3275 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.136  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.140  1738  2657 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-18 18:37:49.141  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.143  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.153  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.155  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+--------- beginning of system
+12-18 18:37:49.159   485   905 W JobScheduler: Job didn't exist in JobStore: 54a16d9 #u0a119/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:49.163  5917  5917 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-18 18:37:49.174   485   889 W JobScheduler: Job didn't exist in JobStore: 83810aa #u0a119/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:49.178  5917  5917 I PhenotypeBackgroundRecv: Skipping com.google.android.apps.search.assistant.mobile.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-18 18:37:49.180  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.186  1074  6295 W BpBinder: Large outgoing transaction of 323532 bytes, interface descriptor <uncached descriptor>, code 4
+12-18 18:37:49.191  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-18 18:37:49.191  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-18 18:37:49.191  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-18 18:37:49.192  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-18 18:37:49.192  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-18 18:37:49.192  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-18 18:37:49.192  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-18 18:37:49.192  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-18 18:37:49.193  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-18 18:37:49.193  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-18 18:37:49.193  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-18 18:37:49.193  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-18 18:37:49.194  1738  2274 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-18 18:37:49.195  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.195  1738  2274 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-18 18:37:49.203  1738  2273 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 303 seconds.
+12-18 18:37:49.209  1738  2269 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-18 18:37:49.209  1738  2269 I FedAssExpListener: Successfully processed experiments changed.
+12-18 18:37:49.209  1738  2272 I A       : NGA disabled due to not being eligible.
+12-18 18:37:49.210  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.218  1738  2273 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 18:37:49.230  1738  2273 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:49.230  6858  6858 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:37:49.235  6858  6858 I AndroidRuntime: Using default boot image
+12-18 18:37:49.235  6858  6858 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:37:49.239  6858  6858 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:37:49.239  6858  6858 I app_process: Using CollectorTypeCC GC.
+12-18 18:37:49.250  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.250  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.258  1276  1340 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-18 18:37:49.270  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.277  1276  4254 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-18 18:37:49.282  1276  4274 W Icing   : No valid account for uploading user actions
+12-18 18:37:49.288  1276  4274 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:49.294  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-18 18:37:49.295  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.299  5917  5917 I PhenotypeBackgroundRecv: Skipping com.google.android.libraries.search.user#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-18 18:37:49.301  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.308  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.313  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.316  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.318  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.321  3222  3278 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.324  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.327  3222  3275 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.341  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.344  1276  2922 I GmsDebugLogger: [78] 
+12-18 18:37:49.347  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.351  3222  3278 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.361  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.377   485   889 W JobScheduler: Job didn't exist in JobStore: 7adc66f #u0a119/-43 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:49.379  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.381  5917  5917 I PhenotypeBackgroundRecv: Skipping com.google.ar.sceneviewer.android.device#com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-18 18:37:49.404  6858  6858 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:37:49.404  6858  6858 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:37:49.406  1276  4274 W Icing   : No valid account for uploading user actions
+12-18 18:37:49.413  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.415  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.415  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.420  6858  6858 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:49.420  6858  6858 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:49.434  1276  4274 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:49.437  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.443  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.447  6858  6858 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:37:49.447  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.451   485  2552 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:37:49.457   485  2552 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:37:49.457   485  2552 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:37:49.457   485  2552 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:37:49.457   485  2552 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:37:49.458   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:37:49.462   289   289 D Zygote  : Forked child process 6872
+12-18 18:37:49.465  3222  3275 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.469   485   533 I ActivityManager: Start proc 6872:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:37:49.471  6872  6872 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:37:49.471  6872  6872 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:49.471  6872  6872 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:49.471  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.474   383   406 I adbd    : jdwp connection from 6872
+12-18 18:37:49.486  6872  6872 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:37:49.492  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:37:49.493  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:37:49.494  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:37:49.495  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: GmsPipelineLogger Failed to obtain device id [CONTEXT service_id=256 ]
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: java.lang.NullPointerException
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at dhat.y(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at avot.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at avot.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at avor.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:49.497  1276  5450 W GmsPipelineLogger: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:49.503  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.510  6872  6872 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:37:49.510  1276  2922 I ChimeraConfigurator: Detected pending changes for urgent request: []. Pending module sets: container:2318189190800+mlkit.barcode.ui+mlkit.ocr.common+vision.barcode,maps_core:2643207015100800+maps_core,tflite_dynamite:2640104055100800+tflite_dynamite,vision_ocr:2316024025100000+vision.ocr
+12-18 18:37:49.524  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 282712(10MB) AllocSpace objects, 19(552KB) LOS objects, 29% free, 21MB/30MB, paused 17us,29us total 257.550ms
+12-18 18:37:49.526  6872  6872 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:37:49.526  6872  6872 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:37:49.526  6872  6872 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:49.527  6872  6872 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:49.527  6872  6872 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:49.528  6872  6872 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:49.528  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-18 18:37:49.528  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-18 18:37:49.528  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-18 18:37:49.528  6872  6872 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:37:49.528   430  3963 D BufferPoolAccessor2.0: evictor expired: 2, evicted: 0
+12-18 18:37:49.529  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-18 18:37:49.529  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-18 18:37:49.529  6872  6872 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:49.529  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-18 18:37:49.530  6872  6872 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-18 18:37:49.530  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:49.530  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-18 18:37:49.531  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-18 18:37:49.531  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:49.531  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-18 18:37:49.531  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-18 18:37:49.532  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:49.531  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-18 18:37:49.532  6872  6872 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-18 18:37:49.532  1738  2269 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-18 18:37:49.534   439   821 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-18 18:37:49.535  1074  6860 W BpBinder: Large outgoing transaction of 323532 bytes, interface descriptor <uncached descriptor>, code 4
+12-18 18:37:49.542  1738  2273 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 302 seconds.
+12-18 18:37:49.542  1738  2272 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-18 18:37:49.543  1738  2272 I FedAssExpListener: Successfully processed experiments changed.
+12-18 18:37:49.543  1738  2274 I A       : NGA disabled due to not being eligible.
+12-18 18:37:49.543  6872  6872 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:49.543  6872  6872 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:49.543  6872  6872 I MonitoringInstr: newApplication called!
+12-18 18:37:49.544  1738  2273 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-18 18:37:49.545  1276  2922 I DynamiteModule: Considering local module com.google.android.gms.cronet_dynamite:0 and remote module com.google.android.gms.cronet_dynamite:2411
+12-18 18:37:49.545  1276  2922 I DynamiteModule: Selected remote version of com.google.android.gms.cronet_dynamite, version >= 2411
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 18:37:49.546  1738  2273 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:49.556  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.558  1738  1858 I earchbox:search: JIT allocated 57KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.h()
+12-18 18:37:49.562  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.565  1276  4254 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-18 18:37:49.565   779   779 W TouchableRegionManager: onHeadsUpPinnedModeChanged
+12-18 18:37:49.569  1276  1340 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-18 18:37:49.570  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.576  1276  2922 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.dm': No such file or directory
+12-18 18:37:49.585  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.636  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.641  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.646  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.660  1276  5450 W Icing   : No valid account for uploading user actions
+12-18 18:37:49.672  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.699  6872  6872 I MonitoringInstr: Instrumentation started!
+12-18 18:37:49.766   779   779 D CentralSurfaces: Received new disable state: enaihbcrso.qingr (unchanged)
+12-18 18:37:49.774  3222  3266 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.833  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:49.854   366   377 W TransactionTracing: Could not find layer handle 0x7a607844d6d0
+12-18 18:37:49.855   366   377 W TransactionTracing: Could not find layer handle 0x7a607844d6d0
+12-18 18:37:49.855   366   377 W TransactionTracing: Could not find layer handle 0x7a607844d6d0
+12-18 18:37:49.890  1276  1276 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.chimera.container.InitConfigOperation for action com.google.android.gms.chimera.container.CONTAINER_UPDATED (2922) at hhf hkv.c(android.content.Context, hlm, hln, java.lang.String, hey)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):20) waiters=0 in hhf hkv.c(android.content.Context, hlm, hln, java.lang.String, hey) for 311ms
+12-18 18:37:49.900   779   828 D ControlsListingControllerImpl: Unsubscribing callback
+12-18 18:37:49.900   779   828 D ControlsListingControllerImpl: Unsubscribing callback
+12-18 18:37:49.900   779   828 D ControlsListingControllerImpl: Unsubscribing callback
+12-18 18:37:49.908  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-18 18:37:49.908  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.ocr.service.internal.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsInternalApiService }
+12-18 18:37:49.914   366   377 W TransactionTracing: Could not find layer handle 0x7a60784502b0
+12-18 18:37:49.915  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:49.932  6872  6872 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.AboutTest}]
+12-18 18:37:49.933  6872  6872 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:37:49.944  1738  2633 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-18 18:37:49.952  6872  6889 D AndroidJUnitRunner: onStart is called.
+12-18 18:37:49.952  6872  6872 I MonitoringInstr: No JSBridge.
+12-18 18:37:49.956   485  1515 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10174; state: DISABLED
+12-18 18:37:49.957  6872  6889 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.AboutTest]
+12-18 18:37:49.960  6872  6889 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:37:49.963  1276  5450 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:49.963  6872  6889 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:37:49.963  6872  6889 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:37:49.963  6872  6889 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:37:49.963  6872  6889 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:37:49.964  6872  6889 I TestRunner: run started: 1 tests
+12-18 18:37:49.964  6872  6889 I TestRunner: started: contributeOpensAnAddressedMessageOnly(com.soliman.noor.AboutTest)
+12-18 18:37:49.979  6872  6889 I System.out: Contribute intent: mailto:mohamed.solimann01%40gmail.com?subject=%D9%85%D8%B3%D9%8A%D8%B1%D8%A9%20-%20%D9%85%D8%B3%D8%A7%D9%87%D9%85%D8%A9
+12-18 18:37:49.979  6872  6889 I TestRunner: finished: contributeOpensAnAddressedMessageOnly(com.soliman.noor.AboutTest)
+12-18 18:37:49.984  6872  6889 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:37:49.986   485   884 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:37:49.987   485   884 I ActivityManager: Killing 6872:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:37:49.996  6858  6858 I app_process: System.exit called, status: 0
+12-18 18:37:49.996  6858  6858 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:37:50.002   485   531 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.PruneDatabaseJobService in 0ms for mem-pressure-event
+12-18 18:37:50.002   485   531 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.RoutinesJobIntentService in 0ms for mem-pressure-event
+12-18 18:37:50.004   485   531 W ActivityManager: Rescheduling restart of crashed service com.google.android.settings.intelligence/.modules.routines.impl.ComputeNewInferencesJobService in 0ms for mem-pressure-event
+12-18 18:37:50.005   485   532 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10107; state: DISABLED
+12-18 18:37:50.005   485   532 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10107; state: DISABLED
+12-18 18:37:50.005   485   532 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10107; state: DISABLED
+12-18 18:37:50.005   485   532 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10107; state: ENABLED
+12-18 18:37:50.006   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10107; state: ENABLED
+12-18 18:37:50.014   289   289 D Zygote  : Forked child process 6892
+12-18 18:37:50.021   485   533 I ActivityManager: Start proc 6892:com.google.android.settings.intelligence/u0a107 for service {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.routines.impl.PruneDatabaseJobService}
+--------- beginning of kernel
+12-18 18:37:50.227     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-18 18:37:50.230     0     0 I binder  : undelivered transaction 549008, process died.
+12-18 18:37:50.021   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 6872 in 33ms
+12-18 18:37:50.025   485   884 V ActivityManager: Got obituary of 6872:com.soliman.masira
+12-18 18:37:50.030   289   289 I Zygote  : Process 6872 exited due to signal 9 (Killed)
+12-18 18:37:50.035  1276  5450 W Icing   : No valid account for uploading user actions
+12-18 18:37:50.036  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:50.039  1276  2922 I GmsDebugLogger: [73] 1801
+12-18 18:37:50.046  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:50.047  6892  6892 I gs.intelligence: Using CollectorTypeCC GC.
+12-18 18:37:50.047  6892  6892 W gs.intelligence: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:50.047  6892  6892 W gs.intelligence: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:50.050  1276  2922 W ZappDownloader: No successful module downloads for requested features [].
+12-18 18:37:50.052   383   406 I adbd    : jdwp connection from 6892
+12-18 18:37:50.266     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6894 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:37:50.290     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6909 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 18:37:50.087  6892  6892 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10107; state: ENABLED
+12-18 18:37:50.102  1276  2922 I GmsDebugLogger: [30] [VisionOcrDynamite.integ:231602402100000],[VisionBarcode.optional:231818100800],[MapsCoreDynamite.integ:264320701100800],[TfliteDynamiteDynamite.integ:264010405100800],[MlkitOcrCommon.optional:231818100800],[MlkitBarcodeUi.optional:231818100000]
+12-18 18:37:50.103  1276  5450 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:50.096  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:50.120   485   884 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: from pid 6915
+12-18 18:37:50.123  1001  1001 D CarrierSvcBindHelper: onHandleForceStop: [com.soliman.masira]
+12-18 18:37:50.124  1001  1001 D CarrierSvcBindHelper: No carrier app for: 0
+12-18 18:37:50.132  1074  6860 W BpBinder: Large outgoing transaction of 323532 bytes, interface descriptor <uncached descriptor>, code 4
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-18 18:37:50.136  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-18 18:37:50.137  1738  2274 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-18 18:37:50.143  1276  1286 I gle.android.gms: Background young concurrent copying GC freed 165135(7104KB) AllocSpace objects, 105(5164KB) LOS objects, 37% free, 16MB/25MB, paused 24us,16us total 249.664ms
+12-18 18:37:50.146  6892  6892 D nativeloader: Configuring classloader-namespace for other apk /system/framework/org.apache.http.legacy.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/SettingsIntelligenceGooglePrebuilt/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.settings.intelligence
+12-18 18:37:50.148  1276  2922 I ChimeraConfigService: Scheduling checkin for one-off execution between [3300,43201] seconds from now (1797619070148) [CONTEXT service_id=264 ]
+12-18 18:37:50.150  1276  2922 I ChimeraConfigurator: Update complete: success
+12-18 18:37:50.158  1738  2273 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 302 seconds.
+12-18 18:37:50.159  1738  2272 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-18 18:37:50.160  1738  2269 I FedAssExpListener: Successfully processed experiments changed.
+12-18 18:37:50.161  1738  2272 I A       : NGA disabled due to not being eligible.
+12-18 18:37:50.161  1738  2273 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 18:37:50.164  1738  2273 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:50.168  6892  6892 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.extensions.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/SettingsIntelligenceGooglePrebuilt/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.settings.intelligence
+12-18 18:37:50.176  1276  4254 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-18 18:37:50.178  1276  1340 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-18 18:37:50.186  1074  5708 W NetworkScheduler.Filter: Ignored malformed rule: 
+12-18 18:37:50.192  1276  5450 W Icing   : No valid account for uploading user actions
+12-18 18:37:50.197  6892  6892 D nativeloader: Configuring classloader-namespace for other apk /system_ext/framework/androidx.window.sidecar.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/SettingsIntelligenceGooglePrebuilt/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.settings.intelligence
+12-18 18:37:50.206  6892  6892 D nativeloader: Configuring vendor-classloader-namespace for unbundled product apk /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/SettingsIntelligenceGooglePrebuilt/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.settings.intelligence:/product/lib64:/system/product/lib64
+12-18 18:37:50.214  6892  6892 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.settings.intelligence' set to: 'default'
+12-18 18:37:50.217  6892  6892 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.settings.intelligence: false
+12-18 18:37:50.217  6892  6892 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:50.423     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6922 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 18:37:50.218  6892  6892 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:50.218  6892  6892 D NetworkSecurityConfig: No Network Security Config specified, using platform default

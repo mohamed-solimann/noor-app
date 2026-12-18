@@ -1,0 +1,8 @@
+
+com.soliman.noor.RingWidgetShotTest:.
+
+Time: 0.058
+
+OK (1 test)
+
+

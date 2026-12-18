@@ -1,0 +1,1139 @@
+--------- beginning of main
+12-18 18:37:06.993  5340  5445 D CompatibilityChangeReporter: Compat change id reported: 158482162; UID 10120; state: ENABLED
+12-18 18:37:07.000  1074  3643 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-18 18:37:07.000  1074  2835 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-18 18:37:07.000  1276  5354 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-18 18:37:07.007  1276  5354 W ChimeraUtils: Module com.google.android.gms.growth missing resource growth_module_display_name(0)
+12-18 18:37:07.007  5340  5445 I CAR.DRIVINGMODE: DrivingMode Settings Indexed from the location module
+12-18 18:37:07.034  1074  3236 I Herrevad: [128] aqwl.a: updateListenState
+12-18 18:37:07.046  1276  5354 I MobileDataHub: Scheduling periodic tasks
+12-18 18:37:07.046  1276  5354 W MobileDataHub: [Service] appsupload-periodic periodic task disabled
+12-18 18:37:06.772  2610  2610 W binder:2610_4: type=1400 audit(0.0:43): avc: denied { read } for name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=61 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-18 18:37:07.118   485  2073 D ConnectivityService: requestNetwork for uid/pid:10138/1742 activeRequest: null callbackRequest: 129 [NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:37:07.119   485   719 D ConnectivityService: NetReassign [130 : null → 100] [c 0] [a 0] [i 0]
+12-18 18:37:07.127   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-18 18:37:07.127   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-18 18:37:07.127   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-18 18:37:07.127   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=130, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10138 RequestorUid: 10138 RequestorPkg: com.google.android.youtube UnderlyingNetworks: Null] ]
+12-18 18:37:07.130  1498  1498 I PhenotypeModule: PhenotypeModule.receiveBroadcast():373 onReceive() urgent = false
+12-18 18:37:07.130  1498  1498 I PhenotypeModule: PhenotypeModule.maybeFetchAndUpdate():166 maybeFetchAndUpdate: start new task to fetch
+12-18 18:37:07.142  1074  1074 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-18 18:37:07.142  1074  1074 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.instantapps.START pkg=com.google.android.gms }
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: Retrieving snapshot for com.google.android.gms.playlog.uploader failed
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at cfsz.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at bwch.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at bwch.j(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at bwch.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.ClearcutInitChimeraIntentService.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at com.google.android.gms.clearcut.init.DefaultPriorityClearcutInitChimeraIntentService.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:07.163  1276  3058 E PhenotypeFlagCommitter: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:07.179  5340  5440 W SettingsIntentOperation: No accounts
+12-18 18:37:07.187  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:07.203  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 106090(5674KB) AllocSpace objects, 1(44KB) LOS objects, 15% free, 23MB/27MB, paused 17us,55us total 177.979ms
+12-18 18:37:07.212  5570  5570 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:37:07.222  5570  5570 I AndroidRuntime: Using default boot image
+12-18 18:37:07.222  5570  5570 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:37:07.224  5570  5570 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:37:07.224  5570  5570 I app_process: Using CollectorTypeCC GC.
+12-18 18:37:07.229  5340  5440 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-18 18:37:07.248  1276  3058 I LSRModuleInit: Attempting to change container components state to enabled: true [CONTEXT service_id=277 ]
+--------- beginning of system
+12-18 18:37:07.250   485  1235 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.253   485  1235 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.283   485  1235 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.283   485  1235 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.284  1276  5354 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.maps#com.google.android.gms, using defaults.
+12-18 18:37:07.285  1276  5354 I Google Maps Android API: Validating conditions for requesting maps_core feature. [CONTEXT service_id=71 ]
+12-18 18:37:07.285  1276  5354 I Google Maps Android API: Is maps_core feature installed? 1 [CONTEXT service_id=71 ]
+12-18 18:37:07.285  1276  5354 I Google Maps Android API: cutoffSize=2147483648, internalFreeBytes=5352898560
+12-18 18:37:07.285  1276  5354 I Google Maps Android API: Eligible to request maps_core feature. [CONTEXT service_id=71 ]
+12-18 18:37:07.295   485  1235 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.295   485  1235 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.296   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.296   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.311  1276  5362 I GmsDebugLogger: [53] +maps_core:-1
+12-18 18:37:07.325   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.325   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.336   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.336   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.336  1276  3058 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.magictether, using defaults.
+12-18 18:37:07.337  1276  5354 I Google Maps Android API: maps_core feature request succeeded. [CONTEXT service_id=71 ]
+12-18 18:37:07.338   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.338   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.338   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.338   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.339   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.339   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.340  1074  3236 I LSR     : Handling LSR module init in persistent process [CONTEXT service_id=277 ]
+12-18 18:37:07.341   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.341   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.342   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.342   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.348  5570  5570 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:37:07.348  5189  5198 W gs.intelligence: Suspending all threads took: 5.080ms
+12-18 18:37:07.349  1074  3419 I LSR     : No upload requests, reporting should be disabled [CONTEXT service_id=277 ]
+12-18 18:37:07.350  5570  5570 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:37:07.355  1074  3236 I LSR     : Refreshing periodic location reporting state [CONTEXT service_id=277 ]
+12-18 18:37:07.356  5570  5570 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:07.356  5570  5570 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:07.359  1074  5411 I LSR     : No upload requests, reporting should be disabled [CONTEXT service_id=277 ]
+12-18 18:37:07.361  1276  3058 W MagicTether: [MagicTetherInitializer] Invalid account list. [CONTEXT service_id=276 ]
+12-18 18:37:07.363  1276  5354 I MS_Utils: version of com.google.android.apps.maps = 1067529190
+12-18 18:37:07.365   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.365   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.384  5570  5570 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:37:07.385  1074  1074 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.magictether, using defaults.
+12-18 18:37:07.388   485   518 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:37:07.393  1074  3419 I LSR     : Reporting should be enabled: false [CONTEXT service_id=277 ]
+12-18 18:37:07.394  1074  3419 I LSR     : Stopping periodic location reporting [CONTEXT service_id=277 ]
+12-18 18:37:07.394   485   518 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:37:07.398   485   518 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:37:07.398   485   518 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:37:07.398   485   518 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:37:07.398   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:37:07.402  5340  5440 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.personalsafety, using defaults.
+12-18 18:37:07.406   289   289 D Zygote  : Forked child process 5594
+12-18 18:37:07.408   485   533 I ActivityManager: Start proc 5594:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:37:07.419  5594  5594 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:37:07.420  5594  5594 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:07.420  5594  5594 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:07.434  1074  3419 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-18 18:37:07.452  5594  5594 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:37:07.474  1276  5362 I MS_RegisterService: Tachyon host: www.google.com, Tachyon port: 443
+12-18 18:37:07.478   383   406 I adbd    : jdwp connection from 5594
+12-18 18:37:07.510  1074  1083 I .gms.persistent: Compiler allocated 4811KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, dhlq, boolean, edam)
+12-18 18:37:07.532  1276  5354 I MdiSyncModule: initializing module...
+12-18 18:37:07.534  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-18 18:37:07.534  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-18 18:37:07.534  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-18 18:37:07.534  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-18 18:37:07.534  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-18 18:37:07.535  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-18 18:37:07.536  1738  2652 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-18 18:37:07.536  1738  2652 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-18 18:37:07.536  1738  2652 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-18 18:37:07.550  1276  1276 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-18 18:37:07.551  1276  1276 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-18 18:37:07.551  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:37:07.551  1276  1276 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-18 18:37:07.554  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:37:07.554  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:37:07.558   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.558   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.559   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.559   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.559   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.559   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.559   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.559   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.560   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.560   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.560   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.560   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.560   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.560   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.560   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.560  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:37:07.560   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.563   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.564   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.567  1276  5362 I MS_RegUtils: checking registration with Lighter
+12-18 18:37:07.568  5594  5594 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:37:07.579   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.579   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.580   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.580   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.583  1276  3058 W MDM     : [113] aywf.d: Q+ devices does not need device admin.
+12-18 18:37:07.584   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.584   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.585   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.585   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.586  1276  4994 I MlBenchmarkInstaller: Intent: android.intent.action.BOOT_COMPLETED [CONTEXT service_id=340 ]
+12-18 18:37:07.587  1276  4994 I MlBenchmarkInstaller: onInitRuntimeState(), intent action=android.intent.action.BOOT_COMPLETED [CONTEXT service_id=340 ]
+12-18 18:37:07.588  1276  5354 I MdiSyncModule: module initialization completed
+12-18 18:37:07.589   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.589   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.590   485  1983 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.590   485  1983 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.591   485  1983 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.591   485  1983 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.592   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.592   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.595  1276  4994 I MlBenchmarkInstaller: Feature is disabled. [CONTEXT service_id=340 ]
+12-18 18:37:07.598  1276  1276 I MlBenchmarkInstaller: Feature unrequest success = true [CONTEXT service_id=340 ]
+12-18 18:37:07.601  5594  5594 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:37:07.601  5594  5594 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:37:07.602  5594  5594 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:07.602  1276  4994 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-18 18:37:07.604  5594  5594 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:07.605  5594  5594 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:07.605  5594  5594 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:07.606  5594  5594 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:37:07.606  5594  5594 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:07.606  5594  5594 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:07.608  1276  5354 W ChimeraUtils: Module com.google.android.gms.mobiledataplan missing resource null(0)
+12-18 18:37:07.610  1738  2269 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 344 seconds.
+12-18 18:37:07.614   485   519 D CompatibilityChangeReporter: Compat change id reported: 161252188; UID 10107; state: DISABLED
+12-18 18:37:07.614  1276  4994 I NearbyDiscovery: Trigger rescan contextual cards [CONTEXT service_id=265 ]
+12-18 18:37:07.614  1738  2269 I BlobLobber: Canceling downloads: []
+12-18 18:37:07.618  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:07.618  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:07.619  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:07.620  5594  5594 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:07.623  5594  5594 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:07.624  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task BLOBLOBBER_SYNC.
+12-18 18:37:07.625   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.625  1276  4994 I NearbyDiscovery: FastPair: HeadsetPieceImage, grant permission files:0 [CONTEXT service_id=265 ]
+12-18 18:37:07.626   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.627  5594  5594 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:07.627  5594  5594 I MonitoringInstr: newApplication called!
+12-18 18:37:07.632   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.633   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.633  1738  2272 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-18 18:37:07.633  1738  2272 I FedAssExpListener: Successfully processed experiments changed.
+12-18 18:37:07.634   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.634  1738  2269 I ModelDownloadListener: Schdedule model download
+12-18 18:37:07.634   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.634   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.635   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.635  1276  4994 I NearbyFastPair: onInitRuntimeState isEnableWearableListener: false [CONTEXT service_id=265 ]
+12-18 18:37:07.640  5594  5594 I MonitoringInstr: Instrumentation started!
+12-18 18:37:07.644  5594  5594 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.MidnightRolloverTest}]
+12-18 18:37:07.648  1074  1074 I NearbySharing: ReceiveSurfaceService started [CONTEXT service_id=194 ]
+12-18 18:37:07.648  1276  3058 I NearbySharing: Runtime state initialization complete. Sharing is enabled. [CONTEXT service_id=194 ]
+12-18 18:37:07.649  1276  3058 W libc    : Access denied finding property "ro.hardware.chipname"
+12-18 18:37:07.649  1276  4247 I NearbySharing: onBindSlice failed since shareTargets is empty [CONTEXT service_id=194 ]
+12-18 18:37:07.651  1276  4247 I NearbySharing: Granted slice and Uri permissions to android [CONTEXT service_id=194 ]
+12-18 18:37:07.652  1276  3058 W ChipsetHelper: Unknown chipset! [CONTEXT service_id=301 ]
+12-18 18:37:07.652  1276  3058 I NnApiDriverManager: Registering application with chipset 'unknown' [CONTEXT service_id=301 ]
+12-18 18:37:07.653  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPDATE_HOTWORD_MODELS.
+12-18 18:37:07.653  5594  5594 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:37:07.655  1738  2273 I A       : NGA disabled due to not being eligible.
+12-18 18:37:07.655  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.657  1276  4994 I NearbyFastPair: FastPairInitIntentOperation: check the Footprints sync tasks. [CONTEXT service_id=265 ]
+12-18 18:37:07.657  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.658  1276  4994 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_PERIODIC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-18 18:37:07.658  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.658  1276  4994 I NearbyFastPair: TSS cancel footprints recon sync [CONTEXT service_id=265 ]
+12-18 18:37:07.659  1276  4994 I NearbyFastPair: TaskSchedulerUtils cancelTask TAG_FOOTPRINTS_RECON_SYNC_SCHEDULE success. [CONTEXT service_id=265 ]
+12-18 18:37:07.660  1276  4994 I NearbyFastPair: TSS scheduleFootprintsOneOffSync: not enable [CONTEXT service_id=265 ]
+12-18 18:37:07.660  1276  3058 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-18 18:37:07.661  1276  3058 D EGL_emulation: eglCreateContext: 0x7abda4673790: maj 3 min 0 rcv 3
+12-18 18:37:07.662  1738  2640 I ModelDownloadController: requestHotwordModelUpdate modelType-2 modelLocale-en-US
+12-18 18:37:07.665  1276  3058 D EGL_emulation: eglMakeCurrent: 0x7abda4673790: ver 3 0 (tinfo 0x7abfc65b8100) (first time)
+12-18 18:37:07.667  1738  2640 I A       : New OK_HEY model config map hash: reinitializing config map.
+12-18 18:37:07.668  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.668  1276  3058 I NnApiDriverManager: Registering application with GPU 'Android Emulator OpenGL ES Translator (Google SwiftShader)' by 'Google (Google Inc.)' [CONTEXT service_id=301 ]
+12-18 18:37:07.669  1738  2640 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:07.669  1738  2640 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.669  1738  2640 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:07.670   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.670   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.670  1738  2640 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:07.670  1738  2640 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:07.670  1738  2640 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.670  1738  2640 I ModelDownloadController: #maybeDownloadHotwordModelWithMDD with locale: en-US, modelType: 2.
+12-18 18:37:07.671   485   518 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.671   485   518 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.672  1074  1305 W BpBinder: Large outgoing transaction of 322252 bytes, interface descriptor <uncached descriptor>, code 4
+12-18 18:37:07.672   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.672   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.673  5594  5617 D AndroidJUnitRunner: onStart is called.
+12-18 18:37:07.673   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.673   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.674  1074  5411 I TetheringManager: registerTetheringEventCallback:com.google.android.gms
+12-18 18:37:07.676  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.676  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.678   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.678   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.678  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.playlog.uploader [CONTEXT service_id=51 ]
+12-18 18:37:07.679  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.679  1738  2640 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:07.679  1738  2640 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:07.679  1738  2640 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:07.680   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.680   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.680  1738  2640 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:07.680  1738  2640 I A       : Adding from config to map. Locale: ro-RO modelPrefix: okgoogle Location:b051c93dce7bb4dcb5d9ddcbbb2ca760Test isSpeakerIdSupported: false
+12-18 18:37:07.680  1738  2640 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:07.681  1738  2640 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okg, raw locale: en-US, locale: en-US
+12-18 18:37:07.682   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.682   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.683   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.683   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.683  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.684   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.684   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.686  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.687   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.687   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.687  1738  2640 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:07.687  1738  2640 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.688  1738  2640 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:07.688  1738  2640 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:07.688  1738  2640 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:07.688  1738  2640 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.688  1738  2640 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-18 18:37:07.689  1738  2640 I A       : Using proto config with mendel
+12-18 18:37:07.691  1738  2640 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:07.691  1738  2640 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.691  1738  2640 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:07.691  1738  2640 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:07.691  1738  2640 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:07.692  1738  2640 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:07.692  1738  2640 I HotwordModelPopulator: #updateHotwordFileGroup group name: hotword_model_en-US_okhey, raw locale: en-US, locale: en-US
+12-18 18:37:07.693   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.693   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.709  1074  5411 W MagicTether: [TetherListenerService] Invalid account list. [CONTEXT service_id=276 ]
+12-18 18:37:07.717  5594  5594 I MonitoringInstr: No JSBridge.
+12-18 18:37:07.721  1276  1340 I LT_StubFactory: tachyonHostName = instantmessaging-pa.googleapis.com and tachyonPortNumber = 443
+12-18 18:37:07.722  1276  5450 I LSR     : Empty geofences. [CONTEXT service_id=277 ]
+12-18 18:37:07.722  5594  5617 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.MidnightRolloverTest]
+12-18 18:37:07.723  5594  5617 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:37:07.725  5594  5617 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:37:07.725  5594  5617 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:37:07.725  5594  5617 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:37:07.725  5594  5617 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:37:07.726  5594  5617 I TestRunner: run started: 1 tests
+12-18 18:37:07.727  5594  5617 I TestRunner: started: nothingOfYesterdaySurvivesMidnight(com.soliman.noor.MidnightRolloverTest)
+12-18 18:37:07.719  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:07.741  5594  5617 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10174; state: ENABLED
+12-18 18:37:07.741   485   518 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10174; state: ENABLED
+12-18 18:37:07.753   485  1691 D CompatibilityChangeReporter: Compat change id reported: 226439802; UID 10174; state: DISABLED
+12-18 18:37:07.754  1276  5355 W PeoplePU: getServiceInfo failed.
+12-18 18:37:07.754  1276  5355 W PeoplePU: android.content.pm.PackageManager$NameNotFoundException: ComponentInfo{com.google.android.gms/com.google.android.gms.people.sync.focus.ContactsSyncAdapterService}
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:613)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at android.app.ApplicationPackageManager.getServiceInfo(ApplicationPackageManager.java:596)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at com.google.android.gms.people.sync.focus.ContactsSyncIntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):43)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:07.754  1276  5355 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:07.755  1276  5355 I FSA2_ContactsSyncIntentOp: Sync is disabled. Skip prepareToSync
+12-18 18:37:07.757   485   518 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10174; state: ENABLED
+12-18 18:37:07.759   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:07.760   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Thu Jan 01 00:00:00 UTC 1970 (0)}], now=Fri Dec 18 18:37:07 UTC 2026 (1797619027760), nextUserAlarmTime=Sat Dec 19 03:12:00 UTC 2026 (1797649920000)
+12-18 18:37:07.760   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:07.760   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m52s240ms, now=Fri Dec 18 18:37:07 UTC 2026 (1797619027760)
+12-18 18:37:07.763   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:07.763   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:12:00 UTC 2026 (1797649920000)}], now=Fri Dec 18 18:37:07 UTC 2026 (1797619027763), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:07.763   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:07.763   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m52s237ms, now=Fri Dec 18 18:37:07 UTC 2026 (1797619027763)
+12-18 18:37:07.775  1276  5354 W PeoplePU: getComponentEnabledSetting failed.
+12-18 18:37:07.775  1276  5354 W PeoplePU: java.lang.IllegalArgumentException: Unknown component: ComponentInfo{com.google.android.syncadapters.contacts/com.google.android.syncadapters.contacts.ProxyGalProvider}
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.os.Parcel.createExceptionOrNull(Parcel.java:3015)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.os.Parcel.createException(Parcel.java:2995)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2978)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.os.Parcel.readException(Parcel.java:2920)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.content.pm.IPackageManager$Stub$Proxy.getComponentEnabledSetting(IPackageManager.java:5916)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.app.ApplicationPackageManager.getComponentEnabledSetting(ApplicationPackageManager.java:3068)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at bvox.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at buru.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.google.android.gms.people.api.init.PeopleModuleInitIntentOperation.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at zdm.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.google.android.chimera.IntentOperation.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at zhv.onHandleIntent(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at hjm.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at hjl.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):11)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:07.775  1276  5354 W PeoplePU: Caused by: android.os.RemoteException: Remote stack trace:
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSettingInternal(ComputerEngine.java:5234)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.android.server.pm.ComputerEngine.getComponentEnabledSetting(ComputerEngine.java:5216)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.android.server.pm.IPackageManagerBase.getComponentEnabledSetting(IPackageManagerBase.java:387)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at android.content.pm.IPackageManager$Stub.onTransact(IPackageManager.java:2953)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 	at com.android.server.pm.PackageManagerService$IPackageManagerImpl.onTransact(PackageManagerService.java:5980)
+12-18 18:37:07.775  1276  5354 W PeoplePU: 
+12-18 18:37:07.778  1276  3058 I Pay     : Closed loop HCE not migrated and campus id not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:07.782  1276  1340 D LT_OkHttpChannelBuilder: Using Spatula header keyless authentication.
+12-18 18:37:07.744  1074  2780 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-18 18:37:07.801  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-18 18:37:07.801  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-18 18:37:07.822  1276  1340 E enyj    : *~*~*~ Previous channel {0} was not shutdown properly!!! ~*~*~*
+12-18 18:37:07.822  1276  1340 E enyj    :     Make sure to call shutdown()/shutdownNow() and wait until awaitTermination() returns true.
+12-18 18:37:07.822  1276  1340 E enyj    : java.lang.RuntimeException: ManagedChannel allocation site
+12-18 18:37:07.822  1276  1340 E enyj    : 	at enyi.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at enyj.<init>(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at enyh.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):21)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at enqe.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at abxw.H(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at abxw.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at cdbp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at cdav.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at cdav.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at zcr.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:07.822  1276  1340 E enyj    : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:07.832  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:07.832  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:07.833  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:07.837  1276  5354 I PeopleGalProvider: Gal directories started.
+12-18 18:37:07.837  1276  5354 I PeopleGalProvider: Method 1 completed.
+12-18 18:37:07.837  1276  5354 I PeopleGalProvider: Method 1 finished successfully.
+12-18 18:37:07.844   974   974 D BluetoothPbapService:  onChange on contact uri 
+12-18 18:37:07.846  1276  5354 I GalProviderController: setting component enabled=1 for com.google.android.gms.people.service.galprovider.PeopleGalProvider
+12-18 18:37:07.848   485   518 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:07.849   485   518 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:07.850  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:07.851  1276  5354 I GalProviderController: Setting component enabled succeeds.
+12-18 18:37:07.856  1276  5354 I PeopleGalProvider: Gal directories started.
+12-18 18:37:07.856  1276  5354 I PeopleGalProvider: Method 1 completed.
+12-18 18:37:07.856  1276  5354 I PeopleGalProvider: Method 1 finished successfully.
+12-18 18:37:07.865  1276  5354 I DeletedNullContactsCleanup: Scheduling the service.
+12-18 18:37:07.867  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:07.869  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:07.877  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:07.882  1074  3559 D TrafficStats: tagSocket(266) with statsTag=0x1203, statsUid=10120
+12-18 18:37:07.884  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:07.888   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:07.888   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:07 UTC 2026 (1797619027888), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:07.888   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:07.888   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m52s112ms, now=Fri Dec 18 18:37:07 UTC 2026 (1797619027888)
+12-18 18:37:07.893  1276  5354 I BackupAndSyncValidation: Scheduling the service.
+12-18 18:37:07.894  1276  1340 D LT_LitBstrpCntrl: Initializing BootstrapController Instance
+12-18 18:37:07.897  1276  5362 W gle.android.gms: Long monitor contention with owner highpool[0] (1340) at cooe cooe.a(android.content.Context)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2) waiters=0 in cooe cooe.a(android.content.Context) for 325ms
+12-18 18:37:07.907   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:37:07.908   974   974 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 18:37:07.908   974   974 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-18 18:37:07.912   779   779 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-18 18:37:07.913   485   485 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@Acs
+12-18 18:37:07.914  5132  5416 I PermissionControllerServiceImpl: Updating user sensitive for uid 10120
+12-18 18:37:07.914   485   598 I RoleService: Granting default roles...
+12-18 18:37:07.919  1001  1001 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-18 18:37:07.920  3222  3290 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of atsi@7b223fb
+12-18 18:37:07.923  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:07.924  1001  1001 D CarrierSvcBindHelper: No carrier app for: 0
+12-18 18:37:07.925  1276  2912 I PeopleGalProvider: Gal directories started.
+12-18 18:37:07.927  1276  2912 I PeopleGalProvider: Method 1 completed.
+12-18 18:37:07.940   974  5633 D BluetoothPbapUtils: primaryVersionCounter = 0, secondaryVersionCounter=0
+12-18 18:37:07.942  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:07.944  1276  2912 I PeopleGalProvider: Method 1 finished successfully.
+12-18 18:37:07.946  4074  5642 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-18 18:37:07.953  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:07.953  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:07.954  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:07.954  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:07.962   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:07.962   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:07 UTC 2026 (1797619027962), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:07.962   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:07.962   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m52s38ms, now=Fri Dec 18 18:37:07 UTC 2026 (1797619027962)
+12-18 18:37:07.963  1001  1001 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-18 18:37:07.975  5132  5158 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-18 18:37:07.989   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:07.989   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:07 UTC 2026 (1797619027989), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:07.989   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:07.990   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m52s11ms, now=Fri Dec 18 18:37:07 UTC 2026 (1797619027989)
+12-18 18:37:08.043   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.043   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028043), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.043   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.043   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s957ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028043)
+12-18 18:37:08.048  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.048  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.058  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.058  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.058  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.059  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.060  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.060  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.083  1276  5354 I PeopleInitIntentOp: Not initializing debuggability [CONTEXT service_id=5 ]
+12-18 18:37:08.094  1276  4994 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.personalsafety, using defaults.
+12-18 18:37:08.095   485  1235 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.095   485  1235 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.101   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.101   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028101), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.101   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.101   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s899ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028101)
+12-18 18:37:08.108   485  1934 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.108   485  1934 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.109  1276  4994 W ChimeraUtils: Module com.google.android.gms.phonesky_recovery missing resource null(0)
+12-18 18:37:08.110  1276  4994 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.phonesky_recovery, using defaults.
+12-18 18:37:08.137  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.137  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.149   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.149   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028149), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.149   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.150   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s851ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028149)
+12-18 18:37:08.156  1738  2633 W MDD     : MDDManager Failed to init shared file metadata.
+12-18 18:37:08.157  1738  2365 I ModelDownloadController: Hotword models associated with downloaded MDD filegroups: [], pending groups: []
+12-18 18:37:08.168   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.169   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028168), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.169   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.169   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s832ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028168)
+12-18 18:37:08.184  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.191  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.191  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.195   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.195   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028195), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.195   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.195   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s805ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028195)
+12-18 18:37:08.210   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.210   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028210), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.210   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.210   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s790ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028210)
+12-18 18:37:08.222  1074  1074 I MagicTether: [AutoDisconnectIntentOperation] Canceling task. [CONTEXT service_id=276 ]
+12-18 18:37:08.226   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.226   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028226), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.226   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.226   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s774ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028226)
+12-18 18:37:08.244   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.244   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028244), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.244   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.244   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s756ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028244)
+12-18 18:37:08.260   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.260   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028260), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.260   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.261   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s740ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028260)
+12-18 18:37:08.278  1074  3236 I MagicTether: [AutoDisconnectIntentOperation] Canceling task. [CONTEXT service_id=276 ]
+12-18 18:37:08.286   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.286   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028286), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.286   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.286   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s714ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028286)
+12-18 18:37:08.301   953   960 I rkstack.process: Background young concurrent copying GC freed 31560(2296KB) AllocSpace objects, 0(0B) LOS objects, 46% free, 2741KB/5080KB, paused 44us,8us total 177.866ms
+12-18 18:37:08.305  1074  1074 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.pseudonymous.service.START pkg=com.google.android.gms }
+12-18 18:37:08.322  1074  5508 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-18 18:37:08.333  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.333  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.334  1738  2633 I ModelDownloadController: Fetching and maybe downloading FileGroup with name: hotword_model_en-US_okhey, locale: en-US
+12-18 18:37:08.335  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.335  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.335  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.335  1738  2633 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:08.335  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.335  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.335  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.335  1738  2633 I A       : Adding from config to map. Locale: ro-RO modelPrefix: okgoogle Location:b051c93dce7bb4dcb5d9ddcbbb2ca760Test isSpeakerIdSupported: false
+12-18 18:37:08.336  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.337  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.337  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.337  1738  2633 I A       : Using proto config with mendel
+12-18 18:37:08.337  1738  2633 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:08.337  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.337  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.337  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.337  1738  2633 I A       : Adding from config to map. Locale: ro-RO modelPrefix: okgoogle Location:b051c93dce7bb4dcb5d9ddcbbb2ca760Test isSpeakerIdSupported: false
+12-18 18:37:08.338  1738  2633 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:08.338  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.339  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.339  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.340  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.341  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.341  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.344  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:08.347  1276  4994 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.vision, using defaults.
+12-18 18:37:08.360  1276  5636 W gle.android.gms: Long monitor contention with owner LIT-UnlimitedExecutor #2 (5638) at android.database.sqlite.SQLiteDatabase android.database.sqlite.SQLiteOpenHelper.getWritableDatabase()(SQLiteOpenHelper.java:316) waiters=1 in android.database.sqlite.SQLiteDatabase android.database.sqlite.SQLiteOpenHelper.getWritableDatabase() for 354ms
+12-18 18:37:08.361  1276  5636 D LT_PhenotypeApiImplV12: Retrieve experiment configurations
+12-18 18:37:08.365  5594  5617 D CompatibilityChangeReporter: Compat change id reported: 210923482; UID 10174; state: ENABLED
+12-18 18:37:08.372  1276  5362 I GmsDebugLogger: [53] +mlkit.barcode.ui:0
+12-18 18:37:08.383  1074  1305 I HeterodyneSyncScheduler: Scheduling Phenotype for a PhenotypeSyncImmediately(8, com.google.android.apps.messaging.auto#com.google.android.apps.messaging) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+12-18 18:37:08.425  1074  3529 I Nearby  : is blocked device type false, isAuto=false, isIot=false, isLatchsky=false, isChinaWearable=false, isTv=false, isWearable=false (supportWearOs=false), isChromeOsDevice=false (supportChromeOs=false) [CONTEXT service_id=49 ]
+12-18 18:37:08.427  1738  2273 E HotwordModelPopulator: Failed to add hotword file group for 'hotword_model_en-US_okg' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:08.431   288  5660 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10120 0}
+12-18 18:37:08.431   485  2072 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.googlequicksearchbox; callingUid: 10119; uidState: BTOP; intent: Intent { cmp=com.google.android.googlequicksearchbox/com.google.android.libraries.mdi.download.foreground.sting.ForegroundDownloadService (has extras) }; code:ACTIVITY_STARTER; tempAllowListReason:<broadcast:1000:android.intent.action.BOOT_COMPLETED,reason:,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:31; callerTargetSdkVersion:31; startForegroundCount:0; bindFromPackage:null]
+12-18 18:37:08.439  1074  3529 I NearbyDiscovery: DiscoveryController, showNotification, itemSize=0 [CONTEXT service_id=265 ]
+12-18 18:37:08.440  1074  3529 I NearbyDiscovery: Show notifications: 0 total, no changes since last shown, no-op. [CONTEXT service_id=265 ]
+12-18 18:37:08.443  1074  5411 I NearbyShared: FastPairSlice: enableBindServiceForDiscoveryItem called, isBind = false
+12-18 18:37:08.445   288  5662 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-18 18:37:08.445   288  5662 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7815c9233c10
+12-18 18:37:08.446   288  5662 I resolv  : doQuery: rcode=0, ancount=8, return value=168
+12-18 18:37:08.449   288  5661 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-18 18:37:08.449   288  5661 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7815d9238490
+12-18 18:37:08.449   288  5661 I resolv  : doQuery: rcode=0, ancount=8, return value=264
+12-18 18:37:08.450  1276  5357 D TrafficStats: tagSocket(135) with statsTag=0x30000408, statsUid=-1
+12-18 18:37:08.458  1276  2912 I FastPair: ServiceBindHelper.onSlicePinned, slice already pinned, uri = content://com.google.android.gms.nearby.fastpair/method_bind_service_for_discovery_item?is_bind=false
+12-18 18:37:08.462  1738  2274 E HotwordModelPopulator: Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:08.465  1276  5357 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-18 18:37:08.466  1074  3181 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
+12-18 18:37:08.467  1276  5357 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:08.467  1276  5357 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:08.469  1738  2273 E HotwordModelPopulator: Failed to add hotword file group for 'hotword_model_en-US_okhey' from location: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:08.486  1074  5407 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-18 18:37:08.501  1074  1074 I rcs     : [RcsBindingManager] Checking if we should rebind to previous service. Attempt 0
+12-18 18:37:08.501  1074  1074 I rcs     : [RcsBindingManager] No valid settings for binding.
+12-18 18:37:08.508  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.508  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.508  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.509  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.509  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.509  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.509  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.510  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.510  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.510  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.510  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.510  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.511  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.511  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.511  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:08.511  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:08.512  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.513  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.514  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.514  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.514  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.515  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.515  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.520  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.521  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.521  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.522  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.522  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.523  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.525  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.526  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:08.526  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:08.566  3222  3539 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-18 18:37:08.573  1074  5616 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-18 18:37:08.573  1074  1332 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-18 18:37:08.573   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.573   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.588  3222  3285 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-18 18:37:08.608  1276  5362 I AlarmManager: setExactAndAllowWhileIdle [name: RemindersNSREFRESH_TIME_REMINDERS_ALARM type: 0 triggerAtMillis: 1797638400000]
+12-18 18:37:08.609   485  1088 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10120; state: ENABLED
+12-18 18:37:08.610   485  1088 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10120; state: ENABLED
+12-18 18:37:08.611  1276  5354 D ActivityThread: Loading provider com.google.android.gms.reminders: com.google.android.gms.reminders.provider.RemindersProvider
+12-18 18:37:08.618  1276  4994 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.geller.GellerCleanupService.GellerCleanup is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-18 18:37:08.641  1738  2640 D t       : Starting download: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:08.642  1738  2640 V t       : Is http uri, downloading (uri: https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data)
+12-18 18:37:08.686  5360  5371 W System  : A resource failed to call AbstractCursor.close. 
+12-18 18:37:08.688   485   485 W NotificationHistory: Attempted to add notif for locked/gone/disabled user 0
+12-18 18:37:08.690  1597  2007 W AiAiEcho: SmartspaceNotificationPredictor no parser can handle this notification or notification is invalid
+12-18 18:37:08.702  5340  5421 W IndexableItem: info is null [CONTEXT service_id=231 ]
+12-18 18:37:08.705  1276  3058 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-18 18:37:08.705  1276  3058 W Pay     : [eMoney txn sync] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-18 18:37:08.710  5189  5338 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:08.712  5189  5338 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:08.713  5189  5338 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:08.717  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 84100(3574KB) AllocSpace objects, 7(356KB) LOS objects, 7% free, 25MB/27MB, paused 26.585ms,18us total 979.961ms
+12-18 18:37:08.733   779   824 D EGL_emulation: app_time_stats: avg=2555.75ms min=138.62ms max=4972.89ms count=2
+12-18 18:37:08.793  1074  3181 W GLSUser : [DeviceKeyStore] Cannot load key: Device key file not found.
+12-18 18:37:08.795  1276  1276 D LT_ClntIntrcptrFctryV12: Spatula header: CjYKFmNvbS5nb29nbGUuYW5kcm9pZC5nbXMaHFdPSEVFejkwUWV3OUxDY0NjS0ZJQXRwSHVnND0YmZ+Fidumg6k7
+12-18 18:37:08.824  1074  1332 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-18 18:37:08.826  1276  3058 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-18 18:37:08.826  1276  3058 W Pay     : [eMoney card recovery task] exiting without init: active tapandpay account not found! [CONTEXT service_id=198 ]
+12-18 18:37:08.827  1276  3058 I Pay     : Requested check of feature migrations. [CONTEXT service_id=198 ]
+12-18 18:37:08.828  1276  3058 I Pay     : Closed loop HCE not migrated or access is not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:08.838  1276  3058 W Pay     : Mdl not supported. Not triggering periodic MSO refresh task. [CONTEXT service_id=198 ]
+12-18 18:37:08.846  1276  3058 I Pay     : Requested immediate check to see whether to show pay module downloading complete notification. [CONTEXT service_id=198 ]
+12-18 18:37:08.848   485  1934 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.848   485  1934 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.848   430  3137 D NuPlayerDriver: NuPlayerDriver(0x731af1c29710) created, clientPid(779)
+12-18 18:37:08.859   131   131 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-18 18:37:08.859   430  3137 D MediaPlayerService: OMX service is not available
+12-18 18:37:08.918   430  5676 D GenericSource: FileSource remote
+12-18 18:37:08.924   485  1235 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.924   485  1235 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.924   485  1934 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.924   485  1934 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.928   485   518 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.928   485   518 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.929   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:08.929   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:08.929  1276  3058 V SmartDevice: [ModuleInitializer] ModuleInitializer got intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) } with flag 2
+12-18 18:37:08.931  1276  3058 W ChimeraUtils: Module com.google.android.gms.smartdevice missing resource null(0)
+12-18 18:37:08.938   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:08.939   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:08 UTC 2026 (1797619028938), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:08.939   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:08.939   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m51s62ms, now=Fri Dec 18 18:37:08 UTC 2026 (1797619028938)
+12-18 18:37:08.944   485  1934 I MediaFocusControl: requestAudioFocus() from uid/pid 10157/779 AA=USAGE_NOTIFICATION/CONTENT_TYPE_SONIFICATION clientId=android.media.AudioManager@741d861 callingPack=com.android.systemui req=3 flags=0x0 sdk=33
+12-18 18:37:08.945   485  1934 I AudioService.FadeOutManager: unfadeOutUid() uid:10157
+12-18 18:37:08.967  1276  3058 D SmartDevice: [ModuleInitializer] Module init - scheduling buffered logs cleanup task
+12-18 18:37:08.976  5253  5260 W man.masira.test: Cleared Reference was only reachable from finalizer (only reported once)
+12-18 18:37:08.996  1738  2269 W earchbox:search: Long monitor contention with owner Blocking Thread #24 (2657) at void com.google.android.apps.gsa.staticplugins.t.m.g()(PG:11) waiters=0 in void com.google.android.apps.gsa.staticplugins.t.m.j() for 1.340s
+12-18 18:37:09.000  1738  2269 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-18 18:37:09.003   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.003   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.006  1276  3058 I SmartDevice: [CleanBufferedLogsService] Periodic task upload_buffered_logs_periodic scheduled!
+12-18 18:37:09.009  1738  2400 I MicroDetectionWorker: Removing hotword detection due to no account being used.
+12-18 18:37:09.012  1738  2400 I A       : isOpaHotwordEnabled: false
+12-18 18:37:09.012  1738  2400 I A       : Disabling the hotword detector.
+12-18 18:37:09.015   485  1088 W JobScheduler: Job didn't exist in JobStore: 6fed791 #u0a119/-17 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:09.016  1738  2400 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 18:37:09.017  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.018  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.019  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.021  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.023   485   518 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.023   485   518 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.026  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.027  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.027  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.027  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.027  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.027  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.027  1738  2273 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.028  1738  2273 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:09.028  1738  2273 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:09.028  1738  2273 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:09.028  1738  2273 I A       : Adding from config to map. Locale: ro-RO modelPrefix: okgoogle Location:b051c93dce7bb4dcb5d9ddcbbb2ca760Test isSpeakerIdSupported: false
+12-18 18:37:09.029  1738  2273 I A       : Skipping. Expected model: 1 Found: 2
+12-18 18:37:09.029  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.030  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.030  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.032  1738  2273 I A       : Using proto config with mendel
+12-18 18:37:09.035  1738  2273 I ModelDownloadController: Hotword model update tasks finished.
+12-18 18:37:09.039  1738  2400 I MicroDetectionWorker: Initializing MicroDataManager InitializeType-2, isForced-true, isActivePhoneEnrollment-false isActiveGoogleHomeEnrollment-false
+12-18 18:37:09.039  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.040  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.040  1074  1305 W .gms.persistent: Long monitor contention with owner lowpool[5] (2780) at void android.database.sqlite.SQLiteClosable.releaseReference()(SQLiteClosable.java:75) waiters=0 in void android.database.sqlite.SQLiteClosable.acquireReference() for 136ms
+12-18 18:37:09.045  1738  2272 I A       : Using proto config with mendel
+12-18 18:37:09.056  1738  2400 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 18:37:09.057  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.058  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.062  1738  2272 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.064  1738  2272 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.064  1738  2272 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.064  1738  2272 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.065  1738  2272 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.065  1738  2272 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.065  1738  2272 I MicroDataManager: Location for model with model type: 2 and locale: en-US, is : https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:09.066  1738  2272 I MicroModelsUtil: #getHotwordModel [locale: en-US, modelType: 2]
+12-18 18:37:09.067  1738  2274 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797619028174]
+12-18 18:37:09.083  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.appintegrity [CONTEXT service_id=51 ]
+12-18 18:37:09.084  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.rcs [CONTEXT service_id=51 ]
+12-18 18:37:09.085  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.tron.metrics [CONTEXT service_id=51 ]
+12-18 18:37:09.093  1738  2365 I MicroDataManager: MicroDataManager InitializationTask. googleHotwordData is null: true, hotwordModel is null: false , sourceLocationOfCurrentHotwordModel https://www.gstatic.com/android-search/hotword/x_google/975058821313279e27b2c3f04de0beef/hotword.data
+12-18 18:37:09.094  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.094  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.095  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.095   485   519 W JobScheduler: Job didn't exist in JobStore: 2c23785 #u0a119/-183 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:09.096  1738  2400 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.096  1738  2400 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.098  1738  2400 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.098  1738  2400 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.098  1738  2400 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.098  1738  2400 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.100  1738  2400 I MicroDetectionState: Should stop hotword detection immediately - true
+12-18 18:37:09.101  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.102  1738  2400 I A       : Using proto config with mendel
+12-18 18:37:09.141  1276  1286 W gle.android.gms: Cleared Reference was only reachable from finalizer (only reported once)
+12-18 18:37:09.143   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:37:09.145   974   974 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 18:37:09.145   974   974 D MediaPlayerList: Name of package changed: com.google.android.googlequicksearchbox
+12-18 18:37:09.146   779   779 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-18 18:37:09.165  3222  3290 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of atsi@7b223fb
+12-18 18:37:09.166  1276  1286 I gle.android.gms: Background concurrent copying GC freed 161235(7519KB) AllocSpace objects, 90(4556KB) LOS objects, 49% free, 12MB/24MB, paused 40us,24us total 974.753ms
+12-18 18:37:09.179  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.179  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.179  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.179  1738  2635 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.179  1738  2635 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.179  1738  2635 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.179  1738  2635 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.179  1738  2635 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.179  1738  2635 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.180  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.180  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.180  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.180  1738  2635 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.180  1738  2635 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.180  1738  2635 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.180  1738  2635 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.180  1738  2635 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.180  1738  2635 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.180  1738  2635 I A       : hasHotwordEverywhere-true
+12-18 18:37:09.180  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.181  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.181  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.181  1738  2635 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.181  1738  2635 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.181  1738  2635 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.181  1738  2635 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.181  1738  2635 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.181  1738  2635 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.184  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.184  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.185  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.185   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.185   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.185  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.185  1738  2635 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797619028174]
+12-18 18:37:09.185   485  1691 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.185   485  1691 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.187  1276  4994 I SubscribedFeeds: Setting ComponentInfo{com.google.android.gms/com.google.android.gms.subscribedfeeds.GcmReceiverService} to 1 [CONTEXT service_id=250 ]
+12-18 18:37:09.188   485  1983 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.190  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:09.192   485  1983 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.203  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.gms"
+12-18 18:37:09.205  1276  5357 W Conscrypt: Could not set socket write timeout: java.net.SocketException: Socket closed
+12-18 18:37:09.205  1276  5357 W Conscrypt: 	at com.google.android.gms.org.conscrypt.Platform.setSocketWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.205  1276  5357 W Conscrypt: 	at com.google.android.gms.org.conscrypt.ConscryptFileDescriptorSocket.setSoWriteTimeout(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:09.205  5189  5218 W IndexDataConverter: Skipping null deep link for raw indexable com.google.android.gms/Find My Device
+12-18 18:37:09.218  1738  2635 I HotwordService: Model ID: en_us_x_google_agsa__p20230131_fedhot_standalone_fl_full_training_3wlTKwxhekc8fk7-d9loeGg
+12-18 18:37:09.218  1738  2635 I HotwordService: hotwordModelLocation is null false, locale is en-US, re-mapped Chinese locale 
+12-18 18:37:09.218  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.218  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.219  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.219  1738  2635 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.219  1738  2635 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.219  1738  2635 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.219  1738  2635 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.219  1738  2635 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.219  1738  2635 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.225  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.225  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.225  1738  2635 I A       : Using proto config with mendel
+12-18 18:37:09.225  1738  2635 I A       : Merging legacy hotword config map with new proto.
+12-18 18:37:09.225  1738  2635 I A       : Adding from config to map. Locale: cmn-Hant-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.225  1738  2635 I A       : Adding from config to map. Locale: id-ID modelPrefix: x_google Location:cfffcc1a4c1c084c003c8eb27f73d770 isSpeakerIdSupported: true
+12-18 18:37:09.225  1738  2635 I A       : Adding from config to map. Locale: ko-KR modelPrefix: x_google Location:0b132163a2eb2c1194b202067475724b isSpeakerIdSupported: true
+12-18 18:37:09.225  1738  2635 I A       : Skipping. Expected model: 2 Found: 1
+12-18 18:37:09.225  1738  2635 I A       : Adding from config to map. Locale: zh-TW modelPrefix: x_google Location:4e7cae00daee30ec565c34e3aa67a51f isSpeakerIdSupported: true
+12-18 18:37:09.233  1001  1001 D CarrierSvcBindHelper: onPackageModified: com.google.android.googlequicksearchbox
+12-18 18:37:09.234  1001  1001 D CarrierSvcBindHelper: No carrier app for: 0
+12-18 18:37:09.234  1001  1001 D ImsResolver: maybeAddedImsService, packageName: com.google.android.googlequicksearchbox
+12-18 18:37:09.236  1276  4994 I SubscribedFeeds: Setting ComponentInfo{com.google.android.gms/com.google.android.gms.subscribedfeeds.GmsSubscribedFeedsProvider} to 1 [CONTEXT service_id=250 ]
+12-18 18:37:09.236   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.236   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.236  1276  4994 I SubscribedFeeds: Setting ComponentInfo{com.google.android.gms/com.google.android.gms.subscribedfeeds.SyncService} to 1 [CONTEXT service_id=250 ]
+12-18 18:37:09.237   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.237   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.237  1276  4994 I SubscribedFeeds: Setting ComponentInfo{com.google.android.gms/com.google.android.gms.subscribedfeeds.GmsFeedsSyncService} to 1 [CONTEXT service_id=250 ]
+12-18 18:37:09.237   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.237   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 18:37:09.251  1738  2269 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:09.259  1276  4994 I TelephonySpamInit: On boot completed TelephonySpam module initialized [CONTEXT service_id=150 ]
+12-18 18:37:09.264  1276  4994 I TelephonySpamInit: onModuleUpdated TelephonySpam module initialized [CONTEXT service_id=150 ]
+12-18 18:37:09.265  1276  4994 I SpamListSync: scheduleSyncTasks [CONTEXT service_id=150 ]
+12-18 18:37:09.271   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:37:09.272  1276  4994 I SpamListSync: schedulePeriodicTask [CONTEXT service_id=150 ]
+12-18 18:37:09.273   974   974 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 18:37:09.273   974   974 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-18 18:37:09.276  1001  1001 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-18 18:37:09.276  1001  1001 D CarrierSvcBindHelper: No carrier app for: 0
+12-18 18:37:09.276  1001  1001 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+12-18 18:37:09.277   779   779 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-18 18:37:09.280  3222  3290 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of atsi@7b223fb
+12-18 18:37:09.285   485   485 W Looper  : Slow dispatch took 130ms main h=com.android.server.job.controllers.QuotaController$QcHandler c=null m=5
+12-18 18:37:09.289   485   889 W system_server: Long monitor contention with owner ActivityManager (532) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=2 in android.app.ContentProviderHolder com.android.server.am.ContentProviderHelper.getContentProviderImpl(android.app.IApplicationThread, java.lang.String, android.os.IBinder, int, java.lang.String, java.lang.String, boolean, int) for 110ms
+12-18 18:37:09.290   485  1879 W system_server: Long monitor contention with owner ActivityManager (532) at void com.android.server.am.BroadcastQueue.processNextBroadcast(boolean)(BroadcastQueue.java:1156) waiters=4 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, int, java.lang.String, boolean, int, java.lang.String, java.lang.String, int) for 103ms
+12-18 18:37:09.322  4074  5683 I ProvidersCache: Provider returned no roots. Possibly naughty: com.google.android.apps.docs.storage
+12-18 18:37:09.322  4074  5682 W oid.documentsui: Long monitor contention with owner pool-32-thread-6 (5685) at void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvider(android.content.pm.ProviderInfo, com.android.documentsui.base.UserId)(ProvidersCache.java:646) waiters=2 in void com.android.documentsui.roots.ProvidersCache$MultiProviderUpdateTask.handleDocumentsProvider(android.content.pm.ProviderInfo, com.android.documentsui.base.UserId) for 149ms
+12-18 18:37:09.326   485   598 I RoleService: Granting default roles...
+12-18 18:37:09.345   485   485 W Looper  : Slow delivery took 215ms main h=android.os.Handler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@b928ef8 m=0
+12-18 18:37:09.345   485   485 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@Ac4
+12-18 18:37:09.346  5132  5416 I PermissionControllerServiceImpl: Updating user sensitive for uid 10119
+12-18 18:37:09.348   485   485 I NotificationService: Cannot find enqueued record for key: 0|com.google.android.googlequicksearchbox|-307962363|null|10119
+12-18 18:37:09.362   485   485 I NotificationService: Cannot find enqueued record for key: 0|com.google.android.googlequicksearchbox|-307962363|null|10119
+12-18 18:37:09.363  1276  3058 I ThreadNetworkModuleInit: Initializing runtime states: 2 [CONTEXT service_id=305 ]
+12-18 18:37:09.368  1074  5508 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-18 18:37:09.370  1074  5508 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-18 18:37:09.372  5189  5218 W AppSearchIndex: schedule indexing, force = true
+12-18 18:37:09.372  1276  5357 I Checkin : [CheckinRequestProcessor] updateCheckinIdTokenFileFromResponse, Reading existing AID
+12-18 18:37:09.373  1276  5357 I Checkin : [CheckinRequestProcessor] Default Task : Checkin Succeeded: https://android.googleapis.com/checkin (fragment #1).
+12-18 18:37:09.373  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:09.375  1074  5508 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-18 18:37:09.379  1276  5357 I Checkin : [CheckinOperation] Checkin Operation finished with result: SUCCESS finish time: 111085.
+12-18 18:37:09.379  5132  5416 I PermissionControllerServiceImpl: Updating user sensitive for uid 10120
+12-18 18:37:09.383   485   485 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@AdM
+12-18 18:37:09.384  1276  3058 I ThreadNetworkModuleInit: Enabled component com.google.android.gms.threadnetwork.ui.ShareCredentialsActivity [CONTEXT service_id=305 ]
+12-18 18:37:09.384   485  1880 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.384   485  1880 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.385  1276  3058 I ThreadBrSynchronizer: Scheduled periodic Border Router sync task: PeriodicBrSync [CONTEXT service_id=305 ]
+12-18 18:37:09.390   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.390   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.392   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.392   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.392   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.392   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.394   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.394   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.395   485   519 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.395   485   519 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.396  1276  3058 I TrustedTime: Skip initializing when trusted time feature disabled. [CONTEXT service_id=326 ]
+12-18 18:37:09.399  1611  2268 I MicroModelsUtil: #getHotwordModelFromMobstore [mobstoreUri: android://com.google.android.googlequicksearchbox/files/datadownload/shared/public/datadownloadfile_1797619028174]
+12-18 18:37:09.402   485   485 W Looper  : Drained
+12-18 18:37:09.403  1276  3546 I PeopleGalProvider: Gal directories started.
+12-18 18:37:09.403  1276  3546 I PeopleGalProvider: Method 1 completed.
+12-18 18:37:09.403  1276  3546 I PeopleGalProvider: Method 1 finished successfully.
+12-18 18:37:09.406   485  1709 W system_server: Long monitor contention with owner main (485) at void com.android.server.job.controllers.TimeController.checkExpiredDeadlinesAndResetAlarm()(TimeController.java:249) waiters=0 in void com.android.server.job.JobServiceContext.doJobFinished(com.android.server.job.JobServiceContext$JobCallback, int, boolean) for 106ms
+12-18 18:37:09.410  1611  2268 I GsaVoiceInteractionSrv: hotwordModel is null :  false
+12-18 18:37:09.420  1276  1276 W gle.android.gms: Long monitor contention with owner GoogleApiHandler (1729) at boolean abnp.d(abno, android.content.ServiceConnection, java.lang.String, java.util.concurrent.Executor)(:com.google.android.gms@231818047@23.18.18 (190800-535401451):15) waiters=0 in void abnq.onServiceConnected(android.content.ComponentName, android.os.IBinder) for 125ms
+12-18 18:37:09.431  1738  2657 E BistoWorker: Couldn't get logged in Google account.
+12-18 18:37:09.432  1738  2273 I BistoWorker: Performing LockscreenPersonalResponseSetting migration.
+12-18 18:37:09.446   430  3137 D NuPlayerDriver: stop(0x731af1c29710)
+12-18 18:37:09.446   779  5671 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-18 18:37:09.447   779  5671 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-18 18:37:09.447   430  3137 D NuPlayerDriver: reset(0x731af1c29710) at state 8
+12-18 18:37:09.447   779  5672 W MediaPlayer: mediaplayer went away with unhandled events
+12-18 18:37:09.449   779  5672 W MediaPlayer: mediaplayer went away with unhandled events
+12-18 18:37:09.450   430  5675 I GenericSource: start
+12-18 18:37:09.455   485   531 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchWidgetProvider} won't be persisted.
+12-18 18:37:09.455   485   531 D AppWidgetServiceImpl: Provider info from ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.apps.gsa.staticplugins.smartspace.widget.SmartspaceWidgetProvider} won't be persisted.
+12-18 18:37:09.475  1738  2400 I BistoSessionController: onStart no extra context
+12-18 18:37:09.476  1611  2268 E HwDetectorWithState: a: 3
+12-18 18:37:09.477  1738  2400 I BistoSessionController: handleGenericClientEvent ID = 455
+12-18 18:37:09.478  1738  2400 E BistoWorker: Couldn't get logged in Google account.
+12-18 18:37:09.483  1276  3058 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.trustagent.activeunlock.primary#com.google.android.gms, using defaults.
+12-18 18:37:09.492   485  1235 W JobScheduler: Job didn't exist in JobStore: 7d765a5 #u0a121/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-18 18:37:09.498   430  5675 D NuPlayerDriver: notifyResetComplete(0x731af1c29710)
+12-18 18:37:09.498   485  1934 I MediaFocusControl: abandonAudioFocus() from uid/pid 10157/779 clientId=android.media.AudioManager@741d861
+12-18 18:37:09.501  1276  1340 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-18 18:37:09.502  1276  4247 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-18 18:37:09.510   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.510   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.514  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-18 18:37:09.521  1074  1305 E bwfc    : Phenotype API error. Event # edax@13a34cda, EventCode: 32 [CONTEXT service_id=51 ]
+12-18 18:37:09.521  1074  1305 E bwfc    : bwdx: 29503
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at bwgv.g(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:09.521  1074  1305 E bwfc    : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: operation=SetAppSpecificPropertiesOperationCall, opStatusCode=29503 [CONTEXT service_id=51 ]
+12-18 18:37:09.522  1074  1305 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at bwfc.e(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at bwfc.f(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at avsy.eo(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at avtf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at dfhf.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:09.522  1074  1305 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:09.522  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.auth.easyunlock [CONTEXT service_id=51 ]
+12-18 18:37:09.524  3222  3539 W TimedProcessReaper: Scheduling killing of process to refresh configuration
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: setAppSpecificProperties failed [CONTEXT service_id=301 ]
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: aard: 29503: 
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at abmc.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at aawv.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at aawv.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at bwen.o(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at bwen.ek(:com.google.android.gms@231818047@23.18.18 (190800-535401451):4)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at gzc.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-18 18:37:09.525  1276  1276 W NnApiDriverManager: 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 18:37:09.525  2196  5688 D DownloadManager: [2] Starting
+12-18 18:37:09.527  1074  1305 W bwft    : Succeeded but not registered: com.google.android.gms.tron.metrics [CONTEXT service_id=51 ]
+12-18 18:37:09.544  1738  2985 W LocationOracle: getBestLocation(): no location is available
+12-18 18:37:09.545  1738  2657 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 18:37:09.550  1738  2984 I A       : [Upload] Connected
+12-18 18:37:09.553  1738  2269 W LocationOracle: No location returned by GMS core getLastLocation()
+12-18 18:37:09.562  1276  4994 I SpamListSync: scheduleOneTimeTask [CONTEXT service_id=150 ]
+12-18 18:37:09.581  5132  5158 W Role    : Default holder doesn't have required signing certificate: com.google.android.apps.work.clouddpc:23962F4B43B9857638EA66F4D419518EAE282491ACDA4B94707BD59003C45E58
+12-18 18:37:09.595  1738  1738 E A       : onError
+12-18 18:37:09.595  1738  1738 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 18:37:09.595  1738  1738 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-18 18:37:09.595  1738  1738 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 18:37:09.595  1738  1738 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:09.595  1738  1738 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:09.595  1738  1738 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 18:37:09.595  1738  1738 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-18 18:37:09.595  1738  1738 E A       : 	... 15 more
+12-18 18:37:09.595  1738  1738 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-18 18:37:09.595  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-18 18:37:09.595  1738  1738 E A       : 	... 12 more
+12-18 18:37:09.599  1738  2984 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 18:37:09.600   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.600   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.602  1738  2985 I A       : [Upload] Connected
+12-18 18:37:09.603  1738  1738 W A       : Failed to sync device settings.
+12-18 18:37:09.603  1738  1738 I A       : Retrying to sync device settings.
+12-18 18:37:09.609  1738  2362 W A       : Failed to get connectivityLock in 4000 ms
+12-18 18:37:09.609   485  1879 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.609  1738  2362 W CronetNetworkRqstWrppr: Upload request without a content type.
+12-18 18:37:09.609   485  1879 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.613   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.616   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.617   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.617   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.618  1276  3058 W ActiveUnlock: Tried to set empty triggers [CONTEXT service_id=327 ]
+12-18 18:37:09.619  1276  3058 W ChimeraUtils: Module com.google.android.gms.activeunlock_primary missing resource null(0)
+12-18 18:37:09.633   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.633   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.633   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.633   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.634   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.634   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.634   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.638   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.639   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.639   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.641  1276  5357 I SystemUpdate: [Control,UpdateReminderDialogControl] Received action: android.intent.action.BOOT_COMPLETED
+12-18 18:37:09.673   485  2073 W JobScheduler: Job didn't exist in JobStore: 3cd88a #u0a119/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:09.690   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.691   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029691), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:09.691   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:09.691   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s309ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029691)
+12-18 18:37:09.695  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.695  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.696  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.696  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.704  1276  5354 I Wear_Controller: Wearable module requires a companion app to be installed.
+12-18 18:37:09.704  1276  5354 I Wear_Controller: onStartup - Wear is not available on this device.
+12-18 18:37:09.733   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.733   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:09.754  1611  2268 I GsaVoiceInteractionSrv: #checkDspStatus
+12-18 18:37:09.769   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.769   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029769), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:09.769   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:09.770   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s231ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029769)
+12-18 18:37:09.784  1611  2268 I BistoHotwordHelper: setting speaker id present: false
+12-18 18:37:09.785  1074  1074 I Thunderbird: starting outgoing sms listener [CONTEXT service_id=226 ]
+12-18 18:37:09.790  1611  1611 W KeyphraseEnrollmentInfo: No enrollment application supports the given keyphrase/locale: 'Ok Google'/en_US
+12-18 18:37:09.790  1611  1611 I GsaVoiceInteractionSrv: Creating AOHD: Keyphrase - X Google, Locale - en-US/en-US
+12-18 18:37:09.792  2196  5692 D DownloadManager: [1] Starting
+12-18 18:37:09.794  1611  2268 I BistoHotwordHelper: setting hotword model of size: 632970 bytes
+12-18 18:37:09.795  1611  2268 I BistoHotwordHelper: setting modeltype: X Google
+12-18 18:37:09.804   485  2072 I SoundTriggerMiddlewareLogging: listModules[this=com.android.server.soundtrigger_middleware.SoundTriggerMiddlewareImpl@ba2d99f, client=android.media.permission.Identity{uid: 10119, pid: 1611, packageName: com.google.android.googlequicksearchbox, attributionTag: null}]() -> [ android.media.soundtrigger_middleware.SoundTriggerModuleDescriptor{handle: 0, properties: android.media.soundtrigger.Properties{implementor: The Android Open Source Project, description: The Andtoid Studio Emulator Soundtrigger no-op implementation, version: 254868980, uuid: 04030201-0605-0807-0a09-72616e636875, supportedModelArch: , maxSoundModels: 42, maxKeyPhrases: 4242, maxUsers: 7, recognitionModes: 9, captureTransition: false, maxBufferMs: 0, concurrentCapture: false, triggerInEvent: true, powerConsumptionMw: 42, audioCapabilities: 0}} ]
+12-18 18:37:09.847  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.847  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.848  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.848  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.863   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.865  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.865  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.866  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.866  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.869   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029869), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:09.870   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:09.871   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s131ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029869)
+12-18 18:37:09.880   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.880   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029880), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:09.882   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:09.884   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s120ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029880)
+12-18 18:37:09.897  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.897  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.898  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.898  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.902  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:09.903  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:09.903  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:09.904  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:09.904   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.906   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029906), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:09.907   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:09.908   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s94ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029906)
+12-18 18:37:09.925  1074  5407 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-18 18:37:09.948  1276  5450 W Icing   : No valid account for uploading user actions
+12-18 18:37:09.955  1074  4296 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-18 18:37:09.970  1074  5508 W SystemServiceRegistry: No service published for: contexthub
+12-18 18:37:09.973  1074  2780 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction init
+12-18 18:37:09.982   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:09.987   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:09.987   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:10.002   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:09 UTC 2026 (1797619029986), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:10.002   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:10.007   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m50s14ms, now=Fri Dec 18 18:37:09 UTC 2026 (1797619029986)
+12-18 18:37:10.010   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:10.012   485   598 E RoleControllerManager: Error calling grantDefaultRoles()
+12-18 18:37:10.012   485   598 E RoleControllerManager: java.util.concurrent.TimeoutException
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.permission.jarjar.com.android.internal.infra.AndroidFuture.triggerTimeout(AndroidFuture.java:289)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.permission.jarjar.com.android.internal.infra.AndroidFuture$$ExternalSyntheticLambda2.run(Unknown Source:2)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at android.os.Looper.loop(Looper.java:288)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.server.SystemServer.run(SystemServer.java:962)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.server.SystemServer.main(SystemServer.java:647)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-18 18:37:10.012   485   598 E RoleControllerManager: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:914)
+12-18 18:37:10.012   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:10 UTC 2026 (1797619030012), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:10.013  1074  2780 I GCoreUlr: WorldUpdater:init: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-18 18:37:10.013   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:10.014   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m49s988ms, now=Fri Dec 18 18:37:10 UTC 2026 (1797619030012)
+12-18 18:37:10.016  1074  2780 I GCoreUlr: Unbound from all signal providers.
+12-18 18:37:10.034  5594  5617 I TestRunner: finished: nothingOfYesterdaySurvivesMidnight(com.soliman.noor.MidnightRolloverTest)
+12-18 18:37:10.035  1074  2780 I GCoreUlr: DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras) } because ULR inactive
+12-18 18:37:10.037   485   485 D ConditionProviders.SCP: onReceive android.app.action.NEXT_ALARM_CLOCK_CHANGED
+12-18 18:37:10.038  5594  5617 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:37:10.044   485  1934 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:37:10.045   485   485 D ConditionProviders.SCP: evaluateSubscriptionLocked cal=ScheduleCalendar[mDays={1, 2, 3, 4, 5, 6, 7}, mSchedule=ScheduleInfo{days=[1, 2, 3, 4, 5, 6, 7], startHour=22, startMinute=0, endHour=7, endMinute=0, exitAtAlarm=true, nextAlarm=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)}], now=Fri Dec 18 18:37:10 UTC 2026 (1797619030045), nextUserAlarmTime=Sat Dec 19 03:02:00 UTC 2026 (1797649320000)
+12-18 18:37:10.045   485  1934 I ActivityManager: Killing 5594:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:37:10.046   485   485 D ConditionProviders.SCP: notifyCondition condition://android/schedule?days=1.2.3.4.5.6.7&start=22.0&end=7.0&exitAtAlarm=true STATE_FALSE reason=!meetsSchedule
+12-18 18:37:10.048  1597  1597 I AiAi    : onTrimMemory() with level 10
+12-18 18:37:10.052  5570  5570 I app_process: System.exit called, status: 0
+12-18 18:37:10.052  5570  5570 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:37:10.059   485   485 D ConditionProviders.SCP: Scheduling evaluate for Fri Dec 18 22:00:00 UTC 2026 (1797631200000), in +3h22m49s955ms, now=Fri Dec 18 18:37:10 UTC 2026 (1797619030045)
+12-18 18:37:10.061  1498  1498 I AppBase : AppBase.onTrimMemory():497 onTrimMemory(): 10
+12-18 18:37:10.061  1498  1498 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4406 onTrimMemory(): 10
+12-18 18:37:10.067  1074  1074 I GCoreUlr: Unbound from all signal providers.
+12-18 18:37:10.067  1074  1074 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-18 18:37:10.075  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:10.076  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:10.076  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:10.077  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:10.083  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:10.086  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:10.087  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:10.090  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+--------- beginning of kernel
+12-18 18:37:10.302     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5698 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:37:10.098  1597  1940 I AiAiEcho: Predicting[0]: 
+12-18 18:37:10.098  1597  1940 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-18 18:37:10.099  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0
+12-18 18:37:10.099  1597  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0
+12-18 18:37:10.329     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5701 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

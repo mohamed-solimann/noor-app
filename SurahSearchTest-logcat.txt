@@ -1,0 +1,375 @@
+--------- beginning of main
+12-18 18:37:04.929  1276  4994 I WakefulBroadcastRcvr: Processing wakeful broadcast: com.google.android.gms.checkin.CHECKIN_START_ACTION
+12-18 18:37:04.935  1074  1074 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-18 18:37:04.935  1074  1074 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-18 18:37:04.945  1074  1090 I SQLiteConnection: /data/user/0/com.google.android.gms/databases/phenotype.db-wal 1577992 bytes: Bigger than 1048576; truncating
+12-18 18:37:04.947  1276  3058 V Backup  : [GmsBackupScheduler] Disabled, not scheduling.
+12-18 18:37:04.948  1276  3058 V Backup  : [ClearcutLoggerWithVerifier] Logging to Clearcut eventCode: 30, event: # dirw@b5357b6b
+12-18 18:37:04.961  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:04.961  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:04.975   485  5275 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_vulkan_queue_submit_with_commands ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_multi_configs ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+12-18 18:37:04.977   485  5275 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-18 18:37:04.978   485  5275 D EGL_emulation: eglCreateContext: 0x7abda46a3010: maj 3 min 0 rcv 3
+12-18 18:37:04.979   485  5275 D EGL_emulation: eglMakeCurrent: 0x7abda46a3010: ver 3 0 (tinfo 0x7abfb056a100) (first time)
+--------- beginning of system
+12-18 18:37:05.002   485  1934 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10120; state: ENABLED
+12-18 18:37:05.015  1276  5362 I Backup  : [GmsBackupAccountManager] Backup account not found in gmscore.
+12-18 18:37:05.018  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.024  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.025  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.044  1074  3236 W ChimeraUtils: Module com.google.android.gms.backup_base missing resource null(0)
+12-18 18:37:05.065  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.070  1276  3058 V Backup  : [MmsBackupScheduler] Scheduled task to run in 1440 minutes, while idle: true, require charging: true, require wifi: true
+12-18 18:37:05.073  1276  3058 I SyncIntentOperation: Handling the intent: Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }. [CONTEXT service_id=80 ]
+--------- beginning of kernel
+12-18 18:37:05.276     0     0 I binder_alloc: 1074: binder_alloc_buf size 1056768 failed, no address space
+12-18 18:37:05.310     0     0 I binder_alloc: allocated: 4824 (num: 6 largest: 1800), free: 1035560 (num: 1 largest: 1035560)
+12-18 18:37:05.326     0     0 I binder  : 1276:4994 transaction failed 29201/-28, size 1056768-0 line 3371
+12-18 18:37:05.121  1276  4994 W BpBinder: Large outgoing transaction of 1056768 bytes, interface descriptor <uncached descriptor>, code 1
+12-18 18:37:05.121  1276  4994 E JavaBinder: !!! FAILED BINDER TRANSACTION !!!  (parcel size = 1056768)
+12-18 18:37:05.163  1276  5362 I Backup  : [GmsBackupAccountManager] Backup account not found in gmscore.
+12-18 18:37:05.166  1074  1074 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.chimera.container.BIND_FIND_BUFFER_SIZE dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentInternalBoundBrokerService }
+12-18 18:37:05.176  1738  1858 I earchbox:search: JIT allocated 100KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.c()
+12-18 18:37:05.176  1738  1858 I earchbox:search: Compiler allocated 5214KB to compile java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.c()
+12-18 18:37:05.205  1276  4994 I AppDoctorManager: Updating appdoctor Uri Permissions. [CONTEXT service_id=256 ]
+12-18 18:37:05.208  1276  5362 V Backup  : [AccountChangedIO] currentDestinationString: null
+12-18 18:37:05.234   485  1934 D BackupTransportManager: Transport com.google.android.gms/.backup.BackupTransportService updated its attributes
+12-18 18:37:05.235  1276  5362 I constellation: [intent_handler] Received onBootCompleted intent
+12-18 18:37:05.235  1276  5362 I constellation: [reboot_checker] Reboot checker check status.
+12-18 18:37:05.246   485  1983 D OomAdjuster: Not killing cached processes
+12-18 18:37:05.247  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.248  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.251  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.264  5452  5452 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:37:05.272  1276  5354 W ChimeraUtils: Module com.google.android.gms.dck_stub missing resource null(0)
+12-18 18:37:05.282  1276  5354 I DckStubModuleInit: Loading stub module components [CONTEXT service_id=289 ]
+12-18 18:37:05.282  1276  5362 I constellation: [reboot_checker] Reboot Sync didn't run.
+12-18 18:37:05.283  1276  5354 I Dck     : doesDeviceHaveSupportedWirelessCapabilities: wccSysProp:0, wccMendel:1, deviceWccOverride:false [CONTEXT service_id=289 ]
+12-18 18:37:05.284  1276  5354 I Dck     : isDckModuleEligible: isAtLeastR:true, hasWccSupport:false, downloadAllowed:false [CONTEXT service_id=289 ]
+12-18 18:37:05.284  1276  5354 W Dck     : Dck module not eligible for asynchronous downloading [CONTEXT service_id=289 ]
+12-18 18:37:05.287  5452  5452 I AndroidRuntime: Using default boot image
+12-18 18:37:05.287  5452  5452 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:37:05.289  5452  5452 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:37:05.289  5452  5452 I app_process: Using CollectorTypeCC GC.
+12-18 18:37:05.292  1276  5357 I Checkin : [EventLogChimeraService] Opted in for usage reporting: false
+12-18 18:37:05.298  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.298  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.305  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.308  1276  5354 I AlarmManager: set [name: ApiService type: 2 triggerAtMillis: 120000 windowMillis: -1 intervalMillis: 0]
+12-18 18:37:05.322  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-18 18:37:05.322  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.checkin.START pkg=com.google.android.gms }
+12-18 18:37:05.360  1276  5357 W GmsTaskScheduler: ScheduledCheckinGmsTaskService is not available. This may cause the task to be lost.
+12-18 18:37:05.362  1276  5357 I Checkin : [EventLogChimeraService] Accumulating logs since 1797618997753
+12-18 18:37:05.584     0     0 I logd    : logdr: UID=10120 GID=10120 PID=1276 n tail=0 logMask=4 pid=0 start=0ns deadline=0ns
+12-18 18:37:05.387  1276  1276 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.387  1276  1276 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.394  1276  1276 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-18 18:37:05.398  1276  5362 I constellation: [intent_handler] on init with intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }
+12-18 18:37:05.407  1276  5362 I SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.gms.dtdi#com.google.android.gms, using defaults.
+12-18 18:37:05.408  1276  5362 I Dtdi    : [DtdiModuleInitIntentOperation] Cannot initialize Device Discovery. Flag is disabled. [CONTEXT service_id=312 ]
+12-18 18:37:05.409  1276  5362 I Dtdi    : [DtdiModuleInitIntentOperation] Cannot initialize Spatial Orchestration. Flag is disabled. [CONTEXT service_id=312 ]
+12-18 18:37:05.411  1276  5362 I Dtdi    : [DtdiModuleInitIntentOperation] Cannot initialize Media Transfer. Flag is disabled. [CONTEXT service_id=312 ]
+12-18 18:37:05.416   485  2163 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.416   485  2163 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.418  5452  5452 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:37:05.419   485  2163 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.419   485  2163 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.419  5452  5452 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:37:05.419   485  2163 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.419   485  2163 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.428  5452  5452 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:05.428  5452  5452 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:05.432  1276  5354 I EnterpriseLoader: [ConditionsChecker] ZT config not present. [CONTEXT service_id=225 ]
+12-18 18:37:05.433  1276  5354 I EsimModuleInit: onHandleIntent action: android.intent.action.BOOT_COMPLETED [CONTEXT service_id=333 ]
+12-18 18:37:05.437  1276  5354 I Fido    : [FidoInitIntentOperation] Initializing Fido module, InitRuntimeState=2
+12-18 18:37:05.441   485  2072 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.441   485  2072 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.445   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.445   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.446   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.446   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.447   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.447   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.448   485  2073 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:05.448   485  2073 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:05.455  5452  5452 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:37:05.462   485  2073 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:37:05.463   485  2073 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:37:05.463   485  2073 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:37:05.463   485  2073 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:37:05.463   485  2073 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:37:05.465   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:37:05.470   289   289 D Zygote  : Forked child process 5468
+12-18 18:37:05.471   485   533 I ActivityManager: Start proc 5468:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:37:05.479  1074  3425 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService started execution. cause:7 exec_start_elapsed_seconds: 107 [CONTEXT service_id=218 ]
+12-18 18:37:05.479  5468  5468 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:37:05.480  5468  5468 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:05.480  5468  5468 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:05.488  5468  5468 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:37:05.497  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:37:05.499  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:37:05.500  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:37:05.501  1074  3425 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.checkin.CheckinService finished executing. cause:7 result: 3 elapsed_millis: 96 uptime_millis: 96 exec_start_elapsed_seconds: 107 [CONTEXT service_id=218 ]
+12-18 18:37:05.503  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:37:05.532   383   406 I adbd    : jdwp connection from 5468
+12-18 18:37:05.559  5468  5468 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:37:05.575  3310  3323 I RemoteProvisioningService: Notify key generated ping for secLevel: 1
+12-18 18:37:05.577  3310  3323 I RemoteProvisioner: Pool status 6, 5, 0, 6
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: Pool status.
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: Total: 6
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: Attested: 6
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: Unassigned: 5
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: Expiring: 0
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService.KeyPoolStats: Sufficient keys are available, no CSR needed.
+12-18 18:37:05.577  3310  3323 I RemoteProvisioningService: No provisioning needed.
+12-18 18:37:05.582  5468  5468 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:37:05.582  5468  5468 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:37:05.583  5468  5468 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:05.585  5468  5468 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:05.590  5468  5468 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:05.591  5468  5468 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:05.592  5468  5468 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:37:05.593  5468  5468 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:05.595  5468  5468 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:05.596  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:05.602  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:05.603  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:05.603  5468  5468 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:05.606  5468  5468 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:05.606  5468  5468 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:05.607  5468  5468 I MonitoringInstr: newApplication called!
+12-18 18:37:05.616  5468  5468 I MonitoringInstr: Instrumentation started!
+12-18 18:37:05.618  5468  5468 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.SurahSearchTest}]
+12-18 18:37:05.622  5468  5468 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:37:05.624  5468  5484 D AndroidJUnitRunner: onStart is called.
+12-18 18:37:05.625  5468  5468 I MonitoringInstr: No JSBridge.
+12-18 18:37:05.627   485  2163 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10174; state: DISABLED
+12-18 18:37:05.628  5468  5484 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.SurahSearchTest]
+12-18 18:37:05.630  5468  5484 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:37:05.630  5468  5484 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:37:05.631  5468  5484 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:37:05.631  5468  5484 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:37:05.631  5468  5484 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:37:05.631  5468  5484 I TestRunner: run started: 1 tests
+12-18 18:37:05.632  5468  5484 I TestRunner: started: searchesActualArabicTitlesAndPreservesExistingQueries(com.soliman.noor.SurahSearchTest)
+12-18 18:37:05.659  5468  5484 I System.out: Surah search variant passed: الأنعام -> 6
+12-18 18:37:05.670  5468  5484 I System.out: Surah search variant passed: الانعام -> 6
+12-18 18:37:05.677  5468  5484 I System.out: Surah search variant passed: سورة الانعام -> 6
+12-18 18:37:05.680  5468  5484 I System.out: Surah search variant passed: سُورَة ٱلْأَنْعَام -> 6
+12-18 18:37:05.683  5468  5484 I System.out: Surah search variant passed: أنعام -> 6
+12-18 18:37:05.686  5468  5484 I System.out: Surah search variant passed: نعام -> 6
+12-18 18:37:05.691  5468  5484 I System.out: Surah search variant passed: Al-An'aam -> 6
+12-18 18:37:05.694  5468  5484 I System.out: Surah search variant passed: 6 -> 6
+12-18 18:37:05.698  5468  5484 I System.out: Surah search variant passed: ٦ -> 6
+12-18 18:37:05.700  5468  5484 I System.out: Surah search variant passed: ۶ -> 6
+12-18 18:37:05.713  2610  3209 W SystemServiceRegistry: No service published for: persistent_data_block
+12-18 18:37:05.717  5468  5484 I TestRunner: finished: searchesActualArabicTitlesAndPreservesExistingQueries(com.soliman.noor.SurahSearchTest)
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.719  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.720  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.720  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.720  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.721  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.722  5189  5218 W MetricsFeatureProvider: Disabled westworld logs writing!!!
+12-18 18:37:05.736  5468  5484 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: xvd: wrv: Precondition check failed.
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at xut.apply(Unknown Source:4)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at vws.p(PG:5)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at vws.b(PG:2)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at xuv.d(PG:4)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at acvk.c(PG:51)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at acvk.j(PG:38)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at acvk.d(PG:3)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at acvi.run(Unknown Source:2)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at qhq.run(PG:2)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at qic.run(PG:4)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: Caused by: wrv: Precondition check failed.
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at xtk.k(PG:5)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at wfa.f(PG:17)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at wfa.c(PG:1)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at wdz.run(PG:21)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at vvz.run(PG:11)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	... 1 more
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: Caused by: dlh
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	at wdz.run(PG:14)
+12-18 18:37:05.737  1695  2579 W YouTubeMusic: 	... 4 more
+12-18 18:37:05.738   485  2163 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:37:05.742   288  5486 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10120 0}
+12-18 18:37:05.746   485  2163 I ActivityManager: Killing 5468:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:37:05.746  5452  5452 I app_process: System.exit called, status: 0
+12-18 18:37:05.746  5452  5452 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:37:05.772  1597  1597 I AiAi    : onTrimMemory() with level 10
+12-18 18:37:05.778  1498  1498 I AppBase : AppBase.onTrimMemory():497 onTrimMemory(): 10
+12-18 18:37:05.778  1498  1498 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4406 onTrimMemory(): 10
+12-18 18:37:05.782  2610  3209 D TrafficStats: tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-18 18:37:05.787   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 5468 in 27ms
+12-18 18:37:05.787  2610  3209 D TrafficStats: tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-18 18:37:05.790  2610  3209 D TrafficStats: tagSocket(111) with statsTag=0x1809, statsUid=-1
+12-18 18:37:05.811  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.cellbroadcastreceiver"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.emergency"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.permissioncontroller"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.permissioncontroller.role"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.permissioncontroller.safetycenter"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.settings"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.android.traceur"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.apps.gsa.opa.AssistantSettingsProvider"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.apps.messaging.settings.search"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.apps.nexuslauncher"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.apps.wellbeing"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.gms.accountsettings.content"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.inputmethod.latin"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.marvin.talkback.preference.search.TalkBackSearchIndexablesProvider"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.settings.intelligence.provider.search"
+12-18 18:37:05.812  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.settings.intelligence.routines.impl"
+12-18 18:37:05.813  5189  5218 W SQLiteLog: (28) double-quoted string literal: "com.google.android.settings.intelligence.smartringer.impl"
+12-18 18:37:06.016     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5488 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.817  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.818  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.819  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.820  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.820  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.820  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.820  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.820  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.821  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.822  5189  5218 W IndexDataConverter: Skipping index for null-key item IndexData.Builder {title: null,package: com.google.android.googlequicksearchbox}
+12-18 18:37:05.825  5189  5218 W IndexDataConverter: Skipping null key for raw indexable com.google.android.apps.gsa.opa.AssistantSettingsProvider/
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.849  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:06.054     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5491 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 18:37:05.850  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.850  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.852  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.853  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.854  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.854  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.854  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.855  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.856  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.857  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.857  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.857  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.858  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.858  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.858  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.
+12-18 18:37:05.858  5189  5218 E gs.intelligence: No package ID ff found for ID 0xffffffff.

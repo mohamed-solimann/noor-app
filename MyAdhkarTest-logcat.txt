@@ -1,0 +1,210 @@
+--------- beginning of main
+12-18 18:37:35.908  1074  5411 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-18 18:37:35.926  1534  5841 I PhenotypeBackgroundRecv: Successfully updated snapshot for com.google.android.libraries.mdi.sync#com.google.android.apps.wellbeing
+12-18 18:37:35.940  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task FETCH_CONFIGS_FROM_PHENOTYPE.
+12-18 18:37:35.947  5917  5917 I PhenotypeBackgroundRecv: Skipping com.google.android.googlequicksearchbox which doesn't use ProcessStable flags.
+12-18 18:37:35.984  6439  6439 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:37:35.988  6439  6439 I AndroidRuntime: Using default boot image
+12-18 18:37:35.988  6439  6439 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:37:35.991  6439  6439 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:37:35.991  6439  6439 I app_process: Using CollectorTypeCC GC.
+--------- beginning of system
+12-18 18:37:36.005   485   905 W JobScheduler: Job didn't exist in JobStore: ceb85cf #u0a121/7 com.google.android.contacts/com.google.android.apps.contacts.shortcut.ShortcutJobService
+12-18 18:37:36.053  1074  3643 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService started execution. cause:9 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-18 18:37:36.054  1498  1508 W SP      : File ref is being finalized but wasn't closed, file: main_en_840_2022102600_1[2]
+12-18 18:37:36.054  1498  1508 W SP      : File ref is being finalized but wasn't closed, file: main_en_us_2022101700_1[6]
+12-18 18:37:36.055  1074  3643 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.icing.proxy.IcingInternalCorporaUpdateService finished executing. cause:9 result: 1 elapsed_millis: 56 uptime_millis: 56 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-18 18:37:36.085  6439  6439 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:37:36.085  6439  6439 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:37:36.092  6439  6439 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:36.092  6439  6439 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:36.110  6439  6439 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:37:36.110  1738  2657 I BlobLobber: Handling download id 2 (blob odws2_en:us:807_2019-09-12_270573492_release_signed)
+12-18 18:37:36.112   485  2075 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:37:36.115   485  2075 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:37:36.115   485  2075 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:37:36.115   485  2075 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:37:36.115   485  2075 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:37:36.115   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:37:36.119   289   289 D Zygote  : Forked child process 6453
+12-18 18:37:36.120   485   533 I ActivityManager: Start proc 6453:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:37:36.128  6453  6453 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:37:36.130  6453  6453 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:36.130  6453  6453 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:36.140   383   406 I adbd    : jdwp connection from 6453
+12-18 18:37:36.142  1074  3643 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService started execution. cause:5 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-18 18:37:36.144  1074  1305 I TapAndPay: Disabling TapAndPay HCE service [CONTEXT service_id=79 ]
+12-18 18:37:36.144  1276  5423 W Pay     : Active account was null, notification task will be cancelled. [CONTEXT service_id=198 ]
+12-18 18:37:36.145  1276  5423 E Pay     : [Migration operation] Active tapandpay account not found! [CONTEXT service_id=198 ]
+12-18 18:37:36.163  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.166  1074  1083 I .gms.persistent: Compiler allocated 4803KB to compile void bwhy.D(java.util.Set, java.util.List, dmtw, java.lang.String, boolean, dzew, bwhx, java.util.LinkedHashMap, dhlq, boolean, edam)
+12-18 18:37:36.169  2196  5829 V DownloadManager: Deleting /storage/emulated/0/Android/data/com.google.android.googlequicksearchbox/files/pending_blobs/odws2_en:us:807_2019-09-12_270573492_release_signed via provider delete
+12-18 18:37:36.175  1276  5423 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
+12-18 18:37:36.177  1603  5828 I MediaProvider: Scanned external_primary due to REASON_DEMAND, found 0 items in 4ms, 0 inserts 0 updates 0 deletes
+12-18 18:37:36.179  6453  6453 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:37:36.182  1276  6347 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-18 18:37:36.184  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:37:36.185  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:37:36.186  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:37:36.187  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:37:36.189  6453  6453 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:37:36.200   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.201   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.202   485  2075 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.202   485  2075 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.203   485  2075 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.203   485  2075 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.204   485  2075 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.204   485  2075 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.204  1074  5902 I GCoreUlr: WorldUpdater received intent Intent { act=com.google.android.location.reporting.ACTION_UPDATE_WORLD cmp=com.google.android.gms/com.google.android.location.reporting.service.DispatchingService (has extras) } with receiverAction init
+12-18 18:37:36.204  1276  6347 I NewModuleComplete: Received com.google.android.chimera.IntentOperation.NEW_MODULE(com.google.android.gms.chimera.GmsIntentOperationService,2,true)
+12-18 18:37:36.205  1074  5902 I GCoreUlr: WorldUpdater:init: Ensuring that reporting is stopped because of reasons: (no Google accounts)
+12-18 18:37:36.206  1074  5902 I GCoreUlr: Unbound from all signal providers.
+12-18 18:37:36.208   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.208   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.209  1276  6347 I NewModuleHelper: Received com.google.android.chimera.container.NEW_MODULE_FINALIZE(2/0): com.google.android.gms.chimera.GmsIntentOperationService,2,true
+12-18 18:37:36.210  1074  1074 I GCoreUlr: Unbound from all signal providers.
+12-18 18:37:36.210  1074  1074 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-18 18:37:36.210  1276  6347 I NewModuleHelper: Completed all new module init intents for all processes.
+12-18 18:37:36.211   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.211   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.212   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.212   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.212   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.212   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.213   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.213   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.213   485   905 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:36.213   485   905 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:36.215  1074  5902 I GCoreUlr: DispatchingService ignoring Intent { act=android.net.wifi.WIFI_STATE_CHANGED flg=0x44000010 (has extras) } because ULR inactive
+12-18 18:37:36.222  6453  6453 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:37:36.222  6453  6453 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:37:36.223  6453  6453 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:36.224  6453  6453 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:36.226  1276  5423 I Pay     : Migration already completed. [CONTEXT service_id=198 ]
+12-18 18:37:36.226  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.227  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.228  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.228  1738  2657 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-18 18:37:36.231  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.234  1276  5423 I Pay     : [SeTosMigration] walletJpEligibility is not enabled [CONTEXT service_id=198 ]
+12-18 18:37:36.234  1074  3181 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-18 18:37:36.234  6453  6453 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:36.235  6453  6453 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:36.235  6453  6453 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:37:36.236  6453  6453 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:36.236  6453  6453 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:36.238  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:36.245  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:36.245  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:36.247  6453  6453 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:36.249  1738  2657 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:0 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-18 18:37:36.250  1738  2657 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-18 18:37:36.253  1738  2657 D nativeloader: Configuring classloader-namespace for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 18:37:36.254  1074  6295 W BpBinder: Large outgoing transaction of 323376 bytes, interface descriptor <uncached descriptor>, code 4
+12-18 18:37:36.257  1738  2657 D nativeloader: Configuring classloader-namespace for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 18:37:36.259  6453  6453 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:36.259  1276  5423 I Pay     : Wallet install state NOT_INSTALLED [CONTEXT service_id=198 ]
+12-18 18:37:36.259  6453  6453 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:36.262  6453  6453 I MonitoringInstr: newApplication called!
+12-18 18:37:36.266  1276  5423 I Pay     : Migration flag not enabled. [CONTEXT service_id=198 ]
+12-18 18:37:36.269  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_birthdaydoodle_jar__name to integer.
+12-18 18:37:36.269  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_call_jar__name to integer.
+12-18 18:37:36.269  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_canvas_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_chkpkg_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_crashtest_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_dining_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_doodle_notifications_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_imageviewer_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_ipa_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_jslocation_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_localintent_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_messaging_jar__name to integer.
+12-18 18:37:36.270  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_activity_jar__name to integer.
+12-18 18:37:36.271  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_nativesrp_presenter_jar__name to integer.
+12-18 18:37:36.271  1738  2657 D nativeloader: Configuring vendor-classloader-namespace for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-18 18:37:36.271  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_nowcontent_jar__name to integer.
+12-18 18:37:36.271  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_recents_activity_jar__name to integer.
+12-18 18:37:36.271  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_save_jar__name to integer.
+12-18 18:37:36.272  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_searchresults_activity_jar__name to integer.
+12-18 18:37:36.272  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_test_jar__name to integer.
+12-18 18:37:36.273  1074  5708 I NetworkScheduler.Stats: Task com.google.android.gms/com.google.android.gms.pay.gcmtask.PayGcmTaskService finished executing. cause:5 result: 1 elapsed_millis: 145 uptime_millis: 145 exec_start_elapsed_seconds: 137 [CONTEXT service_id=218 ]
+12-18 18:37:36.273  1738  2273 W A       : Can't format flag AndroidGsaVelourJars__velour_weather_jar__name to integer.
+12-18 18:37:36.273  1738  2273 W A       : Can't format flag bindle_flags__bloblobber_blob to integer.
+12-18 18:37:36.273  1738  2273 W A       : Can't format flag bindle_flags__velour_jar to integer.
+12-18 18:37:36.275  6453  6453 I MonitoringInstr: Instrumentation started!
+12-18 18:37:36.280  6453  6453 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.MyAdhkarTest}]
+12-18 18:37:36.280  6453  6453 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:37:36.281  6453  6471 D AndroidJUnitRunner: onStart is called.
+12-18 18:37:36.282  1738  2657 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-18 18:37:36.284  6453  6453 I MonitoringInstr: No JSBridge.
+12-18 18:37:36.293  6453  6471 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.MyAdhkarTest]
+12-18 18:37:36.296  6453  6471 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:37:36.296  1738  2272 I A       : Refusing EXCLUSIVE task 24, it is already pending. Try again in 315 seconds.
+12-18 18:37:36.297  6453  6471 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:37:36.297  1738  2269 I FedAssExpListener: Fed-ass not supported for signed out users.
+12-18 18:37:36.297  1738  2269 I FedAssExpListener: Successfully processed experiments changed.
+12-18 18:37:36.297  1738  2274 I A       : NGA disabled due to not being eligible.
+12-18 18:37:36.298  6453  6471 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:37:36.298  1738  2272 I OpaEligibilityChecker: send OpaEligibilityChange broadcast to CommonBroadcastReceiver
+12-18 18:37:36.299  6453  6471 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:37:36.299  6453  6471 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:37:36.300  6453  6471 I TestRunner: run started: 1 tests
+12-18 18:37:36.301  6453  6471 I TestRunner: started: readsTheEntries(com.soliman.noor.MyAdhkarTest)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: Invalid input from icing corpus JSON flag.
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: android.util.MalformedJsonException: Use JsonReader.setLenient(true) to accept malformed JSON at line 123 column 2
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at android.util.JsonReader.syntaxError(JsonReader.java:1162)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at android.util.JsonReader.checkLenient(JsonReader.java:840)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at android.util.JsonReader.nextInArray(JsonReader.java:615)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at android.util.JsonReader.peek(JsonReader.java:345)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at android.util.JsonReader.hasNext(JsonReader.java:321)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.k.c(PG:7)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.apps.gsa.searchbox.c.b.b.j.a(Unknown Source:2)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.apps.gsa.search.core.i.r.run(PG:5)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.libraries.gsa.k.a.h.run(PG:2)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.cf.b(PG:1)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.apps.gsa.shared.util.c.a.ci.run(PG:1)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.libraries.i.ae.run(PG:1)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.libraries.i.k.run(PG:2)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at com.google.android.libraries.i.p.run(PG:4)
+12-18 18:37:36.302  1738  2272 W CorpusConfigHelper: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:36.309  1738  2657 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-18 18:37:36.312  6453  6471 I TestRunner: finished: readsTheEntries(com.soliman.noor.MyAdhkarTest)
+12-18 18:37:36.313  1276  1340 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=33
+12-18 18:37:36.314  6453  6471 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:37:36.315   485  2075 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:37:36.318   485  2075 I ActivityManager: Killing 6453:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:37:36.319  1276  4254 I Icing   : IndexChimeraService.getServiceInterface callingPackage=com.google.android.googlequicksearchbox componentName=agsa_icing_connection serviceId=32
+12-18 18:37:36.322  1276  5423 W Icing   : No valid account for uploading user actions
+12-18 18:37:36.322  6439  6439 I app_process: System.exit called, status: 0
+12-18 18:37:36.322  6439  6439 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:37:36.326   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 6453 in 7ms
+12-18 18:37:36.332   485  2075 V ActivityManager: Got obituary of 6453:com.soliman.masira
+12-18 18:37:36.332   289   289 I Zygote  : Process 6453 exited due to signal 9 (Killed)
+12-18 18:37:36.340  1276  5423 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:36.340  1276  5423 W Icing   : No valid account for uploading user actions
+12-18 18:37:36.354  1276  5423 I Icing   : Usage reports ok 0, Failed Usage reports 0, indexed 0, rejected 0
+12-18 18:37:36.369  3222  3290 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of atsi@7b223fb
+12-18 18:37:36.370   974   974 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 18:37:36.370   974   974 D MediaPlayerList: Name of package changed: com.google.android.gms
+12-18 18:37:36.371   485   485 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@Adk
+12-18 18:37:36.371   485   485 V ConditionProviders: enabling condition provider for 0: ComponentInfo{com.google.android.gms/com.google.android.location.settings.DrivingConditionProvider}
+12-18 18:37:36.371   485   485 V ConditionProviders: binding: Intent { act=android.service.notification.ConditionProviderService cmp=com.google.android.gms/com.google.android.location.settings.DrivingConditionProvider (has extras) }
+12-18 18:37:36.372   779   779 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-18 18:37:36.373   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:37:36.373  1738  1859 I earchbox:search: ThreadFlipBegin blocked for 5.955ms
+12-18 18:37:36.379  1001  1001 D CarrierSvcBindHelper: onPackageModified: com.google.android.gms
+12-18 18:37:36.385  5132  5276 I PermissionControllerServiceImpl: Updating user sensitive for uid 10120
+12-18 18:37:36.385  1001  1001 D CarrierSvcBindHelper: No carrier app for: 0
+12-18 18:37:36.392  1001  1001 D ImsResolver: maybeAddedImsService, packageName: com.google.android.gms
+--------- beginning of kernel
+12-18 18:37:36.589     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6474 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:37:36.401  1276  3546 I PeopleGalProvider: Gal directories started.
+12-18 18:37:36.404   485   485 V ConditionProviders: 0 condition provider service connected: ComponentInfo{com.google.android.gms/com.google.android.location.settings.DrivingConditionProvider}
+12-18 18:37:36.405  1276  3546 I PeopleGalProvider: Method 1 completed.
+12-18 18:37:36.405  1276  3546 I PeopleGalProvider: Method 1 finished successfully.
+12-18 18:37:36.406   485   598 I RoleService: Granting default roles...
+12-18 18:37:36.411  1074  1074 W ChimeraUtils: Module com.google.android.gms.location__nonwearable missing resource location_module_display_name(0)
+12-18 18:37:36.414  1738  1738 I BgTaskExecutorImpl: Starting NONEXCLUSIVE background task ZIP_DOWNLOAD_PROCESSOR.

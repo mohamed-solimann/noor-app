@@ -1,0 +1,472 @@
+--------- beginning of main
+12-18 18:37:42.489  1738  1738 E A       : onError
+12-18 18:37:42.489  1738  1738 E A       : com.google.android.apps.gsa.shared.speech.a.m: errorCode: 65561, engine: 2
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.staticplugins.dc.a.e.a(PG:3)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.n.hh(PG:1)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.cd.g.a.f.e(PG:2)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:22)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.ks(PG:6)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.o.e(PG:14)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.p.run(PG:1)
+12-18 18:37:42.489  1738  1738 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+12-18 18:37:42.489  1738  1738 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:2)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bi.run(PG:1)
+12-18 18:37:42.489  1738  1738 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:37:42.489  1738  1738 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:37:42.489  1738  1738 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:5)
+12-18 18:37:42.489  1738  1738 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.o: errorCode: 65586, engine: 2
+12-18 18:37:42.489  1738  1738 E A       : 	... 15 more
+12-18 18:37:42.489  1738  1738 E A       : Caused by: com.google.android.apps.gsa.shared.speech.a.k: errorCode: 401, engine: 2
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.h.a(PG:5)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hE(PG:2)
+12-18 18:37:42.489  1738  1738 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:16)
+12-18 18:37:42.489  1738  1738 E A       : 	... 12 more
+12-18 18:37:42.490  1738  2984 I NetworkRecognitionRnr: Using pair HTTP connection
+12-18 18:37:42.490  1738  2561 I A       : [Upload] Connected
+12-18 18:37:42.493  1074  1332 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.494  1738  1738 W A       : Failed to sync device settings.
+12-18 18:37:42.494  1738  1738 I A       : Retrying to sync device settings.
+12-18 18:37:42.497  1074  1332 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+--------- beginning of system
+12-18 18:37:42.509   485  1709 W JobScheduler: Job didn't exist in JobStore: ec3710a #u0a119/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+12-18 18:37:42.512  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.515  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.524  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.525  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.528  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.531  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.532  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.538  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.597  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.600  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.600  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.600  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.600  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.601  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.601  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.601  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.601  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.630  6601  6601 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:37:42.638  6601  6601 I AndroidRuntime: Using default boot image
+12-18 18:37:42.638  6601  6601 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:37:42.638   485  6603 E StatsCompanionService: Could not get installer for package: com.google.android.trichromelibrary
+12-18 18:37:42.638   485  6603 E StatsCompanionService: android.content.pm.PackageManager$NameNotFoundException: com.google.android.trichromelibrary
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.app.ApplicationPackageManager.getInstallSourceInfo(ApplicationPackageManager.java:2541)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at com.android.server.stats.StatsCompanionService.getInstallerPackageName(Unknown Source:1)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at com.android.server.stats.StatsCompanionService.lambda$informAllUids$0(Unknown Source:107)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at com.android.server.stats.StatsCompanionService.$r8$lambda$VOiYvFUkZmZjyfB0dWDMf-akDT0(Unknown Source:0)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at com.android.server.stats.StatsCompanionService$$ExternalSyntheticLambda1.run(Unknown Source:6)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.os.Handler.handleCallback(Handler.java:942)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.os.Looper.loop(Looper.java:288)
+12-18 18:37:42.638   485  6603 E StatsCompanionService: 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-18 18:37:42.639  6601  6601 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:37:42.647  6601  6601 I app_process: Using CollectorTypeCC GC.
+12-18 18:37:42.661  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.663  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.676  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.677  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.677  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.677  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.678  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.678  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.679  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.679  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.739  1074  6294 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.741  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.747  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.751  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 297701(11MB) AllocSpace objects, 30(1560KB) LOS objects, 32% free, 25MB/37MB, paused 36us,19us total 119.445ms
+12-18 18:37:42.751  6601  6601 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:37:42.751  6601  6601 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:37:42.756  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.759  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.761  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.761  6601  6601 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:42.761  6601  6601 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:42.762  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.763  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.764  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.768   485  2071 I RescueParty: Starting to observe: [android, com.android.settings], updated namespace: clipboard
+12-18 18:37:42.770   485   531 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 18:37:42.770   485   531 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.android.settings]
+12-18 18:37:42.770   485   531 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 18:37:42.770   485   531 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 18:37:42.770   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.771   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.android.settings}
+12-18 18:37:42.771   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:42.773  1441  1441 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.lambda$new$0:152 Stopping service [CONTEXT enable_persistent_logger=true ]
+12-18 18:37:42.773  1441  1441 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.finishJobAsync:461 finishing Job [CONTEXT enable_persistent_logger=true ]
+12-18 18:37:42.774  1441  1441 I DialerTaskSchedulerJobService: com.android.voicemail.impl.scheduling.TaskSchedulerJobService.finishAsync:195 finishing job [CONTEXT enable_persistent_logger=true ]
+12-18 18:37:42.781   485   485 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:42.788  6601  6601 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:37:42.798   485  2068 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:37:42.798   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:42.798  1441  1441 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$JobFinishedPoller.run:189 JobFinishedPoller.run Job finished [CONTEXT enable_persistent_logger=true ]
+12-18 18:37:42.798  1441  1441 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor.terminate:287 terminated [CONTEXT enable_persistent_logger=true ]
+12-18 18:37:42.799   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:42.799   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.android.settings}
+12-18 18:37:42.799   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.802   485  2068 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:37:42.802   485  2068 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:37:42.802   485  2068 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:37:42.802   485  2068 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:37:42.802   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:37:42.808   289   289 D Zygote  : Forked child process 6615
+12-18 18:37:42.808   485   533 I ActivityManager: Start proc 6615:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:37:42.813  6615  6615 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:37:42.813  6615  6615 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:37:42.813  6615  6615 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:37:42.814   485  2071 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.814   485  2071 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.816   485  2071 I PackageWatchdog: Updated health check state for package com.android.settings: INACTIVE -> PASSED
+12-18 18:37:42.816   485  2071 I PackageWatchdog: Syncing state, reason: updated health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.818   485  2071 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:42.819   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:42.819   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.819   485  2071 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:42.819   485  2071 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:42.819   485  1688 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.819   485  1688 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.822   485  2071 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:42.822   485  1688 I ExplicitHealthCheckController: Service not ready to get health check requested packages. Binding...
+12-18 18:37:42.825   485  1688 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:42.828  1074  6576 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.829   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:42.829   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:42.829   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:42.829   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.829   485  2552 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.829   485  2552 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.829   485  2552 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:42.837   485  2071 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:42.837   485  2071 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:42.838   485  2071 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:42.842  1074  6294 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.842   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.848  1074  6294 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.848  1074  6576 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.860  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.860  1074  6576 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.862  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.865  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.865  1074  6576 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.865  1074  6576 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.867  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.870  1074  6576 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.874   383   406 I adbd    : jdwp connection from 6615
+12-18 18:37:42.886   485  1688 I RescueParty: Starting to observe: [com.google.android.as, com.google.android.as.oss], updated namespace: device_personalization_services
+12-18 18:37:42.886   485   531 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 18:37:42.886   485   531 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.as, com.google.android.as.oss]
+12-18 18:37:42.886   485   531 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 18:37:42.886   485   531 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 18:37:42.886   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.888   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.google.android.as, com.google.android.as.oss}
+12-18 18:37:42.888   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:42.889   485   485 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:42.890  1074  1305 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:42.892  2507  2711 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10114; state: ENABLED
+12-18 18:37:42.895   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:42.895   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:42.896   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.google.android.as, com.google.android.as.oss}
+12-18 18:37:42.896   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.897   485  2073 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.897   485  2073 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.898   485  2073 I PackageWatchdog: Updated health check state for package com.google.android.as: INACTIVE -> PASSED
+12-18 18:37:42.898   485  2073 I PackageWatchdog: Updated health check state for package com.google.android.as.oss: INACTIVE -> PASSED
+12-18 18:37:42.898   485  2073 I PackageWatchdog: Syncing state, reason: updated health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.898   485  2073 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:42.898   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:42.898   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.898   485  1088 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.899   485  1088 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.899   485  1088 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:42.899   485  2073 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:42.899   485  2073 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:42.899   485  1088 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:42.900   485  2073 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:42.900   485  1088 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:42.900   485  1088 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:42.900   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.900  1597  2279 I AiAiCaptions: turnCaptionsOff() turning off captions because: Setting changed.
+12-18 18:37:42.903  1597  2279 I AiAiCaptions: maybeUpdateComponentsManagerAndRegisterListeners(): should not be enabled
+12-18 18:37:42.903  1597  2279 I AiAiCaptions: ComponentsManagerImpl::update()
+12-18 18:37:42.903  1597  2279 I AiAiCaptions: updateBasicComponents::updateBasicComponents()
+12-18 18:37:42.904  1597  2279 I AiAiCaptions: Disable com.google.android.apps.miphone.aiai.captions.settingsui.settingsactivity.CaptionsSettingsActivity (reason: Captions is disabled in device config)
+12-18 18:37:42.904   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:42.904   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:42.906  1597  2279 I AiAiCaptions: Disable com.google.android.apps.miphone.aiai.captions.CaptionsSettingsActivity (reason: Captions is disabled in device config)
+12-18 18:37:42.906   485  1088 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:42.906   485  1088 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:42.907  1597  2279 I AiAiCaptions: Disable com.google.android.apps.miphone.aiai.captions.downloadservice.CaptionsDownloadService (reason: Captions is disabled in device config)
+12-18 18:37:42.907   485  2068 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:42.907   485  2068 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:42.909  1597  2576 I AiAiCaptions: Would disable com.google.android.apps.miphone.aiai.captions.CaptionsForegroundService (reason: Captions is disabled in device config) but already disabled
+12-18 18:37:42.909  1597  2576 I AiAiCaptions: Would disable com.google.android.apps.miphone.aiai.captions.tulip.audiosource.impl.CIS (reason: Captions is disabled in device config) but already disabled
+12-18 18:37:42.910  1597  2576 I AiAiCaptions: Would disable com.google.android.apps.miphone.aiai.captions.CaptionsOnboardingService (reason: Captions is disabled in device config) but already disabled
+12-18 18:37:42.911  1597  2576 I AiAiCaptions: Would disable com.google.android.apps.miphone.aiai.captions.notificationbroadcastreceiver.CaptionsNotificationBroadcastReceiver (reason: Captions is disabled in device config) but already disabled
+12-18 18:37:42.911  1597  2576 I AiAiCaptions: Would disable com.google.android.apps.miphone.aiai.captions.quicksetting.CaptionsTileService (reason: Captions is disabled in device config) but already disabled
+12-18 18:37:42.913  1597  2576 I AiAiCaptions: setVolumeControlEnabled(): volume control is already disabled
+12-18 18:37:42.913  1597  2576 I AiAiCaptions: updateAndLogResult(): updated components
+12-18 18:37:42.917  6615  6615 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:37:42.923  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:42.924  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:42.926  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.926  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:42.927  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:42.927  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:42.927  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:42.928  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:42.942  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:37:42.944  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:37:42.944   485  1688 I RescueParty: Starting to observe: [android, com.google.android.networkstack], updated namespace: connectivity
+12-18 18:37:42.944   485   531 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 18:37:42.944   485   531 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android, com.google.android.networkstack]
+12-18 18:37:42.945   485   531 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 18:37:42.945   485   531 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 18:37:42.945   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.945   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.google.android.networkstack}
+12-18 18:37:42.945   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:42.946   485   485 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:42.948   953   966 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 1073; state: ENABLED
+12-18 18:37:42.951   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:42.952   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:42.952   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.google.android.networkstack}
+12-18 18:37:42.952   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:42.954   485  2163 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.954   485  2163 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.954   485  2163 I PackageWatchdog: Updated health check state for package com.google.android.networkstack: INACTIVE -> ACTIVE
+12-18 18:37:42.954   485  2163 I PackageWatchdog: Syncing state, reason: updated health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:42.954   485  2163 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:42.954   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:42.955   485  2163 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:42.957   485  2163 I ExplicitHealthCheckController: Requesting health check for package com.google.android.networkstack
+12-18 18:37:42.968  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:37:42.987  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:37:43.002  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.016  6615  6615 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:37:43.024  6615  6615 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:37:43.024  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.026  6615  6615 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:37:43.027  6615  6615 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:37:43.029   485  2073 I PackageWatchdog: Health check passed for package: com.google.android.networkstack
+12-18 18:37:43.029   485  2073 I PackageWatchdog: Updated health check state for package com.google.android.networkstack: ACTIVE -> PASSED
+12-18 18:37:43.029   485  2073 I PackageWatchdog: Syncing state, reason: health check passed for com.google.android.networkstack
+12-18 18:37:43.029   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:43.030   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.030   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:43.031   485  1933 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.034  1532  6633 W ConnectivityManager.CallbackHandler: callback not found for CALLBACK_AVAILABLE message
+12-18 18:37:43.035  1074  1334 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.036  6615  6615 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:43.036  1074  6575 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.037  6615  6615 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:43.037  6615  6615 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:37:43.037  6615  6615 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:37:43.037  1074  6575 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.038  6615  6615 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:37:43.038  6615  6615 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:43.039  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.039  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:43.039  1074  6575 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.039  1074  6575 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.039  1074  6575 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.039  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:43.039  1074  6575 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.040  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:43.040  6615  6615 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:37:43.040  1074  6575 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.043   485   719 D ConnectivityService: NetReassign [no changes] [c 0] [a 2] [i 22]
+12-18 18:37:43.047   485  2071 I RescueParty: Starting to observe: [com.google.android.permissioncontroller], updated namespace: permissions
+12-18 18:37:43.056   485   531 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 18:37:43.059   485   531 D PackageWatchdog: rescue-party-observer added the following packages to monitor [com.google.android.permissioncontroller]
+12-18 18:37:43.060   485   485 I PackageWatchdog: Syncing health check requests for packages: {com.google.android.permissioncontroller}
+12-18 18:37:43.060   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:43.060   485  1933 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.060   485  1933 I PackageWatchdog: Updated health check state for package com.google.android.permissioncontroller: INACTIVE -> PASSED
+12-18 18:37:43.060   485   531 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 18:37:43.061   485  2073 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.069  1074  6570 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.069  1074  6570 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.070  1074  6570 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.070  1074  6570 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.070  1074  6570 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.070  1074  6570 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.070  1074  6570 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.071  1074  6570 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.077  1074  6569 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.077  1074  6569 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.077  1074  6569 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.077  1074  6569 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.078  1074  6569 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.078  1074  6569 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.078  1074  6569 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.078  1074  6569 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.082  6615  6615 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:43.082   485  1933 I PackageWatchdog: Syncing state, reason: updated health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.082   485  1933 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 18:37:43.082   485  1933 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:43.082   485  2073 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.082   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.083   485  2073 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:43.083   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:43.083  6615  6615 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:37:43.083   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:43.084   485  1933 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:43.083  6615  6615 I MonitoringInstr: newApplication called!
+12-18 18:37:43.084   485  1933 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:43.086  1074  6576 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.086  1074  6576 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.086  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.087  1074  6576 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.087  1074  6576 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.087  1074  6576 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.087  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.087  1074  6576 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.088   485  2068 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:43.088   485  1933 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:43.089   485  2068 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:43.089   485  2068 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:43.091   485  2068 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.094  6615  6615 I MonitoringInstr: Instrumentation started!
+12-18 18:37:43.097  6615  6615 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.SalatScheduleTest}]
+12-18 18:37:43.097  6615  6615 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:37:43.101  1074  6576 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.101  1074  6576 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.102  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.102  1074  6576 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.102  1074  6576 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.103  1074  6576 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.103  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.103  1074  6576 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.105   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.105   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:43.107   485   485 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:43.107   289   289 W Zygote  : forkRepeatedly terminated due to non-simple command
+12-18 18:37:43.107   289   289 D Zygote  : mbuffer starts with 1 , nice name is , mEnd = 35, mNext = 35, mLinesLeft = 0, mFd = 6
+12-18 18:37:43.108   485  2068 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.108   485  2068 I ExplicitHealthCheckController: Service not ready to get health check requested packages. Binding...
+12-18 18:37:43.109   485  2068 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 18:37:43.114   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:43.114   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:43.115  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.117  6615  6635 D AndroidJUnitRunner: onStart is called.
+12-18 18:37:43.118  6615  6615 I MonitoringInstr: No JSBridge.
+12-18 18:37:43.121   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.121   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:43.122   485  2163 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.122   485  2163 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.122   485  2163 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:43.122   485  2163 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:43.122   485  2163 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:43.123   485  2163 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:43.127  1074  6576 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.128  1074  6576 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.128  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.128  1074  6576 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.128  1074  6576 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.128  1074  6576 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.129  1074  6576 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.129  1074  6576 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.132   485  1235 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10174; state: DISABLED
+12-18 18:37:43.134  6615  6635 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.SalatScheduleTest]
+12-18 18:37:43.136  6615  6635 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:37:43.137  6615  6635 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:37:43.137  6615  6635 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:37:43.137  6615  6635 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:37:43.137  6615  6635 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:37:43.138  6615  6635 I TestRunner: run started: 1 tests
+12-18 18:37:43.139  6615  6635 I TestRunner: started: nextFire(com.soliman.noor.SalatScheduleTest)
+12-18 18:37:43.144  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.146  1074  6295 W ChimeraUtils: Module com.google.android.gms.nearby_en missing resource null(0)
+12-18 18:37:43.149  1074  6568 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.149  1074  6568 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.150  1074  6568 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.150  1074  6568 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.150  1074  6568 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.150  1074  6568 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.150  1074  6568 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.151  1074  6568 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.158  6615  6635 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10174; state: ENABLED
+12-18 18:37:43.164  1074  6307 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.165  1074  6307 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.166  1074  6307 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.166  1074  6307 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.167  1074  6307 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.167  1074  6307 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.167  1074  6307 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.168  1074  6307 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.171   485  1235 I RescueParty: Starting to observe: [android], updated namespace: wifi
+12-18 18:37:43.171   485   531 I PackageWatchdog: Syncing state, reason: observing new packages
+12-18 18:37:43.171   485   531 D PackageWatchdog: rescue-party-observer added the following packages to monitor [android]
+12-18 18:37:43.171   485   531 I PackageWatchdog: Syncing state, reason: updated observers
+12-18 18:37:43.171   485   531 I PackageWatchdog: Not pruning observers, elapsed time: 0ms
+12-18 18:37:43.171   485   531 I PackageWatchdog: Saving observer state to file
+12-18 18:37:43.179  1074  6307 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.180  1074  6307 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.180  1074  6307 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.181  1074  6307 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.181  1074  6307 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.181  1074  6307 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.181  1074  6307 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.181  1074  6307 I NamespaceManager: Package 1 name not found! Using module version.
+12-18 18:37:43.185   485  2071 D CompatibilityChangeReporter: Compat change id reported: 171306433; UID 10174; state: ENABLED
+12-18 18:37:43.185   485  2071 D CompatibilityChangeReporter: Compat change id reported: 226439802; UID 10174; state: DISABLED
+12-18 18:37:43.187   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.187   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:43.187   485  2071 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10174; state: ENABLED
+12-18 18:37:43.188   485   485 I ExplicitHealthCheckController: Explicit health check service is bound
+12-18 18:37:43.188   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.189   485   485 I ExplicitHealthCheckController: Service not ready to get health check supported packages. Binding...
+12-18 18:37:43.189   485   485 I ExplicitHealthCheckController: Not binding to service, service already connecting
+12-18 18:37:43.192   485   485 I ExplicitHealthCheckController: Explicit health check service is connected ComponentInfo{com.google.android.ext.services/android.ext.services.watchdog.ExplicitHealthCheckServiceImpl}
+12-18 18:37:43.192   485   485 I ExplicitHealthCheckController: Service initialized, syncing requests
+12-18 18:37:43.192   485   485 I PackageWatchdog: Syncing health check requests for packages: {}
+12-18 18:37:43.192   485   485 D ExplicitHealthCheckController: Getting health check supported packages
+12-18 18:37:43.192  6615  6635 I TestRunner: finished: nextFire(com.soliman.noor.SalatScheduleTest)
+12-18 18:37:43.193   485  2071 I ExplicitHealthCheckController: Explicit health check supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.193   485  2071 D PackageWatchdog: Received supported packages [PackageConfig{com.google.android.networkstack, 86400000}]
+12-18 18:37:43.193   485  2071 D ExplicitHealthCheckController: Getting health check requested packages
+12-18 18:37:43.194   485  2071 I ExplicitHealthCheckController: Explicit health check requested packages []
+12-18 18:37:43.194   485  2071 I ExplicitHealthCheckController: No more health check requests, unbinding...
+12-18 18:37:43.194  6615  6635 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:37:43.197   485   889 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:37:43.198   485   889 I ActivityManager: Killing 6615:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:37:43.203  6601  6601 I app_process: System.exit called, status: 0
+12-18 18:37:43.203  6601  6601 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:37:43.206   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 6615 in 6ms
+12-18 18:37:43.223  1597  1597 I AiAi    : onTrimMemory() with level 10
+12-18 18:37:43.244  1498  1498 I AppBase : AppBase.onTrimMemory():497 onTrimMemory(): 10
+12-18 18:37:43.244  1498  1498 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4406 onTrimMemory(): 10
+12-18 18:37:43.247   485  2071 I ExplicitHealthCheckController: Explicit health check service is unbound
+12-18 18:37:43.260  1074  6569 I NamespaceManager: Package com.android.refreshratecontrol name not found! Using module version.
+12-18 18:37:43.261  1074  6569 I NamespaceManager: Package com.google.oslo name not found! Using module version.
+12-18 18:37:43.261  1074  6569 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.262  1074  6569 I NamespaceManager: Package com.android.media.swcodec name not found! Using module version.
+12-18 18:37:43.262  1074  6569 I NamespaceManager: Package com.android.appsearch name not found! Using module version.
+12-18 18:37:43.262  1074  6569 I NamespaceManager: Package com.android.neuralnetworks name not found! Using module version.
+12-18 18:37:43.264  1074  6569 I NamespaceManager: Package com.android.media name not found! Using module version.
+12-18 18:37:43.265  1074  6569 I NamespaceManager: Package 1 name not found! Using module version.
+--------- beginning of kernel
+12-18 18:37:43.479     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6645 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:37:43.483     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-18 18:37:43.485     0     0 I binder  : undelivered transaction 523478, process died.
+12-18 18:37:43.279   485   889 V ActivityManager: Got obituary of 6615:com.soliman.masira
+12-18 18:37:43.280   289   289 I Zygote  : Process 6615 exited due to signal 9 (Killed)
+12-18 18:37:43.285  1597  2009 I AiAiNowPlaying: Now Playing config changed. Refreshing FA controller
+12-18 18:37:43.287  3222  3274 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+12-18 18:37:43.288  1597  2433 I AiAiFed : [Now Playing Recognitions FA] *** disabled *** [mode=FEDERATION population=aiai/sense/ambientmusic/]
+12-18 18:37:43.288  1597  2433 I TrainerClient: Preparing to schedule training for population:aiai/sense/ambientmusic/ session_name:ambientmusic
+12-18 18:37:43.291   485  2068 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:43.291   485  2068 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:43.293   485  2068 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:37:43.293   485  2068 D PackageManager: Clear ephemeral installer activity
+12-18 18:37:43.301  1597  2009 I ModelReloader: Cancelled all jobs.
+12-18 18:37:43.301  1597  2009 I AmbientMusicServiceMana: Unloading model 9f6ad62a-1f0b-11e7-87c5-40a8f03d3f15
+12-18 18:37:43.301  1597  2009 I SoundTriggerManagerComp: Unloading model 9f6ad62a-1f0b-11e7-87c5-40a8f03d3f15
+12-18 18:37:43.306   485  2077 I SoundTriggerService: deleteSoundModel(): id = 9f6ad62a-1f0b-11e7-87c5-40a8f03d3f15
+12-18 18:37:43.515     0     0 I logd    : logdr: UID=2000 GID=2000 PID=6649 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-18 18:37:43.311   485  2077 W SoundTriggerService: error onStop(): Model 9f6ad62a-1f0b-11e7-87c5-40a8f03d3f15 has no stats available

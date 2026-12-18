@@ -1,0 +1,5 @@
+PASS: the minified app is running (pid 2738)
+PASS: the home screen drew the prayer times
+PASS: the preview raised the alarm stream from 6 to 7 of 7
+PASS: the Quran screen rendered its text
+PASS: no crash and no missing class in the log

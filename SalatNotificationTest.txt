@@ -1,0 +1,8 @@
+
+com.soliman.noor.SalatNotificationTest:.
+
+Time: 0.298
+
+OK (1 test)
+
+

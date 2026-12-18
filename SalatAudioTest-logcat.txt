@@ -1,0 +1,517 @@
+--------- beginning of main
+12-18 18:36:48.289   779   824 W Parcel  : Expecting binder but got null!
+12-18 18:36:48.294   779   824 E OpenGLRenderer: Unable to match the desired swap behavior.
+12-18 18:36:48.296  3222  3267 I Bugle   : BootAndPackageReplacedReceiver: run post-reboot oobe tasks
+12-18 18:36:48.338  3222  3267 I BugleRcsProvisioning: BugleSystemBindingManager: onBootComplete
+12-18 18:36:48.349  3222  3267 I BugleRcsProvisioning: RcsProvisioningTrigger: onBootComplete
+12-18 18:36:48.349  3222  3267 I BugleRcsProvisioning: RcsProvisioningTrigger: updateRcsAvailabilityAsync : hint = BOOT_COMPLETE
+12-18 18:36:48.350  3222  3282 I BugleRcsProvisioning: RcsProvisioningTrigger: updateRcsAvailability : hint = BOOT_COMPLETE
+12-18 18:36:48.355  3222  3282 I Bugle   : RcsAvailabilityUtilForProvisioningEngineV2: updateAvailabilityAsync, hint: BOOT_COMPLETE
+12-18 18:36:48.363  3222  3282 I BugleRcs: RcsAvailabilityUpdaterRemote: postUpdateRcsAvailability, hint: BOOT_COMPLETE
+12-18 18:36:48.364  3222  4415 I BugleRcs: RcsAvailabilityUpdaterRemote: updateRcsAvailability, hint: BOOT_COMPLETE
+--------- beginning of kernel
+12-18 18:36:48.582     0     0 I logd    : start watching /data/system/packages.list ...
+12-18 18:36:48.585     0     0 I logd    : ReadPackageList, total packages: 183
+--------- beginning of system
+12-18 18:36:48.388   485   861 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:48.388   485   861 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:48.388  3222  3266 I BugleRcsEngine: [41] bejl.run: SystemBindingManager: SystemBinding enabled: false
+12-18 18:36:48.388  3222  3266 I BugleRcsEngine: [41] bejm.b: System Binding updated
+12-18 18:36:48.391  3222  3222 I RcsClientLib: Connecting SignupService
+12-18 18:36:48.393  3222  3222 I RcsClientLib: shouldUseCarrierServicesJibeService: true, CarrierServices rcs service found: true
+12-18 18:36:48.394  3222  3285 W BugleRcsEngine: [54] bemz.x: Unable to send diagnostic log
+12-18 18:36:48.397  3222  3539 I RcsClientLib: com.google.android.rcs.client.signup.SignupService connected
+12-18 18:36:48.398  3153  3166 I CarrierServices: [36] fhf.b: RcsAvailabilityManager: Calculating Rcs Availability
+12-18 18:36:48.402  3153  3166 I CarrierServices: [36] fjp.y: Bugle is default SMS app: true
+12-18 18:36:48.403  3153  3166 I CarrierServices: [36] fhf.b: Bugle has minimum required RCS permissions: true
+12-18 18:36:48.404  3153  3166 I CarrierServices: [36] fjp.x: Rcs is enabled from user settings: true
+12-18 18:36:48.422  3153  3166 I CarrierServices: [36] fhf.b: Config state is not ACCEPTED, provisioning still in progress
+12-18 18:36:48.422  3153  3166 I CarrierServices: [36] fhf.b: RcsAvailabilityManager: Rcs Availability still DISABLED_VIA_GSERVICES (RCS is disabled for this carrier by Google)
+12-18 18:36:48.423  3222  4415 I BugleRcs: RcsAvailabilityUpdaterRemote: updateRcsAvailabilityPostProcess, Get Updated RcsAvailability, RcsAvailability: DISABLED_VIA_GSERVICES, SimId: redacted-pii[20-chars]
+12-18 18:36:48.425  3222  3222 I RcsClientLib: Disconnecting SignupService
+12-18 18:36:48.431  3222  3293 I Bugle   : BroadcastReceiverAsyncWorkTracker: Acknowledging broadcast of com.google.android.apps.messaging.receiver.PhoneBootAndPackageReplacedReceiver@4618528
+12-18 18:36:48.432  3222  3286 I BugleRcsProvisioning: RcsProvisioningTrigger: onRcsAvailabilityUpdate : availability is updated to RCS is disabled for this carrier by Google, lastAvailability is null, simId hash = -7831141083833223943, isPev3Enabled = false
+12-18 18:36:48.440   485   861 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10140; state: DISABLED
+12-18 18:36:48.440   485   861 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10140; state: DISABLED
+12-18 18:36:48.442  3682  3682 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.google.android.apps.photos
+12-18 18:36:48.491   485   861 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:48.491   485   861 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:48.517   485   861 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10140; state: ENABLED
+12-18 18:36:48.537  3682  4644 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10140; state: ENABLED
+12-18 18:36:48.557   485  1983 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:48.557   485  1983 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:48.588   485   861 D ConnectivityService: requestNetwork for uid/pid:1000/485 asUid: 10140 activeRequest: null callbackRequest: 117 [NetworkRequest [ REQUEST id=118, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:36:48.590   485   719 D ConnectivityService: NetReassign [118 : null → 100] [c 1] [a 0] [i 1]
+12-18 18:36:48.590   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=118, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:48.590   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=118, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:48.590   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=118, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:48.590   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=118, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:48.619   485  1983 D ConnectivityService: requestNetwork for uid/pid:10140/3682 activeRequest: null callbackRequest: 119 [NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:36:48.620   485   719 D ConnectivityService: NetReassign [120 : null → 100] [c 0] [a 1] [i 0]
+12-18 18:36:48.620   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]
+12-18 18:36:48.620   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]
+12-18 18:36:48.620   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]
+12-18 18:36:48.620   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=120, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10140 RequestorUid: 10140 RequestorPkg: com.google.android.apps.photos UnderlyingNetworks: Null] ]
+12-18 18:36:48.681  1001  1273 D MmsSmsProvider: getSingleAddressId: insert new canonical_address for xxxxxx, _id=1
+12-18 18:36:48.689  1001  1273 D MmsSmsProvider: getThreadId: create new thread_id for recipients xxxxxxxx
+12-18 18:36:48.689  1001  1273 D MmsSmsProvider: insertThread: created new thread_id 1 for recipientIds xxxxxxx
+12-18 18:36:48.692  4641  4641 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:36:48.721  4641  4641 I AndroidRuntime: Using default boot image
+12-18 18:36:48.721  4641  4641 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:36:48.729  4641  4641 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:36:48.729  4641  4641 I app_process: Using CollectorTypeCC GC.
+12-18 18:36:48.753  3222  3539 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with delay 0 with queues:
+12-18 18:36:48.783   485  2163 W JobScheduler: Job didn't exist in JobStore: b8ac514 #u0a140/555000000 com.google.android.apps.photos/androidx.work.impl.background.systemjob.SystemJobService
+12-18 18:36:48.787  3222  3275 I BugleDataModel: ExpireWapPushSiMessageAction: no WAP Push SI messages. (empty)
+12-18 18:36:48.788  3222  3290 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.isGooglePlayServiceAvailable
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at asrx.call(PG:1)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.788  3222  3290 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.790  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.hasSentMessages
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at asry.call(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.790  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.hasTooFewConversations
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at asrz.call(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.790  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.wasDismissedByUser
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at assa.call(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.790  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.wasUpgradedRecently
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at assb.call(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.790  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.791  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.wasShownOnRecentVersion
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at asrq.call(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.791  3222  3293 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.happinessHashResolver
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at asrv.call(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.791  3222  3293 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.791  3222  3290 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.wasTouchedRecently
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at asrp.call(PG:1)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.791  3222  3290 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.795  3222  3290 D StrictMode: StrictMode policy violation: android.os.strictmode.CustomViolation: BugleSurveyCommonConditions.happinessHashResolver
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at android.os.StrictMode$AndroidBlockGuardPolicy.onCustomSlowCall(StrictMode.java:1625)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at android.os.StrictMode.noteSlowCall(StrictMode.java:2693)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at asrv.call(PG:1)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at bzat.a(PG:1)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at byyd.a(PG:3)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at cebx.a(PG:1)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at ceav.run(PG:4)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at cebz.run(PG:1)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at bkac.run(PG:1)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at bjzl.run(PG:2)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:48.795  3222  3290 D StrictMode: 	at bkam.run(PG:5)
+12-18 18:36:48.826  3222  3296 D MddListenableWorkerFactory: createWorker for class: com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim
+12-18 18:36:48.852   485  1076 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10152; state: DISABLED
+12-18 18:36:48.854   485  1076 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10152; state: DISABLED
+12-18 18:36:48.870  2294  2294 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10152; state: ENABLED
+12-18 18:36:48.914  2294  2709 D ThemeSanitizerReceiver: No config existed, skipping theme sanitizer
+12-18 18:36:48.952  4641  4641 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:36:48.952  4641  4641 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:36:48.955  3222  4643 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=7ef45f7e-11c7-48c7-8ff2-4d361171b451, tags={ com.google.android.apps.messaging.shared.datamodel.workqueue.WorkQueueWorkerShim, expire_wap_push_si_message- } ]
+12-18 18:36:48.981  4641  4641 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:36:48.981  4641  4641 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:36:48.986  3222  3296 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with delay 0 with queues:
+12-18 18:36:49.005   485  1076 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:49.005   485  1076 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:49.006   485  1076 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:49.006   485  1076 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:49.034  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 180708(10MB) AllocSpace objects, 4(208KB) LOS objects, 39% free, 16MB/27MB, paused 23us,18us total 221.489ms
+12-18 18:36:49.043  3222  3296 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=ea205cfc-998f-4589-ae75-5a3c5984e10e, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.google.android.apps.messaging.shared.telephony.impl.copyoftelephony.TelephonyOrphanedAttachmentsCollectorTikTokWorkItem } ]
+12-18 18:36:49.047  4641  4641 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:36:49.076   485   732 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:36:49.083   485   732 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:36:49.083   485   732 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:36:49.083   485   732 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:36:49.083   485   732 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:36:49.085   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:36:49.089   289   289 D Zygote  : Forked child process 4670
+12-18 18:36:49.093   485   533 I ActivityManager: Start proc 4670:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:36:49.119  4670  4670 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:36:49.120  4670  4670 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:36:49.120  4670  4670 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:36:49.127   430  3963 D BufferPoolAccessor2.0: bufferpool2 0x731b11c397c8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/6 (recycle/alloc) - 4/8 (fetch/transfer)
+12-18 18:36:49.127   430  3963 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 1
+12-18 18:36:49.132   383   406 I adbd    : jdwp connection from 4670
+12-18 18:36:49.137   485   732 W PackageManager: Cannot suspend the platform package: android
+12-18 18:36:49.137   485   732 W PackageManager: Cannot suspend package "com.google.android.permissioncontroller": required for permissions management
+12-18 18:36:49.137   485   732 W PackageManager: Cannot suspend package "com.google.android.dialer": is the default dialer
+12-18 18:36:49.137   485   732 W PackageManager: Cannot suspend package "com.google.android.packageinstaller": required for package installation
+12-18 18:36:49.137   485   732 W PackageManager: Cannot suspend package "com.google.android.apps.nexuslauncher": contains the active launcher
+12-18 18:36:49.155  4670  4670 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:36:49.161   439   821 D BufferPoolAccessor2.0: evictor expired: 1, evicted: 0
+12-18 18:36:49.176   288   334 I netd    : tetherGetStats() -> {[]} <1.93ms>
+12-18 18:36:49.176  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:36:49.179  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:36:49.185  1074  3419 W SystemServiceRegistry: No service published for: contexthub
+12-18 18:36:49.189  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:36:49.191  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:36:49.229  3222  3293 W BugleUsageStatistics: InstallReferrerFetcher: Bad response code: 2
+12-18 18:36:49.249  3153  3166 I CarrierServices: [36] fjp.f: RCS Configuration storage in Bugle is disabled by p/h flag, using ProvisioningEngineStateCacheUtil.getProvisioningConfigurationForGivenSimIfExist()
+12-18 18:36:49.263   288   334 I netd    : bandwidthRemoveInterfaceQuota(eth0) <0.44ms>
+12-18 18:36:49.264   288   334 I netd    : bandwidthSetInterfaceQuota(eth0, 9223372036854775807) <0.45ms>
+12-18 18:36:49.269  1074  2780 W ctxmgr  : [UpdateFenceRegistrationOperation] Gesture nano app is not available. [CONTEXT service_id=47 ]
+12-18 18:36:49.274   485  1933 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:49.274   485  1933 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:49.276  1534  1589 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=74590f3f-e8f6-4e85-b203-b49bd744d7ce, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.google.android.apps.wellbeing.autodnd.SettingsInjectionWorker } ]
+12-18 18:36:49.276   485   778 D NetworkStatsObservers: Unregistering RequestInfo from pid/uid:485/1000(android) for DataUsageRequest [ requestId=9, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3442910 ] accessLevel:3
+12-18 18:36:49.277   485   708 D NetworkStatsObservers: Registering observer for RequestInfo from pid/uid:485/1000(android) for DataUsageRequest [ requestId=10, networkTemplate=NetworkTemplate: matchRule=MOBILE, matchSubscriberIds=[310260...], matchWifiNetworkKeys=[], metered=YES, defaultNetwork=NO, thresholdInBytes=3436444 ] accessLevel:3
+12-18 18:36:49.279  3222  3293 E AndroidFutures: Failed to register for com.google.android.apps.messaging#com.google.android.apps.messaging
+12-18 18:36:49.279  3222  3293 E AndroidFutures: byzf: 
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.Application creation(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	at tk_trace.BuglePhoneApplicationBase#attatchBaseContext(Unknown Source:0)
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 	Suppressed: byze: 
+12-18 18:36:49.279  3222  3293 E AndroidFutures: 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-18 18:36:49.292  3222  4643 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with delay 0 with queues:
+12-18 18:36:49.296   288   334 I netd    : tetherGetStats() -> {[]} <0.36ms>
+12-18 18:36:49.302   779   779 D TileServices: Couldn't find tile for ComponentInfo{com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.focusmode.quicksettings.FocusModeTileService}
+12-18 18:36:49.322  4670  4670 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:36:49.357  1534  1612 W fxb     : Unsupported: feature flag disabled.
+12-18 18:36:49.358  4670  4670 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:36:49.358  4670  4670 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:36:49.358  4670  4670 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:36:49.361  4670  4670 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:36:49.362  4670  4670 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:36:49.370  4670  4670 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:36:49.371  4670  4670 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:36:49.372  4670  4670 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:36:49.372  4670  4670 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:49.373  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:49.373  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:49.374  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:49.374  4670  4670 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:49.376  3222  4643 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with delay 0 with queues:
+12-18 18:36:49.385  4670  4670 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:49.390  4670  4670 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:49.390  4670  4670 I MonitoringInstr: newApplication called!
+12-18 18:36:49.412  4670  4670 I MonitoringInstr: Instrumentation started!
+12-18 18:36:49.418  4670  4670 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.SalatAudioTest}]
+12-18 18:36:49.418  4670  4670 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:36:49.429  4670  4685 D AndroidJUnitRunner: onStart is called.
+12-18 18:36:49.433   485  1527 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:49.433   485  1527 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:49.434   485  1527 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:49.434   485  1527 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:49.435  1534  1584 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=a273521c-3d06-43ba-b718-ecd2b8382189, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker, TikTokWorker#com.google.android.apps.wellbeing.widget.WidgetFlagCheckWorker } ]
+12-18 18:36:49.440  4670  4670 I MonitoringInstr: No JSBridge.
+12-18 18:36:49.441  3222  4643 I BugleDataModel: PendingMessagesProcessor: process from ProcessPendingMessagesAction due to scheduled processing with delay 0 with queues:
+12-18 18:36:49.447   485  1932 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10174; state: DISABLED
+12-18 18:36:49.448  4670  4685 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.SalatAudioTest]
+12-18 18:36:49.456  4670  4685 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:36:49.457  4670  4685 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:36:49.457  4670  4685 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:36:49.457  4670  4685 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:36:49.457  4670  4685 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:36:49.457  4670  4685 I TestRunner: run started: 1 tests
+12-18 18:36:49.457  4670  4685 I TestRunner: started: speaksOnTheAlarmStreamOnSilent(com.soliman.noor.SalatAudioTest)
+12-18 18:36:49.478   485  1933 I MediaFocusControl: requestAudioFocus() from uid/pid 10174/4670 AA=USAGE_ALARM/CONTENT_TYPE_SPEECH clientId=android.media.AudioManager@f9688e8com.soliman.noor.e@c3f2b01 callingPack=com.soliman.masira req=2 flags=0x0 sdk=36
+12-18 18:36:49.478   485  1933 I AudioService.FadeOutManager: unfadeOutUid() uid:10174
+12-18 18:36:49.488   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 7
+12-18 18:36:49.490   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 3
+12-18 18:36:49.491  1695  1695 W YT.MDX.yxq: CastAppId for type 0 not found. Defaulting to mainCastAppId.
+12-18 18:36:49.493   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 7
+12-18 18:36:49.494  1695  1695 W YT.MDX.yxq: CastAppId for type 0 not found. Defaulting to mainCastAppId.
+12-18 18:36:49.499   430  1206 D NuPlayerDriver: NuPlayerDriver(0x731af1c27fb0) created, clientPid(4670)
+12-18 18:36:49.500   131   131 I hwservicemanager: getTransport: Cannot find entry android.hardware.media.omx@1.0::IOmx/default in either framework or device VINTF manifest.
+12-18 18:36:49.501   430  1206 D MediaPlayerService: OMX service is not available
+12-18 18:36:49.529   430  4693 D GenericSource: FileSource remote
+12-18 18:36:49.532   424   424 D MediaBufferGroup: creating MemoryDealer
+12-18 18:36:49.540  4670  4685 I NoorPrayerAudio: salat usage=alarm gain=35
+12-18 18:36:49.541   430  4692 I GenericSource: start
+12-18 18:36:49.544   485  1235 D ConnectivityService: requestNetwork for uid/pid:10127/1695 activeRequest: null callbackRequest: 121 [NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10127 RequestorUid: 10127 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:36:49.545   485   719 D ConnectivityService: NetReassign [122 : null → 100] [c 0] [a 1] [i 0]
+12-18 18:36:49.546   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10127 RequestorUid: 10127 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-18 18:36:49.546   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10127 RequestorUid: 10127 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-18 18:36:49.546   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10127 RequestorUid: 10127 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-18 18:36:49.546   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=122, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10127 RequestorUid: 10127 RequestorPkg: com.google.android.apps.youtube.music UnderlyingNetworks: Null] ]
+12-18 18:36:49.550   430  4697 D CCodec  : allocate(c2.android.raw.decoder)
+12-18 18:36:49.551   430  4697 I CCodec  : setting up 'default' as default (vendor) store
+12-18 18:36:49.551   439   895 V C2Store : in init
+12-18 18:36:49.551   439   895 V C2Store : loading dll
+12-18 18:36:49.554   430  4697 I CCodec  : Created component [c2.android.raw.decoder]
+12-18 18:36:49.554   430  4697 D CCodecConfig: read media type: audio/raw
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+12-18 18:36:49.555   430  4697 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-18 18:36:49.556   430  4697 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-18 18:36:49.556   430  4697 D CCodecConfig: c2 config diff is Dict {
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 65536
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 input.delay.value = 0
+12-18 18:36:49.556   430  4697 D CCodecConfig:   string input.media-type.value = "audio/raw"
+12-18 18:36:49.556   430  4697 D CCodecConfig:   string output.media-type.value = "audio/raw"
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 raw.pcm-encoding.value = 0
+12-18 18:36:49.556   430  4697 D CCodecConfig:   c2::u32 raw.sample-rate.value = 44100
+12-18 18:36:49.556   430  4697 D CCodecConfig: }
+12-18 18:36:49.556   430  4697 D MediaCodec: flushMediametrics
+12-18 18:36:49.556   430  4697 D CCodec  : [c2.android.raw.decoder] buffers are bound to CCodec for this session
+12-18 18:36:49.556   430  4697 D CCodecConfig: no c2 equivalents for durationUs
+12-18 18:36:49.556   430  4697 D CCodecConfig: no c2 equivalents for bits-per-sample
+12-18 18:36:49.556   430  4697 D CCodecConfig: no c2 equivalents for flags
+12-18 18:36:49.556   430  4697 D CCodecConfig: config failed => CORRUPTED
+12-18 18:36:49.557   430  4697 D CCodecConfig: c2 config diff is   c2::u32 raw.channel-count.value = 1
+12-18 18:36:49.557   430  4697 D CCodecConfig:   c2::u32 raw.sample-rate.value = 24000
+12-18 18:36:49.557   430  4697 W Codec2Client: query -- param skipped: index = 1107298332.
+12-18 18:36:49.557   430  4697 D CCodec  : client requested max input size 32768, which is smaller than what component recommended (65536); overriding with component recommendation.
+12-18 18:36:49.557   430  4697 W CCodec  : This behavior is subject to change. It is recommended that app developers double check whether the requested max input size is in reasonable range.
+12-18 18:36:49.557   430  4697 D CCodec  : encoding statistics level = 0
+12-18 18:36:49.557   430  4697 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t bitrate = 64000
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t channel-count = 1
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t max-input-size = 65536
+12-18 18:36:49.557   430  4697 D CCodec  :   string mime = "audio/raw"
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t pcm-encoding = 2
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t sample-rate = 24000
+12-18 18:36:49.557   430  4697 D CCodec  : }
+12-18 18:36:49.557   430  4697 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t android._codec-pcm-encoding = 2
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t channel-count = 1
+12-18 18:36:49.557   430  4697 D CCodec  :   string mime = "audio/raw"
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t pcm-encoding = 2
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t sample-rate = 24000
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t channel-mask = 0
+12-18 18:36:49.557   430  4697 D CCodec  :   int32_t android._config-pcm-encoding = 2
+12-18 18:36:49.557   430  4697 D CCodec  : }
+12-18 18:36:49.557   430  4697 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+12-18 18:36:49.557   430  4697 I MediaCodec: MediaCodec will operate in async mode
+12-18 18:36:49.557   430  4696 D MediaCodec: keep callback message for reclaim
+12-18 18:36:49.562   430  4697 W Codec2Client: query -- param skipped: index = 1342179345.
+12-18 18:36:49.562   430  4697 W Codec2Client: query -- param skipped: index = 2415921170.
+12-18 18:36:49.563   439   895 D BufferPoolAccessor2.0: bufferpool2 0x704e186f72e8 : 0(0 size) total buffers - 0(0 size) used buffers - 36/40 (recycle/alloc) - 4/40 (fetch/transfer)
+12-18 18:36:49.563   439   895 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x704e186f72e8 cached: 0/0M, 0/0% in use; allocs: 40, 90% recycled; transfers: 40, 90% unfetched
+12-18 18:36:49.563   439   895 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x704e186fb5f8 cached: 0/0M, 0/0% in use; allocs: 28, 89% recycled; transfers: 28, 89% unfetched
+12-18 18:36:49.563   430  4697 D CCodecBufferChannel: [c2.android.raw.decoder#821] Created input block pool with allocatorID 16 => poolID 25 - OK (0)
+12-18 18:36:49.563   430  3967 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x731b11c2e808 cached: 0/0M, 0/0% in use; allocs: 41, 80% recycled; transfers: 80, 90% unfetched
+12-18 18:36:49.564   430  3967 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x731b11c2a058 cached: 0/0M, 0/0% in use; allocs: 29, 72% recycled; transfers: 56, 86% unfetched
+12-18 18:36:49.564   430  3967 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x731b11c397c8 cached: 0/0M, 0/0% in use; allocs: 6, 17% recycled; transfers: 8, 50% unfetched
+12-18 18:36:49.564   430  4697 I CCodecBufferChannel: [c2.android.raw.decoder#821] Created output block pool with allocatorID 16 => poolID 34 - OK
+12-18 18:36:49.564   430  4697 D CCodecBufferChannel: [c2.android.raw.decoder#821] Configured output block pool ids 34 => OK
+12-18 18:36:49.565   439  4698 D SimpleC2Component: Using output block pool with poolID 34 => got 34 - 0
+12-18 18:36:49.567   361   361 D AudioFlinger: Client defaulted notificationFrames to 6072 for frameCount 12144
+12-18 18:36:49.567   361   361 D AF::TrackHandle: OpPlayAudio: track:63 usage:4 not muted
+12-18 18:36:49.570   430  4695 D AudioTrack: getTimestamp_l(23): device stall time corrected using current time 91276821191
+12-18 18:36:49.619  1695  2569 W YouTubeMusic: Unknown task tag mdx_background_scanner; aborting...
+12-18 18:36:49.659   361   469 D AudioFlinger: mixer(0x76fc379e19a0) throttle end: throttle time(34)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : Failed to get GrowthKitJobScheduler in GrowthKitBootCompletedBroadcastReceiver So GrowthKit failed to schedule jobs after package replaced / boot completed.
+12-18 18:36:49.844  4310  4310 W GnpSdk  : java.lang.NullPointerException: Unable to get GrowthKit Component from host app: com.google.android.calendar
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at cal.ufr.a(PG:15)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at com.google.android.libraries.internal.growth.growthkit.inject.GrowthKitBootCompletedBroadcastReceiver.onReceive(PG:1)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4307)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2153)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.os.Looper.loopOnce(Looper.java:201)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.os.Looper.loop(Looper.java:288)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-18 18:36:49.844  4310  4310 W GnpSdk  : 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-18 18:36:49.884   485  1235 D ConnectivityService: requestNetwork for uid/pid:1000/485 asUid: 10123 activeRequest: null callbackRequest: 123 [NetworkRequest [ REQUEST id=124, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:36:49.886   485   719 D ConnectivityService: NetReassign [124 : null → 100] [c 0] [a 0] [i 1]
+12-18 18:36:49.889   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=124, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:49.889   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=124, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:49.889   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=124, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:49.889   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=124, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10123 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]
+12-18 18:36:49.889   485   485 D OomAdjuster: Not killing cached processes
+12-18 18:36:49.892  1394  1394 D CellBroadcastReceiver: onReceive Intent { act=android.intent.action.BOOT_COMPLETED flg=0x89000010 cmp=com.google.android.cellbroadcastreceiver/com.android.cellbroadcastreceiver.CellBroadcastReceiver (has extras) }
+12-18 18:36:49.905   485  2072 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10105; state: DISABLED
+12-18 18:36:49.905   485  2072 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10105; state: DISABLED
+12-18 18:36:49.905   485  2072 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10105; state: DISABLED
+12-18 18:36:49.905   485  2072 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10105; state: ENABLED
+12-18 18:36:49.906   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10105; state: ENABLED
+12-18 18:36:49.911   289   289 D Zygote  : Forked child process 4707
+12-18 18:36:49.912   485   533 I ActivityManager: Start proc 4707:com.google.android.configupdater/u0a105 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-18 18:36:49.924  1394  4706 D CellBroadcastContentProvider: database changed: notifying observers...
+12-18 18:36:49.930  4707  4707 I d.configupdater: Using CollectorTypeCC GC.
+12-18 18:36:49.933  4707  4707 W d.configupdater: Unexpected CPU variant for x86: x86_64.
+12-18 18:36:49.933  4707  4707 W d.configupdater: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:36:49.943   485  1235 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10105; state: DISABLED
+12-18 18:36:49.943   485  1235 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10105; state: DISABLED
+12-18 18:36:49.944   383   406 I adbd    : jdwp connection from 4707
+12-18 18:36:49.974  4707  4707 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10105; state: ENABLED
+12-18 18:36:50.012  4707  4707 D nativeloader: Configuring vendor-classloader-namespace for unbundled product apk /product/priv-app/ConfigUpdater/ConfigUpdater.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/ConfigUpdater/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.configupdater:/product/lib64:/system/product/lib64
+12-18 18:36:50.034  4707  4707 V GraphicsEnvironment: ANGLE Developer option for 'com.google.android.configupdater' set to: 'default'
+12-18 18:36:50.034  4707  4707 V GraphicsEnvironment: ANGLE GameManagerService for com.google.android.configupdater: false
+12-18 18:36:50.034  4707  4707 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:36:50.035  4707  4707 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:50.035  4707  4707 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:50.046  4707  4707 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10105; state: ENABLED
+12-18 18:36:50.046   485  2072 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10105; state: ENABLED
+12-18 18:36:50.051  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.053  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.055  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.060  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.062  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.067  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.068  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.071  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.073  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.078  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.081  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.083  4707  4707 E ConfigUpdater: ignoring update request
+12-18 18:36:50.087  4707  4707 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10105; state: ENABLED
+12-18 18:36:50.126   485  1235 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10137; state: DISABLED
+12-18 18:36:50.126   485  1235 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10137; state: DISABLED
+12-18 18:36:50.127   430  3963 D BufferPoolAccessor2.0: evictor expired: 4, evicted: 0
+12-18 18:36:50.128  3086  3086 V ActivityThread: getPackageInfo() caused update to cached ApplicationInfo for package com.google.android.deskclock
+12-18 18:36:50.161   439   821 D BufferPoolAccessor2.0: evictor expired: 4, evicted: 0
+12-18 18:36:50.175  3086  3086 I AlarmClock: AlarmInitReceiver android.intent.action.BOOT_COMPLETED
+12-18 18:36:50.220  3086  3086 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10137; state: ENABLED
+12-18 18:36:50.222   485  1932 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10137; state: ENABLED
+12-18 18:36:50.242  1441  1462 I GnpSdk  : [GrowthKitBootCompletedListener] GrowthKit disabled by flag. Aborting GrowthKitBootCompletedBroadcastReceiver
+12-18 18:36:50.253   430  3854 D NuPlayerDriver: stop(0x731af1c27fb0)
+12-18 18:36:50.286  4670  4685 V MediaPlayer: resetDrmState:  mDrmInfo=null mDrmProvisioningThread=null mPrepareDrmInProgress=false mActiveDrmScheme=false
+12-18 18:36:50.286  4670  4685 V MediaPlayer: cleanDrmObj: mDrmObj=null mDrmSessionId=null
+12-18 18:36:50.286   430  4504 D NuPlayerDriver: reset(0x731af1c27fb0) at state 8
+12-18 18:36:50.290   439   859 D BufferPoolAccessor2.0: Destruction - bufferpool2 0x704e186fb5f8 cached: 0/0M, 0/0% in use; allocs: 0, 0% recycled; transfers: 0, 0% unfetched
+12-18 18:36:50.290   430  4696 D MediaCodec: flushMediametrics
+12-18 18:36:50.291   430  4692 D NuPlayerDriver: notifyResetComplete(0x731af1c27fb0)
+12-18 18:36:50.291   430  4504 W AMessage: failed to post message as target looper for handler 0 is gone.
+12-18 18:36:50.295   485  2071 I MediaFocusControl: abandonAudioFocus() from uid/pid 10174/4670 clientId=android.media.AudioManager@f9688e8com.soliman.noor.e@c3f2b01
+12-18 18:36:50.301  4670  4685 I TestRunner: finished: speaksOnTheAlarmStreamOnSilent(com.soliman.noor.SalatAudioTest)
+12-18 18:36:50.303  4670  4685 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:36:50.307   485  1235 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:36:50.308  4074  4074 D CompatibilityChangeReporter: Compat change id reported: 150939131; UID 10085; state: ENABLED
+12-18 18:36:50.310  4074  4074 I ProvidersCache: Updating roots due to change on user 0at content://com.google.android.apps.docs.storage/root
+12-18 18:36:50.312   485  1235 I ActivityManager: Killing 4670:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:36:50.313   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 1
+12-18 18:36:50.325  4641  4641 I app_process: System.exit called, status: 0
+12-18 18:36:50.325  4641  4641 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:36:50.334   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 3
+12-18 18:36:50.340   779  1075 I vol.Events: writeEvent level_changed STREAM_ALARM 1
+12-18 18:36:50.342   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 4670 in 26ms
+12-18 18:36:50.553     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-18 18:36:50.556     0     0 I binder  : undelivered transaction 305300, process died.
+12-18 18:36:50.352   289   289 I Zygote  : Process 4670 exited due to signal 9 (Killed)
+12-18 18:36:50.367   485  1527 D ConnectivityService: requestNetwork for uid/pid:10109/1441 activeRequest: null callbackRequest: 125 [NetworkRequest [ REQUEST id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10109 RequestorUid: 10109 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]] callback flags: 0 order: 2147483647
+12-18 18:36:50.368  1441  1470 I DialerRestartCompletedReceiver: com.android.dialer.businessvoice.verifiedcall.impl.registration.RestartCompletedReceiver.lambda$enqueueWorker$2:116 Enqueued worker: CONSTELLATION_SYNC
+12-18 18:36:50.372   485   719 D ConnectivityService: NetReassign [126 : null → 100] [c 0] [a 4] [i 1]
+12-18 18:36:50.372   485   710 D WifiNetworkFactory: got request NetworkRequest [ REQUEST id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10109 RequestorUid: 10109 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 18:36:50.372   485   710 D UntrustedWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10109 RequestorUid: 10109 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 18:36:50.372   485   710 D OemPaidWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10109 RequestorUid: 10109 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 18:36:50.372   485   710 D MultiInternetWifiNetworkFactory: got request NetworkRequest [ REQUEST id=126, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VCN_MANAGED Uid: 10109 RequestorUid: 10109 RequestorPkg: com.google.android.dialer UnderlyingNetworks: Null] ]
+12-18 18:36:50.373   780   903 I PermissionControllerServiceImpl: Updating user sensitive for uid 10110
+12-18 18:36:50.598     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4768 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:36:50.408   485   485 I Telecom : DefaultDialerCache: Refreshing default dialer for user 0: now com.google.android.dialer: DDC.oR@AaQ
+12-18 18:36:50.410   974   974 V MediaPlayerList: mPackageChangedBroadcastReceiver: action: android.intent.action.PACKAGE_CHANGED
+12-18 18:36:50.410   974   974 D MediaPlayerList: Name of package changed: com.google.android.apps.messaging
+12-18 18:36:50.422   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:36:50.430   485   598 I RoleService: Granting default roles...
+12-18 18:36:50.431  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 169608(10MB) AllocSpace objects, 0(0B) LOS objects, 37% free, 17MB/27MB, paused 19us,16us total 243.468ms
+12-18 18:36:50.441   485   532 W ActivityManager: Error shutting down UiAutomationConnection
+12-18 18:36:50.441   485   589 D CompatibilityChangeReporter: Compat change id reported: 218533173; UID 10141; state: ENABLED
+12-18 18:36:50.645     0     0 I binder  : 485:532 transaction failed 29189/-22, size 88-0 line 3191
+12-18 18:36:50.447   485   608 I InputReader: Reconfiguring input devices, changes=KEYBOARD_LAYOUTS | 
+12-18 18:36:50.449   430  4758 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-18 18:36:50.452   439   860 I hw-BpHwBinder: onLastStrongRef automatically unlinking death recipients
+12-18 18:36:50.656     0     0 I logd    : logdr: UID=2000 GID=2000 PID=4772 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

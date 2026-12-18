@@ -1,0 +1,292 @@
+--------- beginning of main
+12-18 18:36:52.775  1276  4274 I Icing   : Indexing com.google.android.deskclock-internal.3p:Alarm_cross_device from com.google.android.deskclock
+12-18 18:36:52.799  1276  4274 E SQLiteLog: (1) no such table: Alarm_cross_device_com.google.android.deskclock_seq_table in "SELECT * FROM [Alarm_cross_device_com.google.android.deskclock_seq_table] WHERE seqno>0 AND tag IS NULL ORDER BY seqno LIMIT 20"
+12-18 18:36:52.808  1276  4274 E Icing   : Cursor call threw an exception: no such table: Alarm_cross_device_com.google.android.deskclock_seq_table (code 1 SQLITE_ERROR): , while compiling: SELECT * FROM [Alarm_cross_device_com.google.android.deskclock_seq_table] WHERE seqno>0 AND tag IS NULL ORDER BY seqno LIMIT 20
+12-18 18:36:52.808  1276  4274 I Icing   : Indexing done com.google.android.deskclock-internal.3p:Alarm_cross_device
+12-18 18:36:52.808  1276  4274 E Icing   : Aborting indexing of corpus internal.3p:Alarm_cross_device
+12-18 18:36:52.808  1276  4274 I Icing   : Indexing com.google.android.deskclock-internal.3p:Stopwatch_cross_device from com.google.android.deskclock
+12-18 18:36:52.808  1276  4274 E SQLiteLog: (1) no such table: Stopwatch_cross_device_com.google.android.deskclock_seq_table in "SELECT * FROM [Stopwatch_cross_device_com.google.android.deskclock_seq_table] WHERE seqno>0 AND tag IS NULL ORDER BY seqno LIMIT
+12-18 18:36:52.808  1276  4274 E Icing   : Cursor call threw an exception: no such table: Stopwatch_cross_device_com.google.android.deskclock_seq_table (code 1 SQLITE_ERROR): , while compiling: SELECT * FROM [Stopwatch_cross_device_com.google.android.deskclock_seq_table] WHERE seqno>0 AND tag IS NULL ORDER BY seqno LIMIT 20
+12-18 18:36:52.809  1276  4274 I Icing   : Indexing done com.google.android.deskclock-internal.3p:Stopwatch_cross_device
+12-18 18:36:52.809  1276  4274 E Icing   : Aborting indexing of corpus internal.3p:Stopwatch_cross_device
+12-18 18:36:52.809  4860  4918 D CompatibilityChangeReporter: Compat change id reported: 160794467; UID 10144; state: ENABLED
+12-18 18:36:52.834  4860  4920 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10144; state: ENABLED
+--------- beginning of system
+12-18 18:36:52.836   485  1515 D CompatibilityChangeReporter: Compat change id reported: 194532703; UID 10144; state: ENABLED
+12-18 18:36:52.838  4860  4860 W iss     : AccountUtils: For b/73513912, load account content://com.google.android.gm.sapi/account.-2137146394 from MailAppProvider. Is account valid result: 1. [CONTEXT android_log_tag="AccountUtils" ]
+12-18 18:36:52.838  4860  4860 W iss     : AccountUtils: For b/73513912, load account content://com.google.android.gm.email.provider/account.-437561172?suppress_combined%3Dtrue from MailAppProvider. Is account valid result: 1. [CONTEXT android_log_tag="AccountUtils" ]
+12-18 18:36:52.839  4860  4860 W iss     : [Gmail] PhenotypeManagerImpl: Account is null, skip calling setAccount.
+12-18 18:36:52.856  4954  4954 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-18 18:36:52.857   485  1688 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:52.858   485  1688 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:52.860  4954  4954 I AndroidRuntime: Using default boot image
+12-18 18:36:52.860  4954  4954 I AndroidRuntime: Leaving lock profiling enabled
+12-18 18:36:52.862  4954  4954 I app_process: Core platform API reporting enabled, enforcing=false
+12-18 18:36:52.863  4954  4954 I app_process: Using CollectorTypeCC GC.
+12-18 18:36:52.863   485  1515 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:52.863   485  1515 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:52.888   485  1515 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:52.888   485  1515 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:52.933  4860  4932 W ymo     : Toggling Chat components off.
+12-18 18:36:52.957  4860  4917 W DynamiteModule: Local module descriptor class for com.google.android.gms.providerinstaller.dynamite not found.
+12-18 18:36:52.969  4954  4954 D app_process: Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-18 18:36:52.969  4954  4954 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt70l.dat
+12-18 18:36:52.978  1074  1759 E AuthPII : [GoogleAccountDataServiceImpl] getToken() -> BAD_AUTHENTICATION. App: com.google.android.gms, Service: oauth2:https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/account.capabilities https://www.googleapis.com/auth/account.service_flags
+12-18 18:36:52.978  1074  1759 E AuthPII : abcp: Long live credential not available.
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mbt.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mca.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lzx.m(:com.google.android.gms@231818047@23.18.18 (190800-535401451):48)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lyz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lze.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mcs.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mcs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lye.hasFeatures(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.accounts.AbstractAccountAuthenticator$Transport.hasFeatures(AbstractAccountAuthenticator.java:313)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.accounts.IAccountAuthenticator$Stub.onTransact(IAccountAuthenticator.java:288)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at aumo.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at aoey.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 18:36:52.978  1074  1759 E AuthPII : Message is Long live credential not available.
+12-18 18:36:52.978  1074  1759 E AuthPII : abcp: Long live credential not available.
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mbt.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mca.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lzx.m(:com.google.android.gms@231818047@23.18.18 (190800-535401451):48)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lyz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lze.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mcs.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at mcs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at lye.hasFeatures(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.accounts.AbstractAccountAuthenticator$Transport.hasFeatures(AbstractAccountAuthenticator.java:313)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.accounts.IAccountAuthenticator$Stub.onTransact(IAccountAuthenticator.java:288)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at aumo.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at aoey.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-18 18:36:52.978  1074  1759 E AuthPII : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 18:36:52.984  1074  1759 W Auth    : [AccountStateSyncher] Unable to look up account state from server: couldn't fetch accessToken [CONTEXT service_id=153 ]
+12-18 18:36:52.984  1074  1759 W Auth    : [GaiaServicesFlagManager] Services not available! [CONTEXT service_id=153 ]
+12-18 18:36:52.985  4954  4954 W app_process: Unexpected CPU variant for x86: x86_64.
+12-18 18:36:52.985  4954  4954 W app_process: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:36:52.994  1074  3986 I WakefulBroadcastRcvr: Processing wakeful broadcast: BootOrGmsUpdated
+12-18 18:36:52.999  1074  4849 I NearbyConnections: Runtime state initialization complete. Nearby connections setting is disabled [CONTEXT service_id=54 ]
+12-18 18:36:53.022  1074  1332 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode. [CONTEXT service_id=54 ]
+12-18 18:36:53.029  4954  4954 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+12-18 18:36:53.037   485  1688 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: start instr
+12-18 18:36:53.043   485  1688 D CompatibilityChangeReporter: Compat change id reported: 135634846; UID 10174; state: DISABLED
+12-18 18:36:53.043   485  1688 D CompatibilityChangeReporter: Compat change id reported: 177438394; UID 10174; state: DISABLED
+12-18 18:36:53.043   485  1688 D CompatibilityChangeReporter: Compat change id reported: 135772972; UID 10174; state: DISABLED
+12-18 18:36:53.044   485  1688 D CompatibilityChangeReporter: Compat change id reported: 135754954; UID 10174; state: ENABLED
+12-18 18:36:53.044   485   533 D CompatibilityChangeReporter: Compat change id reported: 143937733; UID 10174; state: ENABLED
+12-18 18:36:53.044  1074  3262 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-18 18:36:53.050   289   289 D Zygote  : Forked child process 4995
+12-18 18:36:53.053   485   533 I ActivityManager: Start proc 4995:com.soliman.masira/u0a174 for added application com.soliman.masira
+12-18 18:36:53.056  4995  4995 I .soliman.masira: Using CollectorTypeCC GC.
+12-18 18:36:53.061  1074  1332 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name [CONTEXT service_id=54 ]
+12-18 18:36:53.069  4995  4995 W .soliman.masira: Unexpected CPU variant for x86: x86_64.
+12-18 18:36:53.069  4995  4995 W .soliman.masira: Known variants: atom, sandybridge, silvermont, kabylake, default
+12-18 18:36:53.071  4860  4917 W ProviderInstaller: Failed to load providerinstaller module: No acceptable module com.google.android.gms.providerinstaller.dynamite found. Local version is 0 and remote version is 0.
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: UID for network attribution might be misset for tag 805307399 [CONTEXT service_id=39 ]
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: dhwp: FULL
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at d.N(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aobf.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):14)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzt.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzk.d(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzp.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzk.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):5)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aqzk.execute(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at apiy.h(:com.google.android.gms@231818047@23.18.18 (190800-535401451):51)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at apit.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aced.c(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at aced.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):7)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1137)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:637)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at acjn.run(:com.google.android.gms@231818047@23.18.18 (190800-535401451):0)
+12-18 18:36:53.088  1074  2780 E GmsConnectionFactory: 	at java.lang.Thread.run(Thread.java:1012)
+12-18 18:36:53.094  4860  4917 D nativeloader: Configuring classloader-namespace for other apk /system/framework/com.android.media.remotedisplay.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 18:36:53.097  4860  4917 D nativeloader: Configuring classloader-namespace for other apk /system/framework/com.android.location.provider.jar. target_sdk_version=33, uses_libraries=ALL, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms
+12-18 18:36:53.100   383   406 I adbd    : jdwp connection from 4995
+12-18 18:36:53.101  1276  4979 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.games [CONTEXT service_id=231 ]
+12-18 18:36:53.102  1276  4979 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.maps#com.google.android.gms [CONTEXT service_id=231 ]
+12-18 18:36:53.102  1276  4979 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.cast [CONTEXT service_id=231 ]
+12-18 18:36:53.102  1276  4979 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.mobile_data_plan [CONTEXT service_id=231 ]
+12-18 18:36:53.102  4860  4917 D nativeloader: Configuring vendor-classloader-namespace for unbundled product apk /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk. target_sdk_version=33, uses_libraries=, library_path=/product/priv-app/PrebuiltGmsCore/lib/x86_64:/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.gms:/product/lib64:/system/product/lib64
+12-18 18:36:53.104  1276  4979 E PhenotypeRegOp: Attempting to overwrite config package for com.google.android.gms.udc [CONTEXT service_id=231 ]
+12-18 18:36:53.116   485  2077 D CompatibilityChangeReporter: Compat change id reported: 168419799; UID 10174; state: DISABLED
+12-18 18:36:53.116   485  2077 D CompatibilityChangeReporter: Compat change id reported: 273564678; UID 10174; state: DISABLED
+12-18 18:36:53.141  4860  4917 V NativeCrypto: Registering com/google/android/gms/org/conscrypt/NativeCrypto's 295 native methods...
+12-18 18:36:53.178  4860  4917 I ProviderInstaller: Installed default security provider GmsCore_OpenSSL
+12-18 18:36:53.195  4995  4995 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10174; state: ENABLED
+12-18 18:36:53.199  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567])
+12-18 18:36:53.200  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914])
+12-18 18:36:53.200  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756])
+12-18 18:36:53.201  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624])
+12-18 18:36:53.204  4995  4995 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar:/system/framework/android.test.mock.jar:/system/framework/android.test.base.jar:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.soliman.masira
+12-18 18:36:53.207  4995  4995 V GraphicsEnvironment: ANGLE Developer option for 'com.soliman.masira' set to: 'default'
+12-18 18:36:53.207  4995  4995 V GraphicsEnvironment: ANGLE GameManagerService for com.soliman.masira: false
+12-18 18:36:53.207  4995  4995 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-18 18:36:53.213  4995  4995 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:36:53.219  4995  4995 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.mock.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:36:53.222  4995  4995 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/android.test.base.jar
+12-18 18:36:53.228   485  2068 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:53.228   485  2068 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:53.232  4995  4995 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=2 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]})
+12-18 18:36:53.232  4995  4995 D nativeloader: Configuring classloader-namespace for other apk /system/framework/android.test.runner.jar. target_sdk_version=36, uses_libraries=ALL, library_path=/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/lib/x86_64:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/lib/x86_64, permitted_path=/data:/mnt/expand
+12-18 18:36:53.233  4995  4995 W .soliman.masira: ClassLoaderContext shared library size mismatch. Expected=0, found=3 (PCL[] | PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:53.233  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:53.234  1074  3580 E AuthPII : [GoogleAccountDataServiceImpl] getToken() -> BAD_AUTHENTICATION. App: com.google.android.gms, Service: oauth2:https://www.googleapis.com/auth/userinfo.email https://www.googleapis.com/auth/account.capabilities https://www.googleapis.com/auth/account.service_flags
+12-18 18:36:53.234  1074  3580 E AuthPII : abcp: Long live credential not available.
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mbt.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mca.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lzx.m(:com.google.android.gms@231818047@23.18.18 (190800-535401451):48)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lyz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lze.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mcs.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mcs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lye.hasFeatures(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.accounts.AbstractAccountAuthenticator$Transport.hasFeatures(AbstractAccountAuthenticator.java:313)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.accounts.IAccountAuthenticator$Stub.onTransact(IAccountAuthenticator.java:288)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at aumo.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at aoey.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 18:36:53.234  1074  3580 E AuthPII : Message is Long live credential not available.
+12-18 18:36:53.234  1074  3580 E AuthPII : abcp: Long live credential not available.
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mbt.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):8)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mca.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lzx.m(:com.google.android.gms@231818047@23.18.18 (190800-535401451):48)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lyz.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lze.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mcs.b(:com.google.android.gms@231818047@23.18.18 (190800-535401451):3)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at mcs.a(:com.google.android.gms@231818047@23.18.18 (190800-535401451):6)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at lye.hasFeatures(:com.google.android.gms@231818047@23.18.18 (190800-535401451):2)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.accounts.AbstractAccountAuthenticator$Transport.hasFeatures(AbstractAccountAuthenticator.java:313)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.accounts.IAccountAuthenticator$Stub.onTransact(IAccountAuthenticator.java:288)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at aumo.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):1)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.transact(Binder.java:1164)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at aoey.onTransact(:com.google.android.gms@231818047@23.18.18 (190800-535401451):22)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.execTransactInternal(Binder.java:1285)
+12-18 18:36:53.234  1074  3580 E AuthPII : 	at android.os.Binder.execTransact(Binder.java:1244)
+12-18 18:36:53.234  1074  3580 W Auth    : [AccountStateSyncher] Unable to look up account state from server: couldn't fetch accessToken [CONTEXT service_id=153 ]
+12-18 18:36:53.235  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=2 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:53.235  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=3 (PCL[]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}} | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:53.236  4995  4995 W .soliman.masira: ClassLoaderContext classpath size mismatch. expected=0, found=4 (PCL[] | PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]#PCL[/system/framework/android.test.runner.jar*2649186567]{PCL[/system/framework/android.test.base.jar*2876549756]#PCL[/system/framework/android.test.mock.jar*4109917914]}};PCL[/system/framework/android.test.runner.jar*2649186567:/system/framework/android.test.mock.jar*4109917914:/system/framework/android.test.base.jar*2876549756:/data/app/~~ZKITV03or6wp5m7UsEBcsA==/com.soliman.masira.test--kWh4nY9TukENNhnjdnQYg==/base.apk*1285535624:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk*1237525519:/data/app/~~XR3SsDvVllTc7VTudPar3A==/com.soliman.masira-I0DltMZa8cZbHG4NFLt7uw==/base.apk!classes2.dex*1371116796])
+12-18 18:36:53.238  1074  3580 W Auth    : [GaiaServicesFlagManager] Services not available! [CONTEXT service_id=153 ]
+12-18 18:36:53.239  4995  4995 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:53.239  4995  4995 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-18 18:36:53.239  4995  4995 I MonitoringInstr: newApplication called!
+12-18 18:36:53.260  4995  4995 I MonitoringInstr: Instrumentation started!
+12-18 18:36:53.266  4995  4995 I AndroidJUnitRunner: onCreate Bundle[{class=com.soliman.noor.AppIdentityTest}]
+12-18 18:36:53.266  4995  4995 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+12-18 18:36:53.279  1738  1858 I earchbox:search: JIT allocated 77KB for compiled code of java.lang.Object com.google.android.apps.gsa.binaries.velvet.app.amm.d()
+12-18 18:36:53.294  4995  5012 D AndroidJUnitRunner: onStart is called.
+12-18 18:36:53.294  4995  4995 I MonitoringInstr: No JSBridge.
+12-18 18:36:53.302   485  1709 D CompatibilityChangeReporter: Compat change id reported: 161145287; UID 10174; state: DISABLED
+12-18 18:36:53.303  1738  1738 I CalRefreshTaskCtrl: #onDeviceInstallOrBoot(): Starting calendar refresh task.
+12-18 18:36:53.303  1738  1738 I CalRefreshTaskCtrl: #refreshCalendarData()
+12-18 18:36:53.307  1738  1738 I CalRefreshTaskCtrl: Do not refresh calendar data because Smartspace is not available on device.
+12-18 18:36:53.308  4995  5012 D TestRequestBuilder: Skipping class path scanning and directly running [com.soliman.noor.AppIdentityTest]
+12-18 18:36:53.310  1738  1738 I CalWorkerScheduler: Scheduling calendar refresh task status check worker at device reboot or app install.
+12-18 18:36:53.327  1738  2546 I A       : Core Geller initializer successfully triggered.
+12-18 18:36:53.336  4995  5012 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+12-18 18:36:53.341  4995  5012 D TestExecutor: Adding listener androidx.test.internal.runner.listener.LogRunListener
+12-18 18:36:53.352  4995  5012 D TestExecutor: Adding listener androidx.test.internal.runner.listener.InstrumentationResultPrinter
+12-18 18:36:53.354  4995  5012 D TestExecutor: Adding listener androidx.test.internal.runner.listener.ActivityFinisherRunListener
+12-18 18:36:53.354  4995  5012 D TestExecutor: Adding listener androidx.test.internal.runner.listener.TraceRunListener
+12-18 18:36:53.357  4995  5012 I TestRunner: run started: 1 tests
+12-18 18:36:53.357  4995  5012 I TestRunner: started: theAppAndItsWidgetAreCalledMasira(com.soliman.noor.AppIdentityTest)
+12-18 18:36:53.370  1738  1738 I A       : Setting OMP browser to 2.
+12-18 18:36:53.370   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:53.371   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:53.375  4995  5012 I System.out: Identity: label=مسيرة widget=مسيرة package=com.soliman.masira
+12-18 18:36:53.376  1738  1738 I A       : Scheduling growth periodic tasks
+12-18 18:36:53.376  1738  1738 I WeatherWorkerScheduler: Scheduling weather workers.
+12-18 18:36:53.379  1738  1738 I PcpLocalCalendarStartup: #onDeviceInstallOrBoot(): Starting PCP calendar tasks.
+12-18 18:36:53.380  1738  1738 I PcpLocalCalendarStartup: PCP calendar migration is not enabled.
+12-18 18:36:53.382  4995  5012 I TestRunner: finished: theAppAndItsWidgetAreCalledMasira(com.soliman.noor.AppIdentityTest)
+12-18 18:36:53.386   780   903 I PermissionControllerServiceImpl: Updating user sensitive for user 0
+12-18 18:36:53.393  4995  5012 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+12-18 18:36:53.408   485  1709 I ActivityManager: Force stopping com.soliman.masira appid=10174 user=0: finished inst
+12-18 18:36:53.411  1738  2269 I A       : Cobalt: try to find ProjectConfig for given tags
+12-18 18:36:53.411  1738  2269 W A       : Cobalt: couldn't find ProjectConfig for given tags
+12-18 18:36:53.419  1738  2269 I A       : Cobalt: try to find ProjectConfig for given tags
+12-18 18:36:53.420   485  1709 I ActivityManager: Killing 4995:com.soliman.masira/u0a174 (adj 0): stop com.soliman.masira due to finished inst
+12-18 18:36:53.420  1738  2269 W A       : Cobalt: couldn't find ProjectConfig for given tags
+12-18 18:36:53.423  4954  4954 I app_process: System.exit called, status: 0
+12-18 18:36:53.423  4954  4954 I AndroidRuntime: VM exiting with result code 0.
+12-18 18:36:53.438  1597  1597 I AiAi    : onTrimMemory() with level 15
+12-18 18:36:53.444   779   824 D EGL_emulation: app_time_stats: avg=2563.87ms min=2563.87ms max=2563.87ms count=1
+12-18 18:36:53.444  1498  1498 I AppBase : AppBase.onTrimMemory():497 onTrimMemory(): 15
+12-18 18:36:53.446  1498  1498 I GoogleInputMethodService: GoogleInputMethodService.onTrimMemory():4406 onTrimMemory(): 15
+12-18 18:36:53.450   485  1527 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:53.450   485  1527 D PackageManager: Clear ephemeral installer activity
+--------- beginning of kernel
+12-18 18:36:53.658     0     0 I binder  : undelivered transaction 331390, process died.
+12-18 18:36:53.455  1738  2546 I A       : #Utterance files for modelType-1 found-0
+12-18 18:36:53.456  1738  2546 I A       : Utterances rename task completed.
+12-18 18:36:53.479  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task UPLOAD_ASSISTANT_DEVICE_SETTINGS.
+12-18 18:36:53.502  1738  1738 I BgTaskExecutorImpl: Starting EXCLUSIVE background task GELLER_OPA_REFRESH_TASK.
+12-18 18:36:53.506  1074  1084 I .gms.persistent: Background young concurrent copying GC freed 176483(10023KB) AllocSpace objects, 0(0B) LOS objects, 34% free, 17MB/27MB, paused 6.947ms,24us total 109.202ms
+12-18 18:36:53.512  1738  1738 V ClearcutMetricXmitter: Transmission is done.
+12-18 18:36:53.518   485   534 I libprocessgroup: Successfully killed process cgroup uid 10174 pid 4995 in 95ms
+12-18 18:36:53.519   485  2075 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:53.519   485  2075 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:53.527  1039  1039 D MainContentCaptureSession: Flushing 154 event(s) for act:com.google.android.apps.nexuslauncher/.NexusLauncherActivity [state=2 (ACTIVE), disabled=false], reason=TEXT_CHANGE
+12-18 18:36:53.744     0     0 I logd    : logdr: UID=2000 GID=2000 PID=5017 n tail=0 logMask=10 pid=0 start=0ns deadline=0ns
+12-18 18:36:53.542  1738  1738 I A       : Util.isLowRamDevice: false, canUsePreemptibleAudioSource: true
+12-18 18:36:53.549   485  2077 E AppOps  : Bad call made by uid 10126. Package "com.google.android.gms" does not belong to uid 10126.
+12-18 18:36:53.550  1738  1738 I GnpSdk  : [ChimeBroadcastReceiver] Intent received for action [android.intent.action.BOOT_COMPLETED] package [com.google.android.googlequicksearchbox].
+12-18 18:36:53.550  1738  1738 I GnpSdk  : [ChimeBroadcastReceiver] Phenotype initialized.
+12-18 18:36:53.552  1738  1738 I GnpSdk  : [ChimeBroadcastReceiver] Validation OK for action [android.intent.action.BOOT_COMPLETED].
+12-18 18:36:53.561   485  1709 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-18 18:36:53.561   485  1709 D PackageManager: Clear ephemeral installer activity
+12-18 18:36:53.562   485  1934 E AppOps  : Bad call made by uid 10126. Package "com.google.android.gms" does not belong to uid 10126.
+12-18 18:36:53.563   485  1934 E AppOps  : Bad call made by uid 10126. Package "com.google.android.gms" does not belong to uid 10126.
+12-18 18:36:53.565  1738  2274 I A       : Cobalt: try to find ProjectConfig for given tags
+12-18 18:36:53.565  1738  2274 W A       : Cobalt: couldn't find ProjectConfig for given tags
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: Unable to retrieve flag snapshot for com.google.android.libraries.notifications#com.google.android.googlequicksearchbox, using defaults.
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: java.io.FileNotFoundException: /data/user/0/com.google.android.googlequicksearchbox/files/phenotype/shared/com.google.android.libraries.notifications#com.google.android.googlequicksearchbox.pb: open failed: ENOENT (No such file or directory)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at java.io.FileInputStream.<init>(FileInputStream.java:160)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.storage.a.a.v.e(PG:3)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.storage.a.a.c.e(PG:2)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.storage.a.g.n.b(PG:1)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.storage.a.g.m.a(PG:1)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.storage.a.i.c(PG:2)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.aa.b(PG:3)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.bb.c(PG:12)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.phenotype.client.stable.bb.a(PG:1)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at f.a.a.e.a.c.c(PG:1)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.google.android.libraries.notifications.entrypoints.c.onReceive(PG:25)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4307)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2153)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.os.Looper.loop(Looper.java:288)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.app.ActivityThread.main(ActivityThread.java:7924)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at java.lang.reflect.Method.invoke(Native Method)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.Linux.open(Native Method)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at android.app.ActivityThread$AndroidOs.open(ActivityThread.java:7810)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+12-18 18:36:53.569  1738  1738 W SnapshotHandler: 	... 21 more
+12-18 18:36:53.570  1738  1738 I GnpSdk  : [ChimeExecutorApiImpl-Tiktok] Submitting Broadcast execution [251381613] to tiktok executor.
+12-18 18:36:53.571   289   289 I Zygote  : Process 4995 exited due to signal 9 (Killed)
+12-18 18:36:53.779     0     0 I binder  : undelivered TRANSACTION_COMPLETE
+12-18 18:36:53.781     0     0 I binder  : undelivered transaction 331382, process died.
+12-18 18:36:53.574   485  1691 V ActivityManager: Got obituary of 4995:com.soliman.masira
+12-18 18:36:53.575  1738  2657 I GnpSdk  : [ChimeBroadcastReceiver] Executing action in BroadcastReceiver [android.intent.action.BOOT_COMPLETED].
+12-18 18:36:53.585  1738  1738 I A       : Start work
