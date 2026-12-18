@@ -42,3 +42,12 @@
 # Warnings that are not ours to fix: the platform ships classes the libraries only name.
 -dontwarn org.jetbrains.annotations.**
 -dontwarn kotlinx.coroutines.**
+
+# Compose 1.6 with lifecycle 2.8: androidx.lifecycle.compose.LocalLifecycleOwner aliases the Compose
+# UI one through a reflective lookup of androidx.compose.ui.platform.AndroidCompositionLocals_androidKt.
+# R8 renamed that class, the lookup found nothing, and every read of LocalLifecycleOwner threw
+# "CompositionLocal LocalLifecycleOwner not present" — which is exactly how 3.9.29 crashed on the
+# release build while the debug build was fine. These keep the lookup's target intact.
+-keep class androidx.compose.ui.platform.AndroidCompositionLocals_androidKt { *; }
+-keep class androidx.compose.ui.platform.CompositionLocalsKt { *; }
+-keep class androidx.lifecycle.compose.** { *; }
