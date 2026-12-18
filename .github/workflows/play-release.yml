@@ -44,15 +44,17 @@ jobs:
         run: |
           set -o pipefail
           # A 429 or a dropped artifact from Maven Central is not a broken release: ask again.
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             gradle bundleRelease --no-daemon 2>&1 | tee /tmp/bundle-build.log && exit 0
             if grep -Eq "429|Could not GET|Could not resolve all" /tmp/bundle-build.log; then
-              echo "----- dependency download failed, attempt $attempt of 3 -----"
-              sleep 25
+              echo "----- dependency download failed, attempt $attempt of 4 -----"
+              sleep $((attempt * 45))
             else
               exit 1
             fi
           done
+          echo "the bundle could not be built after four attempts"
+          exit 1
       - name: Check the bundle is signed and report what it is
         run: |
           set -euo pipefail

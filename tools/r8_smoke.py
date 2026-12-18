@@ -149,8 +149,15 @@ def main():
         "the home screen drew the prayer times" if any(w in home for w in ("الفجر", "الظهر", "العصر", "المغرب", "العشاء"))
         else "the home screen came up without any prayer name")
 
-    # The adhan's own sound: the muezzin list has a play button per voice.
-    if find_scrolling("صوت المؤذن") and tap("صوت المؤذن"):
+    # The adhan's own sound lives in the app settings — More, then App settings, then the muezzin
+    # row, whose dialog has a play button per voice. The home screen does not carry it.
+    reached_adhan = False
+    if tap("المزيد"):
+        time.sleep(1.2)
+        if find_scrolling("إعدادات التطبيق") and tap("إعدادات التطبيق"):
+            time.sleep(1.5)
+            reached_adhan = find_scrolling("صوت المؤذن")
+    if reached_adhan and tap("صوت المؤذن"):
         time.sleep(1.5)
         shot("03-muezzin")
         if tap("اسمع"):
@@ -163,8 +170,12 @@ def main():
             time.sleep(1.0)
         else:
             say("FAIL", "the muezzin list has no play button")
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.0)
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(1.0)
     else:
-        say("FAIL", "the muezzin row is missing from the app")
+        say("FAIL", "the muezzin row is missing from the app settings")
 
     # The Quran: the reader and its text, from the assets the shrinking must not have removed.
     if tap("المصحف"):
