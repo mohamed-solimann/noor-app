@@ -67,6 +67,9 @@ android {
         // Compose foundation Pager / pager state are still experimental in this BOM
         freeCompilerArgs += listOf("-opt-in=androidx.compose.foundation.ExperimentalFoundationApi")
     }
+    // The instrumented tests live on the debug variant by default. The Minified check workflow asks
+    // for the minified one instead, so the tests run against the R8 configuration that goes to Play.
+    testBuildType = (project.findProperty("testBuildType") as String?) ?: "debug"
     buildFeatures { compose = true }
     composeOptions { kotlinCompilerExtensionVersion = "1.5.14" }
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }
