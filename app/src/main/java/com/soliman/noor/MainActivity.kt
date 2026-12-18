@@ -290,34 +290,37 @@ fun DayStrip(
                     },
                     tonalElevation = 0.dp
                 ) {
-                    // The box is fixed, so the three lines have to fit inside it: the line heights
-                    // are set and the gaps kept small, which leaves the dots their own room at the
-                    // bottom instead of being pushed out of the chip and clipped.
-                    Column(
-                        Modifier.fillMaxSize().padding(vertical = 4.dp),
-                        verticalArrangement = Arrangement.Center,
-                        horizontalAlignment = Alignment.CenterHorizontally
-                    ) {
-                        // His short names, one line each, sized so the widest of them («خميس»)
-                        // fits the chip without being cut: the label never wraps or ellipsises.
-                        Text(
-                            ArabicDate.shortDay(-back),
-                            color = if (isToday) colors.onPrimary else colors.onSurfaceVariant,
-                            fontSize = 10.sp,
-                            lineHeight = 13.sp,
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = TextOverflow.Clip
-                        )
-                        Spacer(Modifier.height(1.dp))
-                        Text(
-                            arabicNum(c.get(Calendar.DAY_OF_MONTH)),
-                            color = if (isToday) colors.onPrimary
-                            else if (isSelected) colors.onPrimaryContainer else colors.onSurface,
-                            fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold
-                        )
-                        Spacer(Modifier.height(3.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    // The dots are pinned to the bottom of the chip and the name and number are
+                    // centred in the room above them, so a font that measures taller than its size
+                    // cannot push the dots out of the box and clip them, which is what happened
+                    // when the chip got a fixed height.
+                    Box(Modifier.fillMaxSize()) {
+                        Column(
+                            Modifier.fillMaxSize().padding(top = 3.dp, bottom = 13.dp),
+                            verticalArrangement = Arrangement.Center,
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                ArabicDate.shortDay(-back),
+                                color = if (isToday) colors.onPrimary else colors.onSurfaceVariant,
+                                fontSize = 9.5.sp,
+                                lineHeight = 12.sp,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Clip
+                            )
+                            Spacer(Modifier.height(1.dp))
+                            Text(
+                                arabicNum(c.get(Calendar.DAY_OF_MONTH)),
+                                color = if (isToday) colors.onPrimary
+                                else if (isSelected) colors.onPrimaryContainer else colors.onSurface,
+                                fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold
+                            )
+                        }
+                        Row(
+                            Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp),
+                            horizontalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
                             repeat(5) { k ->
                                 Box(
                                     Modifier.size(4.dp).clip(CircleShape)
