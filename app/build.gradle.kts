@@ -9,8 +9,8 @@ android {
         applicationId = "com.soliman.masira"
         minSdk = 24
         targetSdk = 36
-        versionCode = 56
-        versionName = "3.9.26"
+        versionCode = 57
+        versionName = "3.9.27"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     signingConfigs {

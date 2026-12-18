@@ -290,8 +290,11 @@ fun DayStrip(
                     },
                     tonalElevation = 0.dp
                 ) {
+                    // The box is fixed, so the three lines have to fit inside it: the line heights
+                    // are set and the gaps kept small, which leaves the dots their own room at the
+                    // bottom instead of being pushed out of the chip and clipped.
                     Column(
-                        Modifier.fillMaxSize().padding(vertical = 6.dp),
+                        Modifier.fillMaxSize().padding(vertical = 4.dp),
                         verticalArrangement = Arrangement.Center,
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
@@ -301,18 +304,19 @@ fun DayStrip(
                             ArabicDate.shortDay(-back),
                             color = if (isToday) colors.onPrimary else colors.onSurfaceVariant,
                             fontSize = 10.sp,
+                            lineHeight = 13.sp,
                             maxLines = 1,
                             softWrap = false,
                             overflow = TextOverflow.Clip
                         )
-                        Spacer(Modifier.height(2.dp))
+                        Spacer(Modifier.height(1.dp))
                         Text(
                             arabicNum(c.get(Calendar.DAY_OF_MONTH)),
                             color = if (isToday) colors.onPrimary
                             else if (isSelected) colors.onPrimaryContainer else colors.onSurface,
-                            fontSize = 16.sp, fontWeight = FontWeight.Bold
+                            fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(3.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                             repeat(5) { k ->
                                 Box(
