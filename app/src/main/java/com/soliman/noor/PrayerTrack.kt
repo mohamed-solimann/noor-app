@@ -9,7 +9,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -112,7 +115,7 @@ fun PrayerTrack(
         if (nowMin in sunrise until sunset) {
             drawSun(Offset(here, y), 5.5.dp.toPx(), mark)
         } else {
-            drawMoon(Offset(here, y), 6.dp.toPx(), mark)
+            drawMoon(Offset(here, y), 6.5.dp.toPx(), mark)
         }
     }
 }
@@ -134,14 +137,17 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSun(c: Offset, 
     }
 }
 
-/** A crescent: the disc with a bite taken out of its upper right. */
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMoon(c: Offset, r: Float, color: Color) {
-    val outer = Rect(c.x - r, c.y - r, c.x + r, c.y + r)
-    val bite = Rect(c.x - r * 0.45f, c.y - r * 1.30f, c.x + r * 1.45f, c.y + r * 0.60f)
-    val path = Path().apply {
-        arcTo(outer, 70f, 280f, true)
-        arcTo(bite, 350f, -280f, false)
-        close()
+/**
+ * A crescent: one disc with a second disc of the same size taken out of it, offset to the side.
+ * Two discs leave the horns sharp and the body tapering evenly; the whole shape is tilted a
+ * little so it reads as a moon at this size rather than as a thick letter C.
+ */
+private fun DrawScope.drawMoon(c: Offset, r: Float, color: Color) {
+    rotate(degrees = -25f, pivot = c) {
+        val body = Path().apply { addOval(Rect(c.x - r, c.y - r, c.x + r, c.y + r)) }
+        val cut = c.x + r * 0.52f
+        val bite = Path().apply { addOval(Rect(cut - r, c.y - r, cut + r, c.y + r)) }
+        val crescent = Path().apply { op(body, bite, PathOperation.Difference) }
+        drawPath(crescent, color)
     }
-    drawPath(path, color)
 }
