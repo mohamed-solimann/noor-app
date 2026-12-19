@@ -35,7 +35,7 @@ fun PrayerTrack(
     modifier: Modifier = Modifier,
     passed: Color = Color.White.copy(alpha = 0.30f),
     coming: Color = Color(0xFF9FD9B6),
-    dot: Color = Color.White.copy(alpha = 0.55f)
+    dot: Color = Color.White.copy(alpha = 0.75f)
 ) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Canvas(modifier.fillMaxWidth().height(30.dp)) {
@@ -59,7 +59,7 @@ fun PrayerTrack(
         val here = xAt(gone)
 
         // What has already passed: dimmed and broken up, so it reads as behind him.
-        val dash = 4.dp.toPx()
+        val dash = 3.dp.toPx()
         val gap = 3.dp.toPx()
         val from = minOf(startX, here)
         val to = maxOf(startX, here)
@@ -75,7 +75,7 @@ fun PrayerTrack(
 
         // The prayers' own places on the line.
         for (i in 0 until n) {
-            drawCircle(dot, radius = 2.dp.toPx(), center = Offset(columnX(i), y))
+            drawCircle(dot, radius = 2.6.dp.toPx(), center = Offset(columnX(i), y))
         }
 
         // The marker: the sun while the sun is up, the moon after it has set.
@@ -109,10 +109,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSun(c: Offset, 
 /** A crescent: the disc with a bite taken out of its upper right. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMoon(c: Offset, r: Float, color: Color) {
     val outer = Rect(c.x - r, c.y - r, c.x + r, c.y + r)
-    val bite = Rect(c.x - r * 0.30f, c.y - r * 1.20f, c.x + r * 1.40f, c.y + r * 0.50f)
+    val bite = Rect(c.x - r * 0.45f, c.y - r * 1.30f, c.x + r * 1.45f, c.y + r * 0.60f)
     val path = Path().apply {
-        arcTo(outer, 60f, 280f, true)
-        arcTo(bite, 340f, -280f, false)
+        arcTo(outer, 70f, 280f, true)
+        arcTo(bite, 350f, -280f, false)
         close()
     }
     drawPath(path, color)
