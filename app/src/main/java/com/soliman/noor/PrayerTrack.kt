@@ -43,22 +43,39 @@ fun PrayerTrack(
     Canvas(modifier.fillMaxWidth().height(30.dp)) {
         if (times.size < 2) return@Canvas
         val n = times.size
-        val firstMin = times.first().minutes().toFloat()
-        val lastMin = times.last().minutes().toFloat()
-        val span = lastMin - firstMin
-        if (span <= 0f) return@Canvas
-        val gone = ((nowMin - firstMin) / span).coerceIn(0f, 1f)
+        val firstMin = times.first().minutes()
+        val lastMin = times.last().minutes()
+        if (lastMin - firstMin <= 0) return@Canvas
 
         fun columnX(i: Int): Float =
             if (rtl) size.width * (1f - (i + 0.5f) / n) else size.width * ((i + 0.5f) / n)
 
         val startX = columnX(0)
         val endX = columnX(n - 1)
-        fun xAt(f: Float) = startX + (endX - startX) * f
+
+        // This minute, placed between the two prayers that surround it rather than on a clock
+        // scale of its own: the dots sit under their columns, so the marker has to travel between
+        // those columns too, or it would stand on a prayer it has not reached yet.
+        val here: Float = when {
+            nowMin <= firstMin -> startX
+            nowMin >= lastMin -> endX
+            else -> {
+                var x = endX
+                for (i in 0 until n - 1) {
+                    val a = times[i].minutes()
+                    val b = times[i + 1].minutes()
+                    if (nowMin in a until b) {
+                        val f = if (b > a) (nowMin - a).toFloat() / (b - a) else 0f
+                        x = columnX(i) + (columnX(i + 1) - columnX(i)) * f
+                        break
+                    }
+                }
+                x
+            }
+        }
 
         val y = size.height / 2f
         val line = 2.dp.toPx()
-        val here = xAt(gone)
 
         // What has already passed: one solid stretch from fajr up to this minute.
         drawLine(done, Offset(startX, y), Offset(here, y), strokeWidth = line, cap = StrokeCap.Round)
@@ -90,8 +107,8 @@ fun PrayerTrack(
         }
 
         // The marker: the sun while the sun is up, the moon after it has set.
-        val sunrise = times.getOrNull(1)?.minutes() ?: firstMin.toInt()
-        val sunset = times.getOrNull(4)?.minutes() ?: lastMin.toInt()
+        val sunrise = times.getOrNull(1)?.minutes() ?: firstMin
+        val sunset = times.getOrNull(4)?.minutes() ?: lastMin
         if (nowMin in sunrise until sunset) {
             drawSun(Offset(here, y), 5.5.dp.toPx(), mark)
         } else {
