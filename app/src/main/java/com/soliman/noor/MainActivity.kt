@@ -511,8 +511,8 @@ fun HomeScreen(
                         ) {
                             Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
                                 // One line for the day instead of a dot under each prayer: the part
-                                // that has gone is dimmed and broken up, the stretch still to come is
-                                // solid, and the sun or the moon sits at this minute.
+                                // that has gone is solid, the stretch still to come is faded and
+                                // broken up, and the sun or the moon sits at this minute.
                                 PrayerTrack(times, nowMin, Modifier.padding(horizontal = 6.dp))
                                 Spacer(Modifier.height(2.dp))
                                 Row(

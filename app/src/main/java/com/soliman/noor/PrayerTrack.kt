@@ -20,10 +20,10 @@ import kotlin.math.sin
 /**
  * The line under the day's times.
  *
- * It replaces the row of separate dots: one line runs under the six prayers, the part of the day
- * that has gone is a dimmed dashed stretch, the stretch still to come is solid, and a marker sits
- * at this minute — the sun while the sun is up, the moon after it sets. A small dot stays at each
- * prayer's own place on the line, so the line still says where they sit.
+ * It replaces the row of separate dots: one line runs under the six prayers. The stretch of the
+ * day that has already gone is drawn solid, the stretch still to come is faded and broken up, and
+ * a marker sits at this minute — the sun while the sun is up, the moon after it sets. A small dot
+ * stays at each prayer's own place on the line, so the line still says where they sit.
  *
  * The prayer columns are laid out right to left in this app, so the line is drawn that way too:
  * fajr on the right, isha on the left, and the minutes run right to left with them.
@@ -33,9 +33,10 @@ fun PrayerTrack(
     times: List<Prayer>,
     nowMin: Int,
     modifier: Modifier = Modifier,
-    passed: Color = Color.White.copy(alpha = 0.30f),
-    coming: Color = Color(0xFF9FD9B6),
-    dot: Color = Color.White.copy(alpha = 0.75f)
+    done: Color = Mint,
+    left: Color = Color.White.copy(alpha = 0.28f),
+    dot: Color = Color.White.copy(alpha = 0.75f),
+    mark: Color = Color.White
 ) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
     Canvas(modifier.fillMaxWidth().height(30.dp)) {
@@ -58,20 +59,18 @@ fun PrayerTrack(
         val line = 2.dp.toPx()
         val here = xAt(gone)
 
-        // What has already passed: dimmed and broken up, so it reads as behind him.
+        // What has already passed: one solid stretch from fajr up to this minute.
+        drawLine(done, Offset(startX, y), Offset(here, y), strokeWidth = line, cap = StrokeCap.Round)
+
+        // What is still to come: faded and broken up, from this minute to the last prayer.
         val dash = 3.dp.toPx()
         val gap = 3.dp.toPx()
-        val from = minOf(startX, here)
-        val to = maxOf(startX, here)
-        var x = from
-        while (x < to) {
-            val next = minOf(x + dash, to)
-            drawLine(passed, Offset(x, y), Offset(next, y), strokeWidth = line, cap = StrokeCap.Round)
+        var x = here + gap
+        while (x < endX) {
+            val next = minOf(x + dash, endX)
+            drawLine(left, Offset(x, y), Offset(next, y), strokeWidth = line, cap = StrokeCap.Round)
             x = next + gap
         }
-
-        // What is still to come, solid, from this minute to the last prayer.
-        drawLine(coming, Offset(here, y), Offset(endX, y), strokeWidth = line, cap = StrokeCap.Round)
 
         // The prayers' own places on the line.
         for (i in 0 until n) {
@@ -82,9 +81,9 @@ fun PrayerTrack(
         val sunrise = times.getOrNull(1)?.minutes() ?: firstMin.toInt()
         val sunset = times.getOrNull(4)?.minutes() ?: lastMin.toInt()
         if (nowMin in sunrise until sunset) {
-            drawSun(Offset(here, y), 5.5.dp.toPx(), coming)
+            drawSun(Offset(here, y), 5.5.dp.toPx(), mark)
         } else {
-            drawMoon(Offset(here, y), 6.dp.toPx(), coming)
+            drawMoon(Offset(here, y), 6.dp.toPx(), mark)
         }
     }
 }
