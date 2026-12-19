@@ -28,10 +28,10 @@ jobs:
             gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee /tmp/build.log
             status=$?
             [ $status -eq 0 ] && break
-            if [ $attempt -lt 3 ] && grep -Eq "429|Could not GET|Could not resolve all files|Could not resolve all artifacts" /tmp/build.log; then
+            if [ $attempt -lt 4 ] && grep -Eq "429|Could not GET|Could not resolve all files|Could not resolve all artifacts" /tmp/build.log; then
               attempt=$((attempt + 1))
-              echo "----- dependency download failed, attempt $attempt of 3 -----"
-              sleep 25
+              echo "----- dependency download failed, attempt $attempt of 4 -----"
+              sleep $((attempt * 45))
               continue
             fi
             break
