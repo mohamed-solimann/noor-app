@@ -148,6 +148,12 @@ jobs:
             ls -la shots/quran-*.png || true
             # The 1x1 card, drawn at the sizes a launcher really gives it, and the 2x1 picker
             # image from the same drawing code the small card uses.
+            # The day's line on the home card, drawn at a daytime minute and again after sunset,
+            # so both states can be looked at as pictures.
+            adb shell am instrument -w -e class com.soliman.noor.TrackShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/track.txt
+            grep -F 'OK (2 tests)' shots/track.txt
+            for n in day night; do adb exec-out run-as com.soliman.masira cat files/track/$n.png > shots/track-$n.png || true; done
+            ls -la shots/track-*.png || true
             adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt
             grep -F 'OK (1 test)' shots/ring.txt
             adb exec-out run-as com.soliman.masira cat files/ring/check.txt > shots/ring-check.txt || true

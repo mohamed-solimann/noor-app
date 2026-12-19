@@ -509,27 +509,29 @@ fun HomeScreen(
                             shape = RoundedCornerShape(18.dp),
                             color = Color.White.copy(alpha = 0.12f)
                         ) {
-                            Row(
-                                Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 10.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                times.forEach { p ->
-                                    val isNext = p.name == next.name
-                                    Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                                        Text(
-                                            p.name, color = Color.White.copy(alpha = if (isNext) 1f else 0.75f),
-                                            fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
-                                            maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
-                                        )
-                                        Text(
-                                            p.text(), color = Color.White.copy(alpha = if (isNext) 1f else 0.6f),
-                                            fontSize = 10.sp, maxLines = 1, softWrap = false
-                                        )
-                                        Spacer(Modifier.height(4.dp))
-                                        Box(
-                                            Modifier.size(6.dp).clip(CircleShape)
-                                                .background(if (isNext) Color(0xFF9FD9B6) else Color.White.copy(alpha = 0.3f))
-                                        )
+                            Column(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp)) {
+                                // One line for the day instead of a dot under each prayer: the part
+                                // that has gone is dimmed and broken up, the stretch still to come is
+                                // solid, and the sun or the moon sits at this minute.
+                                PrayerTrack(times, nowMin, Modifier.padding(horizontal = 6.dp))
+                                Spacer(Modifier.height(2.dp))
+                                Row(
+                                    Modifier.fillMaxWidth(),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    times.forEach { p ->
+                                        val isNext = p.name == next.name
+                                        Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                                            Text(
+                                                p.name, color = Color.White.copy(alpha = if (isNext) 1f else 0.75f),
+                                                fontSize = 11.sp, fontWeight = FontWeight.SemiBold,
+                                                maxLines = 1, softWrap = false, overflow = TextOverflow.Clip
+                                            )
+                                            Text(
+                                                p.text(), color = Color.White.copy(alpha = if (isNext) 1f else 0.6f),
+                                                fontSize = 10.sp, maxLines = 1, softWrap = false
+                                            )
+                                        }
                                     }
                                 }
                             }
