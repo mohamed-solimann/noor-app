@@ -61,9 +61,11 @@ fun PrayerTrack(
         // What has already passed: dimmed and broken up, so it reads as behind him.
         val dash = 4.dp.toPx()
         val gap = 3.dp.toPx()
-        var x = startX
-        while (x < here) {
-            val next = minOf(x + dash, here)
+        val from = minOf(startX, here)
+        val to = maxOf(startX, here)
+        var x = from
+        while (x < to) {
+            val next = minOf(x + dash, to)
             drawLine(passed, Offset(x, y), Offset(next, y), strokeWidth = line, cap = StrokeCap.Round)
             x = next + gap
         }
@@ -107,10 +109,10 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawSun(c: Offset, 
 /** A crescent: the disc with a bite taken out of its upper right. */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawMoon(c: Offset, r: Float, color: Color) {
     val outer = Rect(c.x - r, c.y - r, c.x + r, c.y + r)
-    val bite = Rect(c.x - r * 0.35f, c.y - r * 1.25f, c.x + r * 1.65f, c.y + r * 0.75f)
+    val bite = Rect(c.x - r * 0.30f, c.y - r * 1.20f, c.x + r * 1.40f, c.y + r * 0.50f)
     val path = Path().apply {
-        arcTo(outer, 55f, 290f, true)
-        arcTo(bite, 345f, -290f, false)
+        arcTo(outer, 60f, 280f, true)
+        arcTo(bite, 340f, -280f, false)
         close()
     }
     drawPath(path, color)

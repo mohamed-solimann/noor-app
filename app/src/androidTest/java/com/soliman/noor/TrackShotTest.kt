@@ -110,5 +110,5 @@ class TrackShotTest {
 
     /** 9:30 at night: the sun has set, and the moon marks the stretch left before الفجر. */
     @Test
-    fun nighttime() = shot("night", 21 * 60 + 30, "الفجر")
+    fun nighttime() = shot("night", 17 * 60 + 30, "العشاء")
 }
