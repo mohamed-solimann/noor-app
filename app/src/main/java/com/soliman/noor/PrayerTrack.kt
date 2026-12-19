@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -34,7 +35,7 @@ fun PrayerTrack(
     nowMin: Int,
     modifier: Modifier = Modifier,
     done: Color = Mint,
-    left: Color = Color.White.copy(alpha = 0.28f),
+    left: Color = Color.White.copy(alpha = 0.32f),
     dot: Color = Color.White.copy(alpha = 0.75f),
     mark: Color = Color.White
 ) {
@@ -63,13 +64,24 @@ fun PrayerTrack(
         drawLine(done, Offset(startX, y), Offset(here, y), strokeWidth = line, cap = StrokeCap.Round)
 
         // What is still to come: faded and broken up, from this minute to the last prayer.
-        val dash = 3.dp.toPx()
-        val gap = 3.dp.toPx()
-        var x = here + gap
-        while (x < endX) {
-            val next = minOf(x + dash, endX)
-            drawLine(left, Offset(x, y), Offset(next, y), strokeWidth = line, cap = StrokeCap.Round)
-            x = next + gap
+        // The stretch runs right to left on this card, so it is walked as a fraction of the
+        // distance between the marker and the last prayer, never as a left-to-right count.
+        val reach = endX - here
+        if (abs(reach) > 1f) {
+            val dash = 3.dp.toPx() / abs(reach)
+            val gap = 3.dp.toPx() / abs(reach)
+            var t = 0f
+            while (t < 1f) {
+                val t2 = minOf(t + dash, 1f)
+                drawLine(
+                    left,
+                    Offset(here + reach * t, y),
+                    Offset(here + reach * t2, y),
+                    strokeWidth = line,
+                    cap = StrokeCap.Round
+                )
+                t = t2 + gap
+            }
         }
 
         // The prayers' own places on the line.
