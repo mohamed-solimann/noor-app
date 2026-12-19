@@ -1,0 +1,7 @@
+alarm gain: 35, alarm stream: 1
+one delivery: recording starts=1 notifications put up=1
+tray: #4103 صلاة الظهر
+claim the same cue again: false
+after a repeat of the same cue: recording starts=1 notifications put up=1 service starts=1
+tray: 
+next cue: recording starts=2 notifications put up=2 service starts=2

@@ -1,0 +1,22 @@
+voices: أذان ١ · كامل, أذان ٢ · كامل, أذان ٣ · كامل, أذان ٤ · كامل, أذان ٥ · كامل, أذان ٦ · كامل
+dnd allowed: false
+exact alarms: true
+alarm max: 7
+fajr: two correct clips decoded, +10/+20/+30 planned
+dhuhr: two correct clips decoded, +10/+20/+30 planned
+asr: two correct clips decoded, +10/+20/+30 planned
+maghrib: two correct clips decoded, +10/+20/+30 planned
+isha: two correct clips decoded, +10/+20/+30 planned
+early, stale, duplicate and logged reminders skipped
+voice 1 أذان ١ · كامل: duration=226584ms, playing at 145ms
+voice 2 أذان ٢ · كامل: duration=249336ms, playing at 125ms
+voice 3 أذان ٣ · كامل: duration=286776ms, playing at 117ms
+voice 4 أذان ٤ · كامل: duration=285888ms, playing at 119ms
+voice 5 أذان ٥ · كامل: duration=232920ms, playing at 126ms
+voice 6 أذان ٦ · كامل: duration=302208ms, playing at 118ms
+reminder notification: #4102 اقتربت صلاة الظهر
+alarm baseline: 1
+adhan notification: #4101 أذان المغرب
+alarm during the adhan: 7
+alarm after the adhan: 1
+notifications after stop: 

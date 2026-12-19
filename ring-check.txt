@@ -1,0 +1,6 @@
+ring_56 154x154px from 56dp at density 2.75
+ring_73 201x201px from 73dp at density 2.75
+ring_90 248x248px from 90dp at density 2.75
+preview_ring from 11:30 next=العصر ١٢:٣٩ م left=باقي ساعة و٩ دقائق
+preview_next 303x110px from 110x40dp
+next=المغرب ٢:٥٨ م, left=باقي ١٨ دقيقة, elapsed=121/139

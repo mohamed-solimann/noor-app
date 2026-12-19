@@ -1,0 +1,8 @@
+
+com.soliman.noor.AppIdentityTest:.
+
+Time: 0.011
+
+OK (1 test)
+
+

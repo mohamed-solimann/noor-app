@@ -1,0 +1,2 @@
+adhan=15 salat=70 -> gain=70
+adhan=85 salat=70 -> gain=70

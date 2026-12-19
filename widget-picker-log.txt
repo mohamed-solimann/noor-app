@@ -1,0 +1,94 @@
+picker: opening
+launcher menu found, tapping Widgets
+[after opening the picker] 16 nodes
+   TextView      537, 738 546x59 text='Android System Intelligence' desc=''
+   TextView      352, 794 177x53 text='1 shortcut' desc=''
+   TextView      333, 985 139x59 text='Battery' desc=''
+   TextView      338,1041 148x53 text='1 widget' desc=''
+   TextView      351,1232 175x59 text='Calendar' desc=''
+   TextView      348,1288 168x53 text='2 widgets' desc=''
+   TextView      341,1479 155x59 text='Chrome' desc=''
+   TextView      348,1535 168x53 text='4 widgets' desc=''
+   TextView      319,1726 110x59 text='Clock' desc=''
+   TextView      348,1782 168x53 text='5 widgets' desc=''
+   TextView      352,1973 176x59 text='Contacts' desc=''
+   TextView      362,2029 197x53 text='4 shortcuts' desc=''
+   TextView      404,2220 281x59 text='Conversations' desc=''
+   TextView      338,2276 148x53 text='1 widget' desc=''
+   TextView      540, 331 992x88 text='Widgets' desc=''
+   EditText      540, 507 992x132 text='Search' desc=''
+  shot: widget_picker_list
+found the app row at scroll 4
+[app row opened] 21 nodes
+   TextView      540, 273 904x104 text='دايرة بتلف على الوقت الباقي للصلاة الجاي' desc=''
+   TextView      540, 549 904x53 text='مسيرة · الصلاة القادمة' desc='مسيرة · الصلاة القادمة widget'
+   TextView      540, 602 904x53 text='2 × 1' desc='2 wide by 1 high'
+   TextView      540, 682 904x106 text='الصلاة القادمة ووقتها والوقت الباقي عليه' desc=''
+   WidgetCell$ScaledAppWidgetHostView  540,1565 962x1528 text='' desc='مسيرة'
+   TextView      320, 871 423x41 text='الأحد ١٣ ديسمبر ٢٠٢٦ · ٤ رجب ١٤٤٨ هـ' desc=''
+   TextView      139, 909 61x34 text='القاهرة' desc=''
+   TextView      857,1570 228x77 text='1:18:30' desc=''
+   TextView      163,1546 108x30 text='الصلاة القادمة' desc=''
+   TextView      197,1585 176x49 text='العشاء ٤:١٨ م' desc=''
+   TextView      884,2230 43x30 text='الفجر' desc=''
+   TextView      885,2262 74x34 text='٣:٠٩ ص' desc=''
+   TextView      712,2230 41x30 text='الظهر' desc=''
+   TextView      713,2262 82x34 text='١١:٤٨ ص' desc=''
+   TextView      540,2230 45x30 text='العصر' desc=''
+   TextView      540,2262 59x34 text='٢:٥٦ م' desc=''
+   TextView      368,2230 54x30 text='المغرب' desc=''
+   TextView      368,2262 58x34 text='٤:١٨ م' desc=''
+   TextView      195,2230 50x30 text='العشاء' desc=''
+   TextView      195,2262 57x34 text='٥:٤٥ م' desc=''
+   EditText      540, 353 992x132 text='Search' desc=''
+  shot: widget_picker_app
+[app widgets, page 0] 21 nodes
+   TextView      540, 273 904x104 text='دايرة بتلف على الوقت الباقي للصلاة الجاي' desc=''
+   TextView      540, 549 904x53 text='مسيرة · الصلاة القادمة' desc='مسيرة · الصلاة القادمة widget'
+   TextView      540, 602 904x53 text='2 × 1' desc='2 wide by 1 high'
+   TextView      540, 682 904x106 text='الصلاة القادمة ووقتها والوقت الباقي عليه' desc=''
+   WidgetCell$ScaledAppWidgetHostView  540,1565 962x1528 text='' desc='مسيرة'
+   TextView      320, 871 423x41 text='الأحد ١٣ ديسمبر ٢٠٢٦ · ٤ رجب ١٤٤٨ هـ' desc=''
+   TextView      139, 909 61x34 text='القاهرة' desc=''
+   TextView      857,1570 228x77 text='1:18:30' desc=''
+   TextView      163,1546 108x30 text='الصلاة القادمة' desc=''
+   TextView      197,1585 176x49 text='العشاء ٤:١٨ م' desc=''
+   TextView      884,2230 43x30 text='الفجر' desc=''
+   TextView      885,2262 74x34 text='٣:٠٩ ص' desc=''
+   TextView      712,2230 41x30 text='الظهر' desc=''
+   TextView      713,2262 82x34 text='١١:٤٨ ص' desc=''
+   TextView      540,2230 45x30 text='العصر' desc=''
+   TextView      540,2262 59x34 text='٢:٥٦ م' desc=''
+   TextView      368,2230 54x30 text='المغرب' desc=''
+   TextView      368,2262 58x34 text='٤:١٨ م' desc=''
+   TextView      195,2230 50x30 text='العشاء' desc=''
+   TextView      195,2262 57x34 text='٥:٤٥ م' desc=''
+   EditText      540, 353 992x132 text='Search' desc=''
+small card on screen: title at 549, preview 962x1528 at 1565
+dragging from 540,1565 to the top of the home screen
+  shot: widget_picker_preview
+[home screen before the pin route] 13 nodes
+   TextView      540, 256 962x61 text='Sat, Dec 19' desc='Sat, Dec 19'
+   TextView      414,1549 209x272 text='Gmail' desc='Gmail'
+   TextView      665,1549 209x272 text='Photos' desc='Photos'
+   TextView      916,1549 209x272 text='YouTube' desc='YouTube'
+   View          540,1205 1080x2138 text='' desc='Home'
+   TextView      164,1890 182x205 text='Phone' desc='Phone'
+   TextView      415,1890 182x205 text='Messages' desc='Messages'
+   TextView      666,1890 182x205 text='Chrome' desc='Chrome'
+   TextView      916,1890 181x205 text='Gmail' desc='Predicted app: Gmail'
+   FrameLayout   539,2138 935x173 text='' desc='Search'
+   ImageView     149,2138 132x132 text='' desc='Google app'
+   ImageView     798,2138 132x173 text='' desc='Voice search'
+   ImageButton   930,2138 132x173 text='' desc='Google Lens'
+  shot: widget_pin_before
+the picker's own drag did not place the widget; asking the app to pin it
+pin test: com.soliman.noor.PinWidgetTest:. Time: 25.023 OK (1 test)
+miss: the pin confirmation never appeared
+  shot: widget_next_home_0
+t0: clock='' words=''
+  shot: widget_next_home_1
+t1: clock='' words=''
+  shot: widget_next_home_2
+t2: clock='' words=''
+countdown did not move or was not readable: []

@@ -1,0 +1,8 @@
+
+com.soliman.noor.SalatAudioTest:.
+
+Time: 0.768
+
+OK (1 test)
+
+

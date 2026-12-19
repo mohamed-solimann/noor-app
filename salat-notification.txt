@@ -1,0 +1,21 @@
+
+com.soliman.noor.SalatNotificationTest:
+Error in theReminderClearsItselfFromTheShade(com.soliman.noor.SalatNotificationTest):
+java.lang.AssertionError: the reminder must post its notification
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.soliman.noor.SalatNotificationTest.theReminderClearsItselfFromTheShade(SalatNotificationTest.kt:66)
+
+
+Time: 4.051
+There was 1 failure:
+1) theReminderClearsItselfFromTheShade(com.soliman.noor.SalatNotificationTest)
+java.lang.AssertionError: the reminder must post its notification
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.soliman.noor.SalatNotificationTest.theReminderClearsItselfFromTheShade(SalatNotificationTest.kt:66)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

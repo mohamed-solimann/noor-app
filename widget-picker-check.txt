@@ -1,0 +1,3 @@
+t0	clock=	words=
+t1	clock=	words=
+t2	clock=	words=

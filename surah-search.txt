@@ -1,0 +1,8 @@
+
+com.soliman.noor.SurahSearchTest:.
+
+Time: 0.151
+
+OK (1 test)
+
+

@@ -1,0 +1,8 @@
+
+com.soliman.noor.QuranShotTest:..
+
+Time: 5.255
+
+OK (2 tests)
+
+
