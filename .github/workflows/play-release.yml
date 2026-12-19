@@ -46,7 +46,7 @@ jobs:
           # A 429 or a dropped artifact from Maven Central is not a broken release: ask again.
           for attempt in 1 2 3 4; do
             gradle bundleRelease --no-daemon 2>&1 | tee /tmp/bundle-build.log && exit 0
-            if grep -Eq "429|Could not GET|Could not resolve all" /tmp/bundle-build.log; then
+            if grep -Eq "429|Could not GET|Could not resolve" /tmp/bundle-build.log; then
               echo "----- dependency download failed, attempt $attempt of 4 -----"
               sleep $((attempt * 45))
             else

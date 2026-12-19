@@ -30,11 +30,13 @@ jobs:
       - run: |
           set -o pipefail
           # A 429 from Maven Central is not a broken release; ask again before giving up.
-          for attempt in 1 2 3; do
+          # "Could not resolve" is the shape of that failure whatever the resolver calls the
+          # thing it was resolving, so the whole phrase is matched, not one variant of it.
+          for attempt in 1 2 3 4; do
             gradle assembleDebug --no-daemon 2>&1 | tee /tmp/release-build.log && exit 0
-            if grep -Eq "429|Could not GET|Could not resolve all files" /tmp/release-build.log; then
-              echo "----- dependency download failed, attempt $attempt of 3 -----"
-              sleep 25
+            if grep -Eq "429|Could not GET|Could not resolve" /tmp/release-build.log; then
+              echo "----- dependency download failed, attempt $attempt of 4 -----"
+              sleep $((attempt * 30))
             else
               exit 1
             fi

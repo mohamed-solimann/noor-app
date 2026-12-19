@@ -42,7 +42,7 @@ jobs:
           set -o pipefail
           for attempt in 1 2 3 4; do
             gradle -PtestBuildType=minified assembleRelease assembleMinified assembleMinifiedAndroidTest --no-daemon 2>&1 | tee /tmp/minified-build.log && exit 0
-            if grep -Eq "429|Could not GET|Could not resolve all" /tmp/minified-build.log; then
+            if grep -Eq "429|Could not GET|Could not resolve" /tmp/minified-build.log; then
               echo "----- dependency download failed, attempt $attempt of 4 -----"
               sleep $((attempt * 45))
             else
