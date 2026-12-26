@@ -154,7 +154,13 @@ jobs:
             grep -F 'OK (2 tests)' shots/track.txt
             for n in day night; do adb exec-out run-as com.soliman.masira cat files/track/$n.png > shots/track-$n.png || true; done
             ls -la shots/track-*.png || true
-            adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt
+            # The home screen in both halves of the new pill, light and dark, so the switch itself is
+          # in the pictures and not just described.
+          adb shell am instrument -w -e class com.soliman.noor.HomeTabsShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/home-tabs.txt
+          grep -F 'OK (4 tests)' shots/home-tabs.txt
+          for n in light_fard light_ibada dark_fard dark_ibada; do adb exec-out run-as com.soliman.masira cat files/hometabs/$n.png > shots/home-$n.png || true; done
+          ls -la shots/home-*.png || true
+          adb shell am instrument -w -e class com.soliman.noor.RingWidgetShotTest com.soliman.masira.test/androidx.test.runner.AndroidJUnitRunner | tee shots/ring.txt
             grep -F 'OK (1 test)' shots/ring.txt
             adb exec-out run-as com.soliman.masira cat files/ring/check.txt > shots/ring-check.txt || true
             cat shots/ring-check.txt || true

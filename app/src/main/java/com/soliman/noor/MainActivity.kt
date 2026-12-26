@@ -415,6 +415,9 @@ fun HomeScreen(
     var weekOffset by remember { mutableIntStateOf(0) }
     val doneSelected = remember(refresh, dataV, selected) { Tracker.dayDone(ctx, selected) }
     var editing by remember { mutableStateOf<String?>(null) }
+    // Which half of the screen is open: 0 is «الفرائض», the day and the five prayers; 1 is
+    // «العبادة», which waits for the content he is preparing.
+    var tab by remember { mutableIntStateOf(0) }
 
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp)) {
         item {
@@ -426,7 +429,7 @@ fun HomeScreen(
                 Box(
                     Modifier.background(
                         Brush.linearGradient(listOf(GreenDeep, Green, Color(0xFF3E8563)))
-                    ).padding(20.dp)
+                    ).padding(horizontal = 20.dp, vertical = 16.dp)
                 ) {
                     Column {
                         Row(verticalAlignment = Alignment.Top) {
@@ -486,7 +489,7 @@ fun HomeScreen(
                                 )
                             }
                         }
-                        Spacer(Modifier.height(18.dp))
+                        Spacer(Modifier.height(14.dp))
                         Text("الصلاة القادمة", color = Color.White.copy(alpha = 0.7f), fontSize = 13.sp)
                         Row(verticalAlignment = Alignment.Bottom) {
                             Text(next.name, color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
@@ -500,7 +503,7 @@ fun HomeScreen(
                             if (h > 0) "باقي $h ساعة و $m دقيقة" else "باقي $m دقيقة",
                             color = Color.White.copy(alpha = 0.8f), fontSize = 13.sp
                         )
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(12.dp))
                         // All the day's times live in one rounded panel, so they read as a single block
                         // instead of columns floating on the header. Every column takes an equal share
                         // of the width, which keeps the six of them evenly spaced on a narrow phone.
@@ -536,7 +539,7 @@ fun HomeScreen(
                                 }
                             }
                         }
-                        Spacer(Modifier.height(16.dp))
+                        Spacer(Modifier.height(12.dp))
                         val lv = Tracker.level(points)
                         val prog = Tracker.levelProgress(points)
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -557,83 +560,92 @@ fun HomeScreen(
                     }
                 }
             }
+            Spacer(Modifier.height(14.dp))
+            HomeTabs(tab) { tab = it }
             Spacer(Modifier.height(16.dp))
         }
-        item {
-            DayStrip(
-                ctx = ctx,
-                today = today,
-                selected = selected,
-                weekOffset = weekOffset,
-                onSelect = { selected = it },
-                onWeek = { weekOffset = it }
-            )
-            Spacer(Modifier.height(18.dp))
-        }
-        item {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("الصلوات المفروضة", color = MaterialTheme.colorScheme.onBackground, fontSize = 19.sp, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.weight(1f))
-                Text("${arabicNum(doneSelected)}/٥", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+        if (tab == 0) {
+            item {
+                DayStrip(
+                    ctx = ctx,
+                    today = today,
+                    selected = selected,
+                    weekOffset = weekOffset,
+                    onSelect = { selected = it },
+                    onWeek = { weekOffset = it }
+                )
+                Spacer(Modifier.height(18.dp))
             }
-            if (selected != today) {
+            item {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        "بتسجّل يوم ${ArabicDate.full(selected)}",
-                        color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
-                    )
-                    TextButton(onClick = { selected = today; weekOffset = 0 }) {
-                        Text("النهارده", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                    Text("الصلوات المفروضة", color = MaterialTheme.colorScheme.onBackground, fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.weight(1f))
+                    Text("${arabicNum(doneSelected)}/٥", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 14.sp)
+                }
+                if (selected != today) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "بتسجّل يوم ${ArabicDate.full(selected)}",
+                            color = MaterialTheme.colorScheme.primary, fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
+                        )
+                        TextButton(onClick = { selected = today; weekOffset = 0 }) {
+                            Text("النهارده", color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 12.sp)
+                        }
                     }
                 }
+                Spacer(Modifier.height(10.dp))
             }
-            Spacer(Modifier.height(10.dp))
-        }
-        items(Tracker.PRAYERS) { entry ->
-            val key = entry.first
-            val label = entry.second
-            val state = Tracker.get(ctx, selected, key)
-            // A past day's times are not stored, and today's would be a small lie next to it.
-            val time = if (selected == today) times.firstOrNull { it.name == label }?.text() ?: "" else ""
-            Surface(
-                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp).clickable { editing = key },
-                shape = RoundedCornerShape(24.dp),
-                color = MaterialTheme.colorScheme.surface,
-                tonalElevation = 0.dp
-            ) {
-                Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(
-                        Modifier.size(46.dp).clip(CircleShape)
-                            .background(if (state > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            if (state > 0) Icons.Rounded.Check else Icons.Rounded.Schedule,
-                            null,
-                            tint = if (state > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    Spacer(Modifier.width(14.dp))
-                    Column(Modifier.weight(1f)) {
-                        Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text(time, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
-                    }
-                    if (state > 0) {
-                        Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
-                            Text(
-                                Tracker.STATES.first { it.first == state }.second,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+            items(Tracker.PRAYERS) { entry ->
+                val key = entry.first
+                val label = entry.second
+                val state = Tracker.get(ctx, selected, key)
+                // A past day's times are not stored, and today's would be a small lie next to it.
+                val time = if (selected == today) times.firstOrNull { it.name == label }?.text() ?: "" else ""
+                Surface(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp).clickable { editing = key },
+                    shape = RoundedCornerShape(24.dp),
+                    color = MaterialTheme.colorScheme.surface,
+                    tonalElevation = 0.dp
+                ) {
+                    Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Box(
+                            Modifier.size(46.dp).clip(CircleShape)
+                                .background(if (state > 0) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                if (state > 0) Icons.Rounded.Check else Icons.Rounded.Schedule,
+                                null,
+                                tint = if (state > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
-                        Spacer(Modifier.width(8.dp))
-                        Text("+${arabicNum(Tracker.pointsFor(state))}", color = MaterialTheme.colorScheme.secondary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    } else {
-                        Text("سجّل", color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        Spacer(Modifier.width(14.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text(label, color = MaterialTheme.colorScheme.onSurface, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                            Text(time, color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 13.sp)
+                        }
+                        if (state > 0) {
+                            Surface(shape = RoundedCornerShape(50), color = MaterialTheme.colorScheme.primaryContainer) {
+                                Text(
+                                    Tracker.STATES.first { it.first == state }.second,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                            Text("+${arabicNum(Tracker.pointsFor(state))}", color = MaterialTheme.colorScheme.secondary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        } else {
+                            Text("سجّل", color = MaterialTheme.colorScheme.primary, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
+            }
+        } else {
+            item {
+                WorshipEmpty()
+                Spacer(Modifier.height(20.dp))
             }
         }
         item {
