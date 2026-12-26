@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.sp
  * content he is preparing will land. The chosen segment is the filled one.
  */
 @Composable
-fun HomeTabs(selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun HomeTabs(selected: Int, modifier: Modifier = Modifier, onSelect: (Int) -> Unit) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(50),
