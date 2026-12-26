@@ -1,5 +1,10 @@
 package com.soliman.noor
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -33,7 +38,11 @@ class HomeTabsShotTest {
     private fun shot(name: String, dark: Boolean, worship: Boolean) {
         rule.setContent {
             NoorTheme(darkTheme = dark) {
-                HomeScreen(coords = 30.0444 to 31.2357, onOpenMushaf = {})
+                // The screen itself paints the page behind the cards in the app; the test window
+                // does not, so without this the light shots would sit on a black page.
+                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                    HomeScreen(coords = 30.0444 to 31.2357, onOpenMushaf = {})
+                }
             }
         }
         rule.waitForIdle()
