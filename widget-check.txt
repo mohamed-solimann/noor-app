@@ -1,0 +1,9 @@
+minute 12:20 next=العصر leftMinutes=23 bar=145/168 percent=٨٦٪ words=باقي ٢٣ دقيقة
+minute 15:20 next=العشاء leftMinutes=64 bar=19/83 percent=٢٣٪ words=باقي ساعة و٤ دقائق
+rollover yesterday 23:55 dates=٢٥ ديسمبر ٢٠٢٦ · ١٦ رجب ١٤٤٨ هـ next=الفجر ٣:١٦ ص cards=٣:١٥ ص/٩:٥٤ ص/١٢:٤٢ م/٣:٠١ م/٤:٢٤ م
+rollover today 00:05 dates=٢٦ ديسمبر ٢٠٢٦ · ١٧ رجب ١٤٤٨ هـ next=الفجر ٣:١٦ ص cards=٣:١٦ ص/٩:٥٥ ص/١٢:٤٣ م/٣:٠١ م/٤:٢٤ م
+rollover today 15:05 dates=٢٦ ديسمبر ٢٠٢٦ · ١٧ رجب ١٤٤٨ هـ next=العشاء ٤:٢٤ م cards=٣:١٦ ص/٩:٥٥ ص/١٢:٤٣ م/٣:٠١ م/٤:٢٤ م
+Rendered Cairo differs from system fallback at 26781 pixels
+chronometer t0=2:09:07 t+3.2s=2:09:04 seconds=7747->7744
+provider cells=2x1 minHeight=-1 previewLayout=none previewImage=set
+strip chronometer t0=2:09:00 t+3.2s=2:08:57 seconds=7740->7737

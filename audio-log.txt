@@ -1,0 +1,7 @@
+--------- beginning of main
+12-26 12:53:00.286 10472 10472 I NoorPrayerAudio: FOLLOWUP remind_asr gain=90
+12-26 12:56:18.169 11012 11012 I NoorPrayerAudio: REMINDER warn_dhuhr gain=35
+12-26 12:56:21.121 11012 11012 I NoorPrayerAudio: ADHAN adhan_1 gain=35
+12-26 12:56:26.808 11179 11179 I NoorPrayerAudio: FOLLOWUP remind_dhuhr gain=35
+12-26 12:56:29.794 11179 11179 I NoorPrayerAudio: FOLLOWUP remind_dhuhr gain=35
+12-26 12:57:51.920 12222 12237 I NoorPrayerAudio: salat usage=alarm gain=35

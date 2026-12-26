@@ -1,0 +1,8 @@
+
+com.soliman.noor.HomeTabsShotTest:....
+
+Time: 11.793
+
+OK (4 tests)
+
+

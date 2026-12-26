@@ -1,0 +1,12 @@
+today before fixture 2026-12-26 done=1
+after clearing: today=0 yesterday=0
+yesterday 2026-12-25 done=4
+frame at 00:39 on 2026-12-26
+  date=٢٦ ديسمبر ٢٠٢٦ · ١٧ رجب ١٤٤٨ هـ next=الفجر ٣:١٦ ص done=0 current=''
+  card الفجر day=2026-12-26 state=0 marked=false next=true
+  card الظهر day=2026-12-26 state=0 marked=false next=false
+  card العصر day=2026-12-26 state=0 marked=false next=false
+  card المغرب day=2026-12-26 state=0 marked=false next=false
+  card العشاء day=2026-12-26 state=0 marked=false next=false
+  fajr today=196 shown=٣:١٦ ص
+frame at 11:19: dhuhr state=4 day=2026-12-26 done=1 current='الظهر'

@@ -1,0 +1,8 @@
+
+com.soliman.noor.MidnightRolloverTest:.
+
+Time: 2.229
+
+OK (1 test)
+
+
